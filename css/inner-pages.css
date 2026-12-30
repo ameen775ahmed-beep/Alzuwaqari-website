@@ -13,3 +13,41 @@
 #whatsapp-form textarea{resize:vertical}#whatsapp-form button{border:0;cursor:pointer;font:inherit;font-size:12px;margin-top:10px}
 #whatsapp-form .form-note{font-size:10px;margin:2px 0 0}
 @media(max-width:700px){.contact-form-panel{grid-template-columns:1fr;padding:22px;gap:12px}}
+
+
+/* Refined interactions and mobile layout */
+:where(a,button,.gold-link,.info-card,.service-detail){-webkit-tap-highlight-color:transparent}
+:where(a,button,.gold-link):focus-visible{outline:3px solid #d6ad63;outline-offset:4px}
+.info-card{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease}
+.info-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px #07394b16;border-color:#b9dadd}
+.info-card .gold-link{display:inline-flex;margin-top:12px;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+.gold-link:hover{background:#b98735;box-shadow:0 9px 22px #c99a4830;transform:translateY(-2px)}
+.inner-cta,.inner-header nav a,.inner-footer a{transition:color .22s ease,background .22s ease,transform .22s ease}
+.inner-cta:hover{background:#dceced;transform:translateY(-2px)}
+.inner-header nav a:hover{color:#c18d37}
+#whatsapp-form button{transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+#whatsapp-form button:hover{background:#b98735;box-shadow:0 8px 20px #c99a4833;transform:translateY(-2px)}
+#whatsapp-form input,#whatsapp-form textarea{transition:border-color .2s ease,box-shadow .2s ease}
+@media(hover:none){.info-card:hover,.gold-link:hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 32px)}
+ .inner-cta{padding:8px 10px;font-size:10px}
+ .inner-brand b{font-size:16px}
+ .inner-brand small{font-size:9px}
+ .inner-hero{padding:42px 0 48px}
+ .inner-hero p{font-size:13px}
+ .content-head h2{font-size:24px}
+ .content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .info-card{min-width:0;padding:20px 16px}
+ .service-detail{padding:22px}
+ .gold-link{white-space:normal;text-align:center}
+}
+@media(max-width:520px){
+ .nav-wrap{gap:8px}
+ .inner-cta{display:none}
+ .content-grid{grid-template-columns:1fr}
+ .info-card{padding:22px}
+ .inner-footer>.wrap{align-items:flex-start;flex-direction:column}
+ .contact-form-panel{padding:18px}
+}
