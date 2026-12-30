@@ -28,3 +28,12 @@
   .contact-card{width:100%}
   .topbar-inner{gap:8px}
 }
+
+/* Reference-matched brand imagery */
+.brand-logo{width:154px;height:58px;object-fit:contain;display:block}
+.hero{background:#e7f4f7 url('../1798419919959.jpg') center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(237,248,250,.08),rgba(238,248,250,.72));pointer-events:none}
+.hero-copy{background:rgba(239,249,251,.78);backdrop-filter:blur(2px);padding:34px 30px;border-radius:0 0 0 32px}
+.hero-visual{background:linear-gradient(135deg,#dff3f7aa,#fff3);border-radius:28px}
+.hero-visual .travel-card{box-shadow:0 20px 50px #06485c35}
+@media(max-width:760px){.brand-logo{width:126px;height:48px}.hero{background-position:48% center}.hero-copy{padding:24px 16px;background:#eff8f9e8}.hero-visual{min-height:260px;height:300px}}
