@@ -82,3 +82,5 @@
 .info-card p{padding-right:14px;padding-left:0}
 .info-card p:before{right:0;left:auto}
 .info-card{direction:rtl;text-align:right}
+
+.page-translation .inner-hero{background-image:linear-gradient(90deg,rgba(239,249,250,.12),rgba(239,249,250,.7)),url('../1798420281532.jpg');background-position:center 45%}
