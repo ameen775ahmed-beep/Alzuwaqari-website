@@ -106,3 +106,11 @@
   .page-transport .inner-hero,.page-airport-transfer .inner-hero,
   .page-vip .inner-hero,.page-hajj-umrah .inner-hero{background-position:center}
 }
+
+
+/* Dedicated visa subpages: reuse the verified visa-service photograph */
+.page-visit-visas .inner-hero,
+.page-work-visas .inner-hero{
+  background-image:linear-gradient(90deg,rgba(239,249,250,.14),rgba(239,249,250,.74)),url('../1798420247005.jpg');
+  background-size:cover;background-position:center 40%;
+}
