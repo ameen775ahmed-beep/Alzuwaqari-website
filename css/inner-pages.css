@@ -114,3 +114,9 @@
   background-image:linear-gradient(90deg,rgba(239,249,250,.14),rgba(239,249,250,.74)),url('../1798420247005.jpg');
   background-size:cover;background-position:center 40%;
 }
+
+/* Contact form direction and mobile-friendly phone entry */
+#whatsapp-form input,#whatsapp-form textarea{direction:rtl;text-align:right}
+#whatsapp-form input[type="tel"]{direction:ltr;text-align:left;unicode-bidi:plaintext}
+#whatsapp-form input::placeholder,#whatsapp-form textarea::placeholder{color:#91a4a8}
+#whatsapp-form input:focus-visible,#whatsapp-form textarea:focus-visible{outline:2px solid #08738a;outline-offset:1px}
