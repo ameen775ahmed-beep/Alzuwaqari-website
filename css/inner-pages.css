@@ -84,3 +84,25 @@
 .info-card{direction:rtl;text-align:right}
 
 .page-translation .inner-hero{background-image:linear-gradient(90deg,rgba(239,249,250,.12),rgba(239,249,250,.7)),url('../1798420281532.jpg');background-position:center 45%}
+
+
+/* Service-specific imagery sourced from the repository's original photo assets */
+.page-transport .inner-hero,
+.page-airport-transfer .inner-hero{
+  background-image:linear-gradient(90deg,rgba(239,248,249,.96),rgba(239,248,249,.82)),url('../1798420209347.jpg');
+  background-size:cover;background-position:center 48%;
+}
+.page-vip .inner-hero{
+  background-image:linear-gradient(90deg,rgba(239,248,249,.95),rgba(239,248,249,.78)),url('../1798420232842.jpg');
+  background-size:cover;background-position:center 46%;
+}
+.page-hajj-umrah .inner-hero{
+  background-image:linear-gradient(90deg,rgba(239,248,249,.96),rgba(239,248,249,.82)),url('../1798419919959.jpg');
+  background-size:cover;background-position:center;
+}
+.page-transport .inner-hero:after,.page-airport-transfer .inner-hero:after,
+.page-vip .inner-hero:after,.page-hajj-umrah .inner-hero:after{opacity:.55}
+@media(max-width:520px){
+  .page-transport .inner-hero,.page-airport-transfer .inner-hero,
+  .page-vip .inner-hero,.page-hajj-umrah .inner-hero{background-position:center}
+}
