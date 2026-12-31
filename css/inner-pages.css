@@ -480,3 +480,9 @@ button,input,textarea{font:inherit}
  .xd-contact-info{padding:22px}
  .xd-contact-headphones{position:static;width:115px;height:115px;float:left;margin:0 0 10px 8px}
 }
+
+.xd-value-icon{width:42px;height:42px;object-fit:contain;margin:0 auto 8px}
+.xd-about-why-item img{width:40px;height:40px;object-fit:contain}
+.xd-about-why-item:nth-child(3) img{width:43px;height:43px}
+.xd-about-why-item:nth-child(4) img{width:43px;height:43px}
+.xd-about-why-item:nth-child(5) img{width:43px;height:43px}
