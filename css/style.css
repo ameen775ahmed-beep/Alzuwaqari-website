@@ -197,3 +197,92 @@ a:focus-visible,button:focus-visible{outline:3px solid #e2a431;outline-offset:4p
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+/* Reference-asset alignment: use the original supplied visual assets rather than drawn substitutes */
+.home-page>main,.home-page>footer{width:min(100%,867px);margin-inline:auto}
+.home-page .container{width:calc(100% - 52px)}
+.home-page .hero{min-height:451px;padding-bottom:0;background:linear-gradient(90deg,#8bd4f3,#f5fbff)}
+.home-page .header-inner{height:65px}
+.home-page .brand-logo{width:118px;height:57px}
+.home-page .hero-layout{min-height:386px;grid-template-columns:1fr 1.08fr;gap:0;padding:0 0 18px}
+.home-page .hero-copy{padding:12px 4px 20px 0;background:transparent}
+.home-page .hero-copy h1{font-size:clamp(27px,3.2vw,33px);margin-bottom:5px}
+.home-page .hero-subtitle{font-size:15px}
+.home-page .hero-description{font-size:14px;line-height:1.9;max-width:350px;margin-bottom:16px}
+.home-page .gold-rule{margin:12px 0 10px auto;width:82px}
+.home-page .hero-actions{gap:12px}
+.home-page .button{min-width:130px;min-height:40px;border-radius:13px;font-size:12px;padding:6px 16px}
+.home-page .hero-scene{min-height:380px;height:380px;margin-inline-start:0;background-image:url('../888.png');background-repeat:no-repeat;background-position:center 2%;background-size:auto 950px;overflow:hidden;border-radius:0;box-shadow:none}
+.home-page .hero-earth{background-image:url('../888.png');background-size:cover;background-position:center bottom;border-top:5px solid #dff8ff}
+.home-page .hero-plane,.home-page .hero-cloud{display:none}
+.home-page .hero-wave{height:58px}
+.home-page .hero-wave-one{bottom:-39px}
+.home-page .hero-wave-two{bottom:-50px}
+.home-page .about-section{min-height:262px}
+.home-page .about-layout{min-height:262px;grid-template-columns:1fr 1fr;gap:14px}
+.home-page .about-copy{padding:18px 0 16px 10px}
+.home-page .about-copy p{font-size:13px;line-height:1.9;margin-bottom:13px}
+.home-page .about-art{min-height:250px;clip-path:none;border-radius:0 48% 48% 0;background:url('../333.png') left center/cover no-repeat;position:relative}
+.home-page .about-art:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 72%,#f2fbff 100%)}
+.home-page .services-section{min-height:291px;padding:22px 0 22px}
+.home-page .services-section .section-title{margin-bottom:8px}
+.home-page .services-section .section-title h2{font-size:27px}
+.home-page .section-intro{font-size:15px;margin-bottom:16px}
+.home-page .services-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.home-page .service-card{position:relative;min-height:105px;height:105px;padding:0;border-radius:21px;overflow:hidden;background:#fff;border:1px solid #b9c7cd;box-shadow:0 4px 8px #14384714}
+.home-page .service-card>*{opacity:0;pointer-events:none}
+.home-page .service-card:before{content:"";position:absolute;inset:4px 3px;background-image:url('../1796665317877.png');background-repeat:no-repeat;background-size:600% 100%;background-position:center}
+.home-page .service-card:nth-child(1):before{background-position:100% center}
+.home-page .service-card:nth-child(2):before{background-position:80% center}
+.home-page .service-card:nth-child(3):before{background-position:60% center}
+.home-page .service-card:nth-child(4):before{background-position:40% center}
+.home-page .service-card:nth-child(5):before{background-position:20% center}
+.home-page .service-card:nth-child(6):before{background-position:0 center}
+.home-page .services-more{margin-top:18px}
+.home-page .branches-section{min-height:232px;padding:52px 0 28px}
+.home-page .branches-layout{gap:22px;grid-template-columns:.85fr 1.35fr}
+.home-page .branches-copy h2{font-size:31px}
+.home-page .branches-copy p{font-size:15px;margin-bottom:10px}
+.home-page .branch-card{min-height:120px;border-radius:15px}
+.home-page .branch-card-info{font-size:8px;padding:7px}
+.home-page .branch-card-info b{font-size:10px}
+.home-page .branch-card-info small{font-size:8px}
+.home-page .why-section{min-height:104px;padding:7px 0 9px}
+.home-page .why-section h2{font-size:19px;margin-bottom:4px}
+.home-page .why-grid{min-height:62px;background-image:url('../1796665317366.png');background-repeat:no-repeat;background-size:100% 100%;background-position:center}
+.home-page .why-icon{display:none}
+.home-page .why-item b{font-size:9px;text-shadow:0 1px 2px #004154}
+.home-page .why-item{min-height:58px;justify-content:flex-end;padding-bottom:0}
+.home-page .explore-section{min-height:260px;padding:35px 0 46px}
+.home-page .postcard{height:156px;border-width:4px}
+.home-page .postcard-stack{height:190px}
+.home-page .footer{min-height:448px;padding:50px 0 12px}
+.home-page .footer-grid{grid-template-columns:.9fr .55fr 1.55fr;gap:30px;padding-bottom:28px}
+.home-page .footer-logo{width:175px;height:92px}
+.home-page .footer-brand-block p{font-size:15px}
+.home-page .footer h3{font-size:15px}
+.home-page .footer-branches{gap:12px}
+.home-page .footer-branches>div{font-size:10px}
+.home-page .footer-branches a{font-size:10px}
+.home-page .footer-bottom{font-size:9px}
+@media(max-width:760px){
+ .home-page>main,.home-page>footer{width:100%}
+ .home-page .container{width:calc(100% - 28px)}
+ .home-page .hero{min-height:0}
+ .home-page .header-inner{height:66px}
+ .home-page .hero-layout{min-height:0;padding:0 0 36px}
+ .home-page .hero-copy{padding:15px 0 10px}
+ .home-page .hero-scene{height:250px;min-height:250px;background-size:auto 660px;background-position:center 1%}
+ .home-page .about-section,.home-page .about-layout{min-height:0}
+ .home-page .about-art{width:100%;min-height:195px;background-position:left 40%;background-size:cover}
+ .home-page .about-copy{padding:18px 0 25px}
+ .home-page .services-section{min-height:0}
+ .home-page .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .home-page .service-card{height:120px;min-height:120px}
+ .home-page .service-card:before{background-size:600% 100%}
+ .home-page .branches-section{min-height:0}
+ .home-page .why-grid{background-size:100% 100%}
+ .home-page .explore-section{min-height:0}
+ .home-page .footer{min-height:0}
+ .home-page .footer-grid{grid-template-columns:1fr;gap:22px}
+}
+@media(prefers-reduced-motion:reduce){.home-page *{transition:none!important}}
