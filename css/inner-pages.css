@@ -497,3 +497,96 @@ button,input,textarea{font:inherit}
 .xd-flight-board:before{display:block;inset:0 0 auto;height:25%;background-image:url('../1796665318063.png');background-size:100% 100%;background-position:center top;background-repeat:no-repeat}
 .xd-flight-plane{display:none}
 .xd-flight-board .xd-footer{top:73%;height:27%;background-image:url('../1796665317510.png');background-size:100% 100%}
+
+
+/* Exact artboard anchors: main service directory, VIP strip and travel CTA */
+.xd-services-board .xd-landing-content{top:18.8%;height:35.1%;left:3.3%;right:3.3%}
+.xd-services-board .xd-service-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:2.7% 3.4%}
+.xd-services-board .xd-service-tile{min-height:0;height:100%;padding:10px 12px 8px;gap:4px;border-radius:28px}
+.xd-services-board .xd-service-tile img{width:clamp(48px,4.6vw,88px);height:clamp(48px,4.6vw,88px);object-fit:contain}
+.xd-services-board .xd-service-tile h2{font-size:clamp(14px,1.15vw,22px);line-height:1.45}
+.xd-services-board .xd-service-tile p{font-size:clamp(11px,.82vw,16px);line-height:1.45}
+.xd-services-board .xd-service-more{min-height:28px;margin-top:3px}
+.xd-services-board .xd-promo{top:56.6%;left:4.5%;right:4.5%;height:9.4%;display:flex;z-index:2;padding:0 6%;background:transparent;border:0;box-shadow:none;border-radius:0;justify-content:flex-end}
+.xd-services-board .xd-promo>div{width:47%;text-align:right}
+.xd-services-board .xd-promo h2{font-size:clamp(23px,2vw,39px);color:#07536a}
+.xd-services-board .xd-promo p{font-size:clamp(13px,1.15vw,22px);color:#315c6a}
+.xd-services-board .xd-promo img{display:none}
+.xd-services-board .xd-promo .xd-gold-link{min-height:38px;padding:5px 22px}
+.xd-services-action{position:absolute;top:67.6%;left:0;right:0;height:13.7%;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;color:white}
+.xd-services-action h2{margin:0;font-size:clamp(24px,2.5vw,48px);color:white}
+.xd-services-action .xd-gold-link{min-width:200px;min-height:54px}
+.xd-services-board .xd-footer{top:82.5%;height:17.5%;background-image:url('../1796665317510.png');background-size:100% 100%}
+.xd-services-board .xd-footer .xd-footer-brand img{width:clamp(110px,12vw,230px);max-height:105px}
+.xd-services-board .xd-footer-column h2{font-size:clamp(14px,1.45vw,28px);margin-bottom:8px}
+.xd-services-board .xd-footer-column b,.xd-services-board .xd-footer-column p,.xd-services-board .xd-footer-column a,.xd-services-board .xd-footer-column span{font-size:clamp(10px,.9vw,17px);line-height:1.65}
+.xd-services-board .xd-footer-brand p{font-size:clamp(12px,1.3vw,25px);line-height:1.7}
+.xd-services-board .xd-copyright{display:block}
+.xd-services-board .xd-service-tile:nth-child(9){grid-column:2}
+.xd-services-board .xd-service-tile:nth-child(10){grid-column:3}
+
+/* The branches layout reproduces the XD branch cards, Yemen map and lower campaign band */
+.xd-branches-map{display:grid;grid-template-columns:1fr 1fr;gap:3%;align-items:center;margin-inline:-2%;padding:18px 3%;background:transparent;border:0;box-shadow:none}
+.xd-branches-map>img{width:100%;height:auto;max-height:none;object-fit:contain}
+.xd-branches-map>div{text-align:right}
+.xd-branches-map h2{font-size:clamp(22px,2vw,38px)}
+.xd-branches-map p{font-size:clamp(14px,1.2vw,23px);line-height:1.9}
+.xd-branch-features{display:flex;justify-content:flex-start;gap:25px;margin:22px 0 8px}
+.xd-branch-features article{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:88px}
+.xd-branch-features img{width:46px;height:46px;object-fit:contain}
+.xd-branch-features b{color:#07536a;font-size:clamp(11px,.9vw,17px)}
+.xd-branches-board .xd-branch-cta{
+ top:66.3%;height:13.5%;background:url('../1798420105343.png') center/100% 100% no-repeat;
+ border:0;margin:0;padding:1.5% 7%;justify-content:center;gap:35px;
+}
+.xd-branches-board .xd-branch-cta h2{font-size:clamp(22px,2.25vw,43px);color:white}
+.xd-branches-board .xd-branch-cta .xd-gold-link{min-width:205px;min-height:56px}
+.xd-branches-board .xd-footer{top:73.1%;height:26.9%}
+
+/* About page: match the XD upper photo/text block, values, five reason cards and suitcase art */
+.xd-about-board .xd-hero-art{height:28.9%}
+.xd-about-layout{top:21.6%;height:18.3%;align-items:center}
+.xd-about-intro{padding:3.2%;border:0;border-radius:0;box-shadow:none;background:transparent}
+.xd-about-intro h2{font-size:clamp(23px,2.1vw,40px)}
+.xd-about-intro p{font-size:clamp(14px,1.15vw,22px);line-height:1.9}
+.xd-about-photo{height:clamp(250px,18.3vw,352px);border-radius:24px}
+.xd-values{top:41%;left:7%;right:7%;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4%}
+.xd-value{min-height:140px;padding:18px 20px;border-radius:27px;background:#f3f7fc;border:1px solid #c7d7e1;box-shadow:0 5px 12px #003b5015}
+.xd-value-icon{width:42px;height:42px;object-fit:contain}
+.xd-value h3{font-size:clamp(18px,1.55vw,30px)}
+.xd-value p{font-size:clamp(12px,.95vw,18px)}
+.xd-about-why{top:49.6%;left:7%;right:7%}
+.xd-about-why h2{font-size:clamp(22px,2.1vw,40px);margin-bottom:2.1%}
+.xd-about-why-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:2.4%}
+.xd-about-why-item{min-height:140px;padding:14px 8px;border-radius:22px;background:#f4f7fb;border:1px solid #c5d7e1;box-shadow:0 5px 12px #003b5015}
+.xd-about-why-item img{width:47px;height:47px;max-width:47px;max-height:47px}
+.xd-about-why-item b{font-size:clamp(12px,.9vw,17px)}
+.xd-about-board:after{content:"";position:absolute;z-index:-1;top:53.3%;left:0;right:0;height:30%;background:url('../file_000000006c0c92118608338ee84e5cd1.png') center/100% 100% no-repeat;pointer-events:none}
+.xd-about-cta{top:68.3%;left:8%;right:8%;padding:0;text-align:right}
+.xd-about-cta h2{font-size:clamp(24px,2.3vw,44px);max-width:58%;margin-bottom:25px}
+.xd-about-cta img{display:none}
+.xd-about-cta .xd-gold-link{min-width:235px;min-height:60px}
+.xd-about-board .xd-footer{top:74.7%;height:25.3%}
+@media(max-width:760px){
+ .xd-services-board .xd-landing-content{top:auto;height:auto}
+ .xd-services-board .xd-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .xd-services-board .xd-service-tile:nth-child(9),.xd-services-board .xd-service-tile:nth-child(10){grid-column:auto}
+ .xd-services-board .xd-promo{top:auto;left:auto;right:auto;height:auto;min-height:148px;display:flex;margin:10px 16px 20px;padding:18px;border-radius:20px;background:#e9f6fc}
+ .xd-services-board .xd-promo>div{width:100%;text-align:center}
+ .xd-services-board .xd-promo img{display:none}
+ .xd-services-action{position:relative;top:auto;left:auto;right:auto;height:175px;margin:0;padding:24px 16px;background:#07536a}
+ .xd-services-board .xd-footer{display:none}
+ .xd-branches-map{display:block;margin:15px 0;padding:16px;background:#eff8fc;border-radius:20px}
+ .xd-branches-map>img{max-height:185px;object-fit:contain}
+ .xd-branch-features{justify-content:space-around;gap:8px}
+ .xd-branch-features img{width:35px;height:35px}
+ .xd-branches-board .xd-branch-cta{position:relative;top:auto;left:auto;right:auto;height:auto;min-height:180px;background-size:auto 100%;background-position:left center;margin-top:14px}
+ .xd-about-layout{top:auto;height:auto}
+ .xd-values{top:auto}
+ .xd-about-why{position:relative;top:auto;left:auto;right:auto;padding:15px 16px}
+ .xd-about-why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .xd-about-cta{top:auto;position:relative;left:auto;right:auto;margin:0;padding:24px 20px 145px;text-align:center}
+ .xd-about-cta h2{max-width:none;font-size:20px}
+ .xd-about-board:after{top:auto;bottom:0;height:260px;background-size:auto 260px;background-position:right bottom}
+ .xd-about-board .xd-footer{display:none}
+}
