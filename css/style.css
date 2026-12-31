@@ -1235,3 +1235,19 @@ html:has(.home-page){font-size:clamp(10.63px,1.384vw,26.57px)}
   }
   .home-page .about-art{background-image:url('../1796686347766.png')!important}
 }
+
+
+/* Match the left/right composition of the original XD artboards. */
+@media (min-width:761px){
+  .home-page .hero-layout{direction:ltr}
+  .home-page .about-layout{direction:ltr}
+  .home-page .explore-layout{direction:ltr}
+  .home-page .hero-copy,
+  .home-page .about-copy,
+  .home-page .explore-copy{direction:rtl}
+}
+@media (max-width:760px){
+  .home-page .hero-layout,
+  .home-page .about-layout,
+  .home-page .explore-layout{direction:rtl}
+}
