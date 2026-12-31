@@ -120,3 +120,24 @@
 #whatsapp-form input[type="tel"]{direction:ltr;text-align:left;unicode-bidi:plaintext}
 #whatsapp-form input::placeholder,#whatsapp-form textarea::placeholder{color:#91a4a8}
 #whatsapp-form input:focus-visible,#whatsapp-form textarea:focus-visible{outline:2px solid #08738a;outline-offset:1px}
+
+
+/* Match the shared inner-page artwork and exact XD hero composites. */
+body { background-color:#f3f9fd; }
+.inner-footer { background:#003f56 url('../1796665317510.png') center top / 100% auto no-repeat; }
+.page-transport .inner-hero,
+.page-airport-transfer .inner-hero {
+  background-image:url('../ثث.png');
+  background-position:center top;
+  background-size:100% auto;
+  background-repeat:no-repeat;
+}
+.page-vip .inner-hero {
+  background-image:url('../5484.png');
+  background-position:center top;
+  background-size:100% auto;
+  background-repeat:no-repeat;
+}
+.page-transport .inner-hero:before,
+.page-airport-transfer .inner-hero:before,
+.page-vip .inner-hero:before { display:none; }
