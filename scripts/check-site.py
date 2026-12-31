@@ -72,6 +72,27 @@ for file in HTML_FILES:
             continue
         if not target.exists(): errors.append(f"{rel}: missing local reference: {ref}")
 
+
+# Validate assets referenced from stylesheets, including page-board artwork.
+for css_file in sorted((ROOT / "css").glob("*.css")):
+    if not css_file.exists():
+        errors.append(f"missing stylesheet: {css_file.relative_to(ROOT)}")
+        continue
+    css = css_file.read_text(encoding="utf-8")
+    for raw in re.findall(r"url\(\s*['\"]?([^'\"\)]+)", css, flags=re.I):
+        raw = raw.strip()
+        parsed = urlsplit(raw)
+        if parsed.scheme or raw.startswith("//") or not parsed.path:
+            continue
+        target = (css_file.parent / unquote(parsed.path)).resolve()
+        try:
+            target.relative_to(ROOT.resolve())
+        except ValueError:
+            errors.append(f"{css_file.relative_to(ROOT)}: reference escapes project: {raw}")
+            continue
+        if not target.exists():
+            errors.append(f"{css_file.relative_to(ROOT)}: missing local asset: {raw}")
+
 if errors:
     print("\n".join("ERROR: " + e for e in errors))
     sys.exit(1)
