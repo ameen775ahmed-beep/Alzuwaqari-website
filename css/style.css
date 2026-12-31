@@ -286,3 +286,37 @@ a:focus-visible,button:focus-visible{outline:3px solid #e2a431;outline-offset:4p
  .home-page .footer-grid{grid-template-columns:1fr;gap:22px}
 }
 @media(prefers-reduced-motion:reduce){.home-page *{transition:none!important}}
+
+/* Exact reference artboard geometry (867 × 2048) */
+@media (min-width:761px){
+  .home-page .hero{height:451px;min-height:451px;padding:0;overflow:hidden}
+  .home-page .header-inner{height:65px}
+  .home-page .hero-layout{height:386px;min-height:386px;padding:0;grid-template-columns:1fr 1.08fr}
+  .home-page .about-section{height:256px;min-height:256px;overflow:hidden}
+  .home-page .about-layout{height:256px;min-height:256px}
+  .home-page .services-section{height:282px;min-height:282px;padding:20px 0 14px;overflow:hidden}
+  .home-page .services-grid{gap:17px}
+  .home-page .service-card{height:105px;min-height:105px}
+  .home-page .branches-section{height:247px;min-height:247px;padding:48px 0 26px;overflow:hidden}
+  .home-page .why-section{height:108px;min-height:108px;padding:7px 0 8px;overflow:hidden}
+  .home-page .why-grid{height:73px;min-height:73px;background:none}
+  .home-page .why-item{position:relative;height:73px;min-height:73px;justify-content:flex-end;padding-bottom:2px}
+  .home-page .why-icon{display:none}
+  .home-page .why-item:before{content:"";display:block;width:46px;height:45px;position:absolute;top:0;left:calc(50% - 23px);background-image:url('../1796665317366.png');background-repeat:no-repeat;background-size:400% auto}
+  .home-page .why-item:nth-child(1):before{background-position:0% 36%}
+  .home-page .why-item:nth-child(2):before{background-position:33.333% 36%}
+  .home-page .why-item:nth-child(3):before{background-position:66.666% 36%}
+  .home-page .why-item:nth-child(4):before{background-position:100% 36%}
+  .home-page .why-item b{font-size:9px}
+  .home-page .explore-section{height:243px;min-height:243px;padding:30px 0 36px;overflow:hidden}
+  .home-page .explore-layout{height:177px}
+  .home-page .postcard-stack{height:177px}
+  .home-page .postcard{height:152px}
+  .home-page .footer{height:461px;min-height:461px;margin-top:0;padding:48px 0 12px;overflow:hidden}
+  .home-page .footer-grid{padding-bottom:24px}
+}
+@media(max-width:760px){
+  .home-page .hero,.home-page .about-section,.home-page .services-section,.home-page .branches-section,.home-page .why-section,.home-page .explore-section,.home-page .footer{height:auto;min-height:0}
+  .home-page .hero-layout,.home-page .about-layout,.home-page .explore-layout{height:auto;min-height:0}
+  .home-page .why-grid{height:auto;min-height:0;background:none}
+}
