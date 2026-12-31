@@ -590,3 +590,32 @@ button,input,textarea{font:inherit}
  .xd-about-board:after{top:auto;bottom:0;height:260px;background-size:auto 260px;background-position:right bottom}
  .xd-about-board .xd-footer{display:none}
 }
+
+
+/* XD measurement pass for all standard service detail cards */
+.xd-panels{top:23.2%;left:11.3%;right:11.3%;height:34.5%;grid-template-rows:repeat(3,minmax(0,1fr));gap:3.3%}
+.xd-panel{padding:3.2% 5.2%;border-radius:30px;border:1.5px solid #dca53f;background:linear-gradient(115deg,rgba(229,241,251,.94),rgba(202,225,244,.95));box-shadow:0 4px 10px rgba(0,65,88,.08)}
+.xd-panel-title{width:70%;min-height:clamp(50px,5.25vw,101px);margin:clamp(-63px,-3.25vw,-28px) auto 15px;padding:6px 16px;border-radius:60px;border:1.5px solid #e2aa38;background:#07536a;color:#fff;font-size:clamp(18px,2.15vw,41px)}
+.xd-panel-icon{flex:0 0 9%;width:9%;max-width:165px;max-height:165px;object-fit:contain}
+.xd-panel-list li{font-size:clamp(15px,1.8vw,35px);line-height:1.72;padding-right:27px}
+.xd-panel-list li:before{width:14px;height:14px;right:2px;top:.82em;border-radius:50%;background:#f2b51a;box-shadow:none}
+.xd-detail-cta{top:66.5%;left:10%}
+.xd-detail-cta .xd-gold-link{min-width:220px;min-height:54px}
+.xd-detail-board .xd-footer,.xd-transport-board .xd-footer,.xd-flight-board .xd-footer{top:70.5%;height:29.5%}
+.xd-translation-board .xd-footer{top:70.5%;height:29.5%}
+.xd-branches-layout{top:20.6%;height:45.8%}
+.xd-branches-map{margin-inline:-2%;padding:16px 3%;gap:2.5%}
+.xd-branches-map>img{max-height:100%;align-self:center}
+.xd-branches-map>div{padding:1% 2%}
+.xd-branches-board .xd-branch-cta{top:63.9%;height:14.9%}
+.xd-branches-board .xd-footer{top:73.1%;height:26.9%}
+@media(max-width:760px){
+ .xd-panels{top:auto;left:auto;right:auto;height:auto;gap:17px}
+ .xd-panel{padding:22px 16px;border-radius:20px}
+ .xd-panel-title{width:auto;min-height:0;margin:0 0 11px;padding:6px 15px;font-size:17px}
+ .xd-panel-icon{flex:0 0 62px;width:62px;max-width:62px;max-height:62px}
+ .xd-panel-list li{font-size:14px;padding-right:19px}
+ .xd-panel-list li:before{width:7px;height:7px}
+ .xd-branches-layout{top:auto;height:auto}
+ .xd-branches-board .xd-branch-cta{top:auto;height:auto;min-height:170px}
+}
