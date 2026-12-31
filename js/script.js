@@ -1,4 +1,7 @@
 (() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
   if (toggle && nav) {
