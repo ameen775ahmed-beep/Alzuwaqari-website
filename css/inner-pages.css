@@ -619,3 +619,136 @@ button,input,textarea{font:inherit}
  .xd-branches-layout{top:auto;height:auto}
  .xd-branches-board .xd-branch-cta{top:auto;height:auto;min-height:170px}
 }
+
+
+/* Final image-layer corrections: use the artboard assets by their actual visual role */
+.xd-flight-board{
+ background-image:url('../1798502099517.png');
+ background-size:100% 100%;
+ background-position:center top;
+ background-repeat:no-repeat;
+}
+.xd-flight-board:before{
+ display:block;
+ inset:0 0 auto;
+ height:24.5%;
+ background-image:var(--flight-hero, url('../file_0000000068cc9208b7a8829ada9a3e2f@1x_1.png'));
+ background-size:100% 100%;
+ background-position:center top;
+ background-repeat:no-repeat;
+}
+.xd-flight-board .xd-footer{top:70.5%;height:29.5%;background-image:url('../1796665317510.png');background-size:100% 100%}
+.xd-contact-board .xd-hero-art{
+ height:24%;
+ background-size:cover;
+ background-position:center 18%;
+ background-repeat:no-repeat;
+}
+.xd-contact-board .xd-footer{top:71.2%;height:28.8%;background-image:url('../1796665317510.png');background-size:100% 100%}
+
+/* Branches: use the exact paired-Ibb/Aden photo cards, the original Yemen map and CTA artwork */
+.xd-branches-layout{top:20.7%;height:45.6%}
+.xd-branch-grid{
+ height:42%;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:0;
+ margin:0 2.2% 1.7%;
+ background:url('../file_000000005524920b8efe3d0e869de7a2.png') center/100% 100% no-repeat;
+}
+.xd-branch-card{
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ justify-content:center;
+ margin:0;
+ padding:9% 8% 7% 5%;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ box-shadow:none;
+ text-align:right;
+}
+.xd-branch-card h2{margin:0 0 8px;color:#07536a;font-size:clamp(15px,1.35vw,26px)}
+.xd-branch-card p,.xd-branch-card a{margin:2px 0;color:#386879;font-size:clamp(10px,.88vw,17px);line-height:1.55}
+.xd-branch-card a[href^="https://maps"]{
+ margin-top:8px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:30px;
+ padding:4px 12px;
+ border-radius:20px;
+ background:#dda03a;
+ color:white;
+ font-size:clamp(9px,.72vw,14px);
+ box-shadow:0 3px 8px #174c5c22;
+}
+.xd-branch-card a[href^="https://maps"]:hover{background:#07536a}
+.xd-branches-map{
+ height:58%;
+ display:flex;
+ flex-direction:row;
+ align-items:center;
+ justify-content:space-between;
+ gap:3%;
+ margin:0;
+ padding:2.5% 4%;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ box-shadow:none;
+}
+.xd-branches-map>img{width:48%;max-height:100%;object-fit:contain}
+.xd-branches-map>div{width:48%;padding:0 2%;text-align:right}
+.xd-branches-map h2{font-size:clamp(18px,1.8vw,35px)}
+.xd-branches-map p{font-size:clamp(12px,1.05vw,20px);line-height:1.75}
+.xd-branch-features{display:flex;justify-content:flex-start;gap:18px;margin:12px 0 8px}
+.xd-branch-features article{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:76px}
+.xd-branch-features img{width:40px;height:40px;object-fit:contain}
+.xd-branch-features b{font-size:clamp(10px,.78vw,15px);color:#07536a}
+.xd-branches-board .xd-branch-cta{
+ top:66.3%;
+ height:13.6%;
+ background:url('../1798420105343.png') center/100% 100% no-repeat;
+ border:0;
+ padding:1.5% 7%;
+ justify-content:center;
+ gap:35px;
+}
+.xd-branches-board .xd-branch-cta h2{font-size:clamp(21px,2.1vw,40px);color:white}
+.xd-branches-board .xd-branch-cta .xd-gold-link{min-width:200px;min-height:54px}
+.xd-branches-board .xd-footer{top:73%;height:27%}
+@media(max-width:760px){
+ .xd-flight-board:before{height:245px;background-size:auto 245px}
+ .xd-contact-board .xd-hero-art{height:245px;background-size:auto 245px;background-position:center top}
+ .xd-branches-layout{top:auto;height:auto}
+ .xd-branch-grid{
+   height:auto;
+   min-height:290px;
+   display:flex;
+   flex-direction:column;
+   gap:10px;
+   margin:0;
+   padding:12px;
+   border-radius:18px;
+   background:#edf8fc;
+ }
+ .xd-branch-card{
+   min-height:130px;
+   padding:18px;
+   border:1px solid #bcd7e1;
+   border-radius:16px;
+   background:rgba(255,255,255,.94);
+   box-shadow:0 5px 14px #034b6314;
+ }
+ .xd-branch-card h2{font-size:17px}
+ .xd-branch-card p,.xd-branch-card a{font-size:12px}
+ .xd-branches-map{height:auto;display:block;margin:12px 0;padding:18px;background:#eff8fc;border-radius:20px}
+ .xd-branches-map>img{width:100%;max-height:180px}
+ .xd-branches-map>div{width:100%;padding:10px 0 0}
+ .xd-branch-features{justify-content:space-around;gap:8px}
+ .xd-branch-features img{width:34px;height:34px}
+ .xd-branches-board .xd-branch-cta{position:relative;top:auto;left:auto;right:auto;height:auto;min-height:175px;background-size:auto 100%;margin-top:14px}
+}
