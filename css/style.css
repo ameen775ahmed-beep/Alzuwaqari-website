@@ -1078,3 +1078,22 @@ html:has(.home-page){font-size:clamp(12px,1.384vw,19.9px)}
   .home-page html{scroll-behavior:auto}
   .home-page *, .home-page *:before, .home-page *:after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+
+/* Directional calibration against the reference composition */
+.home-page .branches-section{direction:ltr}
+.home-page .branches-copy{direction:rtl}
+.home-page .why-grid{direction:ltr}
+.home-page .explore-section{direction:ltr}
+.home-page .explore-copy{direction:rtl}
+.home-page .postcard-stack{direction:ltr}
+.home-page .footer-grid{direction:ltr}
+.home-page .footer-contact,
+.home-page .footer-links,
+.home-page .footer-brand-block{direction:rtl}
+@media(max-width:760px){
+  .home-page .branches-section{direction:ltr;flex-direction:column-reverse}
+  .home-page .why-grid{direction:ltr}
+  .home-page .explore-section{direction:ltr}
+  .home-page .footer-grid{direction:rtl}
+}
