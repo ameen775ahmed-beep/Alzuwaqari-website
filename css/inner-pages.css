@@ -446,3 +446,18 @@ button,input,textarea{font:inherit}
  .xd-contact-promo{top:auto;height:170px}
  .xd-contact-board .xd-footer,.xd-branches-board .xd-footer{display:none}
 }
+
+/* Align the repeated three-card service artboards to the original XD vertical coordinates */
+.xd-panels{top:27.2%;height:42%;gap:3%}
+.xd-detail-cta{top:66.8%}
+.xd-detail-cta .xd-gold-link{min-width:220px;min-height:54px}
+.xd-detail-board .xd-footer{top:73%;height:27%}
+.xd-transport-board .xd-footer{top:73%;height:27%}
+.xd-flight-board .xd-footer{top:73%;height:27%}
+.xd-vip-board .xd-footer{top:71.7%;height:28.3%}
+.xd-contact-board .xd-footer{top:71.2%;height:28.8%}
+.xd-branches-board .xd-footer{top:73%;height:27%}
+@media(max-width:760px){
+ .xd-panels{top:auto;height:auto;gap:17px}
+ .xd-detail-cta{top:auto}
+}
