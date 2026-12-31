@@ -75,7 +75,7 @@ img{max-width:100%;display:block}
 .service-card{display:flex;min-height:142px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:13px 8px 10px;border:1px solid #b8c7cc;border-radius:27px;background:linear-gradient(145deg,#fff,#f2f8fc);box-shadow:0 5px 9px #173a4a13;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .service-card:hover{transform:translateY(-7px);border-color:#0b91ac;box-shadow:0 13px 24px #0a5d751c}
 .service-icon{width:56px;height:55px;display:grid;place-items:center;color:#08758d}
-.service-icon svg{width:53px;height:53px;fill:#087a92;stroke:#07536a;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.service-icon svg{width:53px;height:53px;fill:#087a92;stroke:#07536a;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}\n.service-icon img{display:block;width:100%;height:100%;object-fit:contain}
 .service-card h3{margin:0;color:#164f60;font-size:13px;line-height:1.5;font-weight:700}
 .services-more{margin-top:30px;min-width:148px}
 .branches-section{position:relative;overflow:hidden;padding:64px 0 48px;background:linear-gradient(180deg,#e3f7fd,#f5fcff 50%,#e4f8ff)}
