@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const button = document.querySelector(".mobile-menu");
-  const nav = document.querySelector(".inner-header nav");
+  const nav = document.querySelector(".xd-nav, .inner-header nav");
 
   if (button && nav) {
     const closeMenu = () => {
@@ -24,42 +24,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Make the whole service tile behave as one accessible link, not only its small CTA.
-  document.querySelectorAll(".content-grid .info-card").forEach(card => {
-    const link = card.querySelector("a.gold-link[href]");
-    if (!link) return;
-    card.setAttribute("role", "link");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("aria-label", link.textContent.trim() || card.querySelector("h3")?.textContent.trim() || "عرض التفاصيل");
-    card.addEventListener("click", event => {
-      if (event.target.closest("a")) return;
-      window.location.href = link.href;
-    });
-    card.addEventListener("keydown", event => {
-      if (event.target !== card) return;
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        window.location.href = link.href;
-      }
-    });
-  });
-
   const form = document.querySelector("#whatsapp-form");
   if (!form) return;
-  let status = form.querySelector(".form-status");
-  if (!status) {
-    status = document.createElement("p");
-    status.className = "form-status";
-    status.setAttribute("role", "status");
-    status.setAttribute("aria-live", "polite");
-    form.append(status);
-  }
+
+  const status = form.querySelector(".xd-form-status, .form-status") || (() => {
+    const node = document.createElement("p");
+    node.className = "xd-form-status";
+    node.setAttribute("role", "status");
+    node.setAttribute("aria-live", "polite");
+    form.append(node);
+    return node;
+  })();
 
   const phone = form.elements.namedItem("phone");
   if (phone) {
     phone.setAttribute("inputmode", "tel");
-    phone.setAttribute("pattern", "[0-9+()\\s-]{7,20}");
-    phone.setAttribute("title", "أدخل رقم هاتف صحيحًا باستخدام الأرقام وعلامة + فقط");
+    phone.setAttribute("pattern", "[0-9+()\\\\s-]{7,20}");
+    phone.setAttribute("title", "أدخل رقم هاتف صحيحًا");
   }
 
   form.addEventListener("submit", event => {
@@ -76,13 +57,11 @@ document.addEventListener("DOMContentLoaded", () => {
       "رقم الهاتف: " + String(data.get("phone") || "").trim(),
       "الخدمة المطلوبة: " + String(data.get("service") || "").trim(),
       "الرسالة: " + String(data.get("message") || "").trim()
-    ].join("\n");
+    ].join("\\n");
     const url = "https://wa.me/967774558833?text=" + encodeURIComponent(message);
     const popup = window.open(url, "_blank", "noopener,noreferrer");
-    if (popup) {
-      status.textContent = "تم تجهيز رسالتك. أكمل إرسالها من واتساب.";
-    } else {
-      status.textContent = "تعذّر فتح نافذة واتساب تلقائيًا. استخدم رابط واتساب في الصفحة لإرسال طلبك.";
-    }
+    status.textContent = popup
+      ? "تم تجهيز رسالتك. أكمل إرسالها من واتساب."
+      : "تعذّر فتح نافذة واتساب تلقائيًا. استخدم رابط واتساب في الصفحة لإرسال طلبك.";
   });
 });
