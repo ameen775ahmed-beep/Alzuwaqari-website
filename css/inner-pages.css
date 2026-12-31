@@ -328,3 +328,34 @@ button,input,textarea{font:inherit}
  .xd-transport-board:before,.xd-vip-board:before,.xd-flight-board:before{height:250px;background-size:auto 250px}
  .xd-detail-board .xd-footer,.xd-vip-board .xd-footer{display:none}
 }
+
+/* Service directory follows the supplied 4 / 4 / 2 XD card grid */
+.xd-services-board .xd-landing-content{top:25%;height:42%;left:7%;right:7%}
+.xd-services-board .xd-service-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:2.3% 2.2%}
+.xd-services-board .xd-service-tile{min-height:0;height:100%;padding:12px 14px 10px;gap:5px;border-radius:27px;background:rgba(249,252,255,.88);border:1px solid #b7cdd7;box-shadow:0 5px 13px #00485d13}
+.xd-services-board .xd-service-tile:nth-child(9){grid-column:2}
+.xd-services-board .xd-service-tile:nth-child(10){grid-column:3}
+.xd-services-board .xd-service-tile img{width:clamp(45px,4.1vw,78px);height:clamp(45px,4.1vw,78px)}
+.xd-services-board .xd-service-tile h2{font-size:clamp(14px,1.2vw,23px);line-height:1.45}
+.xd-services-board .xd-service-tile p{font-size:clamp(11px,.85vw,16px);line-height:1.45}
+.xd-service-more{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:3px 12px;border-radius:16px;background:#dfa02e;color:white;font-size:clamp(10px,.75vw,14px);box-shadow:0 3px 7px #b47c2030;transition:background .25s,color .25s,transform .25s}
+.xd-service-tile:hover .xd-service-more,.xd-service-tile:focus-visible .xd-service-more{background:#064a60;color:#fff;transform:translateY(-2px)}
+.xd-services-board .xd-promo{display:none}
+.xd-services-cta{position:absolute;top:84.2%;left:50%;transform:translateX(-50%);z-index:3;min-width:170px;padding:9px 25px;text-align:center;border-radius:28px;background:#e4a02b;color:#fff;font-weight:700;box-shadow:0 5px 14px #003f5433;transition:background .25s,transform .25s}
+.xd-services-cta:hover,.xd-services-cta:focus-visible{background:#07536a;transform:translate(-50%,-3px)}
+.xd-services-board .xd-footer{top:91.5%;height:8.5%;background:none}
+.xd-services-board .xd-footer-brand img{width:150px;max-height:80px}
+.xd-services-board .xd-footer-column h2{font-size:clamp(13px,1.1vw,21px);margin-bottom:4px}
+.xd-services-board .xd-footer-column p,.xd-services-board .xd-footer-column a,.xd-services-board .xd-footer-column span{font-size:clamp(9px,.75vw,14px);line-height:1.4;margin:0}
+.xd-services-board .xd-footer-brand p{font-size:clamp(10px,.8vw,15px);line-height:1.4}
+.xd-services-board .xd-copyright{display:none}
+@media(max-width:760px){
+ .xd-services-board .xd-landing-content{top:auto;height:auto}
+ .xd-services-board .xd-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .xd-services-board .xd-service-tile{height:auto;min-height:175px;padding:14px 10px}
+ .xd-services-board .xd-service-tile:nth-child(9),.xd-services-board .xd-service-tile:nth-child(10){grid-column:auto}
+ .xd-service-more{min-height:26px}
+ .xd-services-cta{position:relative;top:auto;left:auto;transform:none;margin:0 auto 24px;display:table}
+ .xd-services-cta:hover,.xd-services-cta:focus-visible{transform:translateY(-3px)}
+ .xd-services-board .xd-footer{display:none}
+}
