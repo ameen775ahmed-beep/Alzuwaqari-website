@@ -1097,3 +1097,11 @@ html:has(.home-page){font-size:clamp(12px,1.384vw,19.9px)}
   .home-page .explore-section{direction:ltr}
   .home-page .footer-grid{direction:rtl}
 }
+
+
+/* Remove obsolete sprite overlays from the previous homepage build */
+.home-page .hero:before{content:none!important;background:none!important}
+.home-page .service-card:before{content:none!important;background:none!important}
+.home-page .service-card>*{opacity:1!important;pointer-events:auto!important}
+.home-page .why-grid{background-image:none!important}
+.home-page .why-icon{display:inline-flex!important}
