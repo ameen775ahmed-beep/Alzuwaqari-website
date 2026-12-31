@@ -1124,8 +1124,8 @@ html:has(.home-page){font-size:clamp(12px,1.384vw,19.9px)}
 .home-page .service-icon{
   background-image:url('../1796665317877.png');
   background-repeat:no-repeat;
-  background-size:600% 340%;
-  background-position-y:0%;
+  background-size:600% 280%;
+  background-position-y:34%;
 }
 .home-page .service-card:nth-child(1) .service-icon{background-position-x:100%}
 .home-page .service-card:nth-child(2) .service-icon{background-position-x:80%}
