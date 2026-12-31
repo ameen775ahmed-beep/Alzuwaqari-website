@@ -1105,3 +1105,16 @@ html:has(.home-page){font-size:clamp(12px,1.384vw,19.9px)}
 .home-page .service-card>*{opacity:1!important;pointer-events:auto!important}
 .home-page .why-grid{background-image:none!important}
 .home-page .why-icon{display:inline-flex!important}
+
+
+/* Ensure legacy image references are not requested by any pseudo-element */
+.home-page .hero:before,
+.home-page .about-section:before,
+.home-page .service-card:before,
+.home-page .why-item:before{
+  content:none!important;
+  background-image:none!important;
+  background:none!important;
+  display:none!important;
+}
+.home-page .why-grid{background-image:none!important}
