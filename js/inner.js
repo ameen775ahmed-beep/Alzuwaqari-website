@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Make the whole service tile behave as one accessible link, not only its small CTA.
   document.querySelectorAll(".content-grid .info-card").forEach(card => {
-    const link = card.querySelector("a[href]");
+    const link = card.querySelector("a.gold-link[href]");
     if (!link) return;
     card.setAttribute("role", "link");
     card.setAttribute("tabindex", "0");
