@@ -1251,3 +1251,59 @@ html:has(.home-page){font-size:clamp(10.63px,1.384vw,26.57px)}
   .home-page .about-layout,
   .home-page .explore-layout{direction:rtl}
 }
+
+
+/* XD artboard geometry: preserve the original 867 × 2048 proportions at desktop widths. */
+@media (min-width: 761px) {
+  .home-page {
+    --xd-board-width: min(100vw, 1920px);
+    overflow-x: hidden;
+  }
+  .home-page .container,
+  .home-page .header-inner,
+  .home-page .hero-layout,
+  .home-page .about-layout,
+  .home-page .branches-layout,
+  .home-page .explore-layout,
+  .home-page .footer-grid,
+  .home-page .footer-bottom {
+    width: 100%;
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .home-page .hero { height: calc(var(--xd-board-width) * .5202); min-height: 0; }
+  .home-page .about-section { height: calc(var(--xd-board-width) * .3079); min-height: 0; }
+  .home-page .services-section { height: calc(var(--xd-board-width) * .3114); min-height: 0; }
+  .home-page .branches-section { height: calc(var(--xd-board-width) * .3022); min-height: 0; }
+  .home-page .why-section { height: calc(var(--xd-board-width) * .1269); min-height: 0; }
+  .home-page .explore-section { height: calc(var(--xd-board-width) * .3114); min-height: 0; }
+  .home-page .footer { height: calc(var(--xd-board-width) * .4821); min-height: 0; }
+  .home-page .hero-layout,
+  .home-page .about-layout,
+  .home-page .branches-layout,
+  .home-page .explore-layout,
+  .home-page .footer-grid {
+    padding-left: 5.2%;
+    padding-right: 5.2%;
+  }
+  .home-page .hero-scene,
+  .home-page .about-section,
+  .home-page .explore-section {
+    background-size: 100% 100% !important;
+  }
+  .home-page .hero-copy h1 { font-size: clamp(2rem, 3.1vw, 3.8rem); }
+  .home-page .hero-copy p { font-size: clamp(1rem, 1.35vw, 1.65rem); }
+  .home-page .about-copy h2,
+  .home-page .branches-copy h2,
+  .home-page .explore-copy h2 { font-size: clamp(1.8rem, 2.8vw, 3.4rem); }
+  .home-page .about-copy p,
+  .home-page .branches-copy p,
+  .home-page .explore-copy p { font-size: clamp(.95rem, 1.25vw, 1.5rem); }
+  .home-page .service-card { min-width: 0; }
+  .home-page .service-card h3 { font-size: clamp(.8rem, 1.05vw, 1.25rem); }
+  .home-page .why-item b { font-size: clamp(.8rem, 1vw, 1.2rem); }
+  .home-page .footer-brand-block p,
+  .home-page .footer-links a,
+  .home-page .footer-branches a { font-size: clamp(.8rem, 1vw, 1.2rem); }
+}
