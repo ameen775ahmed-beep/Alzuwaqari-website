@@ -309,3 +309,22 @@ button,input,textarea{font:inherit}
  .xd-hero-art{height:245px!important;background-size:auto 245px!important;background-position:center top!important}
  .xd-vip-panels{grid-template-columns:1fr;grid-template-rows:none}
 }
+
+/* Original XD layers: full-height pale canvas, separate scene header, separate dark map footer */
+.xd-detail-board{background-image:url('../1798502099517.png');background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.xd-detail-board:before{height:24%;background-size:cover;background-position:center top}
+.xd-detail-board .xd-footer{top:73%;height:27%;background-image:url('../1796665317510.png');background-size:100% 100%;background-position:center top;background-repeat:no-repeat}
+.xd-transport-board{background-image:url('../1798502099517.png');background-size:100% 100%}
+.xd-transport-board:before{height:25%;background-size:cover;background-position:center top}
+.xd-vip-board{background-image:url('../1798502099517.png');background-size:100% 100%}
+.xd-vip-board:before{height:25%;background-size:cover;background-position:center top}
+.xd-flight-board{background-image:url('../1798502099517.png');background-size:100% 100%}
+.xd-flight-board:before{height:24%;background-size:cover;background-position:center top}
+.xd-vip-board .xd-footer{top:71.7%;height:28.3%}
+.xd-branches-board .xd-footer{background-image:url('../1796665317510.png');background-size:100% 100%}
+@media(max-width:760px){
+ .xd-detail-board{background-size:auto 100%;background-position:center top}
+ .xd-detail-board:before{height:245px;background-size:auto 245px}
+ .xd-transport-board:before,.xd-vip-board:before,.xd-flight-board:before{height:250px;background-size:auto 250px}
+ .xd-detail-board .xd-footer,.xd-vip-board .xd-footer{display:none}
+}
