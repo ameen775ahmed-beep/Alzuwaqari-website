@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "رقم الهاتف: " + String(data.get("phone") || "").trim(),
       "الخدمة المطلوبة: " + String(data.get("service") || "").trim(),
       "الرسالة: " + String(data.get("message") || "").trim()
-    ].join("\\n");
+    ].join("\n");
     const url = "https://wa.me/967774558833?text=" + encodeURIComponent(message);
     const popup = window.open(url, "_blank");
     status.textContent = popup
