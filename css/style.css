@@ -1118,3 +1118,44 @@ html:has(.home-page){font-size:clamp(12px,1.384vw,19.9px)}
   display:none!important;
 }
 .home-page .why-grid{background-image:none!important}
+
+
+/* Reuse the original brand icon artwork for services and trust points */
+.home-page .service-icon{
+  background-image:url('../1796665317877.png');
+  background-repeat:no-repeat;
+  background-size:600% 340%;
+  background-position-y:0%;
+}
+.home-page .service-card:nth-child(1) .service-icon{background-position-x:100%}
+.home-page .service-card:nth-child(2) .service-icon{background-position-x:80%}
+.home-page .service-card:nth-child(3) .service-icon{background-position-x:60%}
+.home-page .service-card:nth-child(4) .service-icon{background-position-x:40%}
+.home-page .service-card:nth-child(5) .service-icon{background-position-x:20%}
+.home-page .service-card:nth-child(6) .service-icon{background-position-x:0%}
+.home-page .service-icon svg{display:none}
+.home-page .why-item{position:relative;justify-content:flex-start}
+.home-page .why-item svg{display:none}
+.home-page .why-item:before{
+  content:"";
+  display:block;
+  width:46px;
+  height:45px;
+  position:absolute;
+  top:0;
+  left:calc(50% - 23px);
+  background-image:url('../1796665317366.png');
+  background-repeat:no-repeat;
+  background-size:400% auto;
+  background-position-y:36%;
+}
+.home-page .why-item:nth-child(1):before{background-position-x:0%}
+.home-page .why-item:nth-child(2):before{background-position-x:33.333%}
+.home-page .why-item:nth-child(3):before{background-position-x:66.666%}
+.home-page .why-item:nth-child(4):before{background-position-x:100%}
+.home-page .why-item b{margin-top:3.8rem}
+@media(max-width:760px){
+  .home-page .why-item{min-height:5.3rem}
+  .home-page .why-item:before{top:.05rem}
+  .home-page .why-item b{margin-top:3.8rem}
+}
