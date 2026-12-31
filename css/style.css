@@ -337,7 +337,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #e2a431;outline-offset:4p
   color:var(--ref-text);
   font-family:Cairo,Arial,sans-serif;
 }
-html:has(.home-page){font-size:clamp(12px,1.384vw,19.9px)}
+html:has(.home-page){font-size:clamp(10.63px,1.384vw,26.57px)}
 .home-page *{box-sizing:border-box}
 .home-page .hero{
   height:37.667rem;
