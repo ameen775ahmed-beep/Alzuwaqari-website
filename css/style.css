@@ -1192,3 +1192,46 @@ html:has(.home-page){font-size:clamp(10.63px,1.384vw,26.57px)}
   .home-page .explore-section{height:21.5rem}
   .home-page .footer{height:37.33rem}
 }
+
+
+/* Restore the exact artwork assets referenced by the original Adobe XD artboard. */
+@media (min-width:761px){
+  .home-page .hero-scene{
+    background-image:url('../1796665318063.png')!important;
+    background-size:100% 100%!important;
+    background-position:center top!important;
+    background-repeat:no-repeat!important;
+  }
+  .home-page .hero:after{content:none!important;background:none!important}
+  .home-page .about-section{
+    background-image:url('../1796686347766.png')!important;
+    background-size:100% 100%!important;
+    background-position:center!important;
+    background-repeat:no-repeat!important;
+  }
+  .home-page .about-section:before{content:none!important;display:none!important}
+  .home-page .about-art{background:none!important;background-image:none!important;clip-path:none!important}
+  .home-page .explore-section{
+    background-image:url('../1796665317582.png')!important;
+    background-size:100% 100%!important;
+    background-position:center!important;
+    background-repeat:no-repeat!important;
+  }
+  .home-page .explore-section:before{content:none!important;display:none!important}
+  .home-page .postcard{display:none!important}
+  .home-page .postcard-stack{height:100%;display:flex;align-items:center;justify-content:center}
+  .home-page .postcard-composite{
+    display:block;
+    width:min(100%,31.3rem);
+    height:auto;
+    object-fit:contain;
+    margin-inline:auto;
+  }
+}
+@media (max-width:760px){
+  .home-page .hero-scene{
+    background-image:url('../1796665318063.png')!important;
+    background-repeat:no-repeat!important;
+  }
+  .home-page .about-art{background-image:url('../1796686347766.png')!important}
+}
