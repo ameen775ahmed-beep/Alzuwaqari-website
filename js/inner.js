@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const phone = form.elements.namedItem("phone");
   if (phone) {
     phone.setAttribute("inputmode", "tel");
-    phone.setAttribute("pattern", "[0-9+()\\\\s-]{7,20}");
+    phone.setAttribute("pattern", "[0-9+()\\s-]{7,20}");
     phone.setAttribute("title", "أدخل رقم هاتف صحيحًا");
   }
 
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "الرسالة: " + String(data.get("message") || "").trim()
     ].join("\\n");
     const url = "https://wa.me/967774558833?text=" + encodeURIComponent(message);
-    const popup = window.open(url, "_blank", "noopener,noreferrer");
+    const popup = window.open(url, "_blank");
     status.textContent = popup
       ? "تم تجهيز رسالتك. أكمل إرسالها من واتساب."
       : "تعذّر فتح نافذة واتساب تلقائيًا. استخدم رابط واتساب في الصفحة لإرسال طلبك.";
