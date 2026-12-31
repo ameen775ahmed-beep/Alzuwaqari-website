@@ -491,3 +491,9 @@ button,input,textarea{font:inherit}
 .xd-about-why-item img{max-width:48px;max-height:48px}
 .xd-contact-headphones{width:30%;max-height:290px}
 @media(max-width:760px){.xd-about-why-item{min-height:112px}}
+
+/* Flight page hero uses the exact landscape plane/city scene asset already in the repository */
+.xd-flight-board{background-image:url('../1798502099517.png');background-size:100% 100%;background-position:center top;background-repeat:no-repeat}
+.xd-flight-board:before{display:block;inset:0 0 auto;height:25%;background-image:url('../1796665318063.png');background-size:100% 100%;background-position:center top;background-repeat:no-repeat}
+.xd-flight-plane{display:none}
+.xd-flight-board .xd-footer{top:73%;height:27%;background-image:url('../1796665317510.png');background-size:100% 100%}
