@@ -304,3 +304,8 @@ button,input,textarea{font:inherit}
  .xd-contact-board .xd-footer{display:none}
  .xd-about-board .xd-footer,.xd-services-board .xd-footer{display:none}
 }
+
+@media(max-width:760px){
+ .xd-hero-art{height:245px!important;background-size:auto 245px!important;background-position:center top!important}
+ .xd-vip-panels{grid-template-columns:1fr;grid-template-rows:none}
+}
