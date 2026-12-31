@@ -1159,3 +1159,23 @@ html:has(.home-page){font-size:clamp(12px,1.384vw,19.9px)}
   .home-page .why-item:before{top:.05rem}
   .home-page .why-item b{margin-top:3.8rem}
 }
+
+
+/* Restore the original gold trust icons from the supplied sprite */
+.home-page .why-item:before{
+  content:""!important;
+  display:block!important;
+  width:46px!important;
+  height:45px!important;
+  position:absolute!important;
+  top:0!important;
+  left:calc(50% - 23px)!important;
+  background-image:url('../1796665317366.png')!important;
+  background-repeat:no-repeat!important;
+  background-size:400% auto!important;
+  background-position-y:36%!important;
+}
+.home-page .why-item:nth-child(1):before{background-position:0% 36%!important}
+.home-page .why-item:nth-child(2):before{background-position:33.333% 36%!important}
+.home-page .why-item:nth-child(3):before{background-position:66.666% 36%!important}
+.home-page .why-item:nth-child(4):before{background-position:100% 36%!important}
