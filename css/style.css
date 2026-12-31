@@ -1373,3 +1373,77 @@ html:has(.home-page){font-size:clamp(10.63px,1.384vw,26.57px)}
   .home-page .footer-links { position:absolute; left:52%; top:29%; width:17%; }
   .home-page .footer-bottom { position:absolute; bottom:2.5%; left:0; right:0; }
 }
+
+
+/* Adobe XD interaction states — implemented on real HTML controls */
+.service-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  transform:translateZ(0);
+  transition:transform .3s cubic-bezier(.2,.75,.25,1),background-color .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.service-card::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border-radius:inherit;
+  background:#fff2dd;
+  opacity:0;
+  transition:opacity .25s ease;
+}
+.service-card:hover,.service-card:focus-visible{
+  transform:translateY(-5px) scale(1.045);
+  border-color:#d9a12f;
+  box-shadow:0 15px 28px rgba(3,68,90,.16);
+}
+.service-card:hover::after,.service-card:focus-visible::after{opacity:1}
+.service-card .service-icon{transition:transform .3s cubic-bezier(.2,.75,.25,1)}
+.service-card:hover .service-icon,.service-card:focus-visible .service-icon{transform:translateY(-5px) scale(1.08)}
+.service-card h3{transition:color .25s ease}
+.service-card:hover h3,.service-card:focus-visible h3{color:#03445a}
+.services-more{
+  width:282px;
+  min-width:0;
+  min-height:69px;
+  margin-top:30px;
+  border:0;
+  border-radius:36px;
+  background:#1280a5;
+  color:#f5f8fd;
+  font-size:16px;
+  box-shadow:0 6px 15px rgba(0,92,126,.16);
+  transition:width .3s ease,min-height .3s ease,background-color .3s ease,color .3s ease,box-shadow .3s ease;
+}
+.services-more:hover,.services-more:focus-visible{
+  width:304px;
+  min-height:79px;
+  background:#e6ded2;
+  color:#005c7e;
+  box-shadow:0 12px 24px rgba(0,92,126,.16);
+  transform:none;
+}
+.services-more span{transition:transform .3s ease}
+.services-more:hover span,.services-more:focus-visible span{transform:translateX(-5px)}
+.small-pill:not(.services-more){transition:background-color .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease}
+.small-pill:not(.services-more):hover,.small-pill:not(.services-more):focus-visible{
+  background:#03445a;
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(3,68,90,.2);
+}
+.button,.small-pill,.service-card{touch-action:manipulation}
+@media(max-width:760px){
+ .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .service-card{min-height:132px}
+ .services-more{width:min(282px,100%)}
+ .services-more:hover,.services-more:focus-visible{width:min(304px,100%)}
+}
+@media(hover:none){
+ .service-card:hover{transform:none;box-shadow:0 5px 9px #173a4a13}
+ .service-card:active{transform:scale(.98);background:#fff2dd}
+}
+@media(prefers-reduced-motion:reduce){
+ .service-card,.service-card::after,.service-icon,.services-more,.small-pill{transition:none!important}
+}
