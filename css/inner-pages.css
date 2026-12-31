@@ -201,7 +201,7 @@ button,input,textarea{font:inherit}
   justify-content:center;
   width:64%;
   min-height:0;
-  margin:-7.2% auto 2.4%;
+  margin:clamp(-42px,-2vw,-18px) auto 14px;
   padding:7px 16px;
   border:1px solid #e2a638;
   background:#07516a;
