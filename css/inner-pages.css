@@ -486,3 +486,8 @@ button,input,textarea{font:inherit}
 .xd-about-why-item:nth-child(3) img{width:43px;height:43px}
 .xd-about-why-item:nth-child(4) img{width:43px;height:43px}
 .xd-about-why-item:nth-child(5) img{width:43px;height:43px}
+
+.xd-about-why-item{min-height:140px}
+.xd-about-why-item img{max-width:48px;max-height:48px}
+.xd-contact-headphones{width:30%;max-height:290px}
+@media(max-width:760px){.xd-about-why-item{min-height:112px}}
