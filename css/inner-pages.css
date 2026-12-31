@@ -141,3 +141,76 @@ body { background-color:#f3f9fd; }
 .page-transport .inner-hero:before,
 .page-airport-transfer .inner-hero:before,
 .page-vip .inner-hero:before { display:none; }
+
+
+/* Real card and form interaction states from the XD component system */
+.content-grid .info-card{
+  cursor:pointer;
+  position:relative;
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),background .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+.content-grid .info-card:hover,.content-grid .info-card:focus-within{
+  transform:translateY(-5px);
+  background:linear-gradient(145deg,#fff8ed,#fff2dd);
+  border-color:#d9a12f;
+  box-shadow:0 15px 30px rgba(3,68,90,.12);
+}
+.content-grid .info-card .gold-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  border-radius:24px;
+  transition:background .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.content-grid .info-card:hover .gold-link,.content-grid .info-card:focus-within .gold-link{
+  background:#03445a;
+  color:#fff;
+  transform:translateY(-1px);
+}
+#whatsapp-form input,#whatsapp-form textarea{
+  min-height:58px;
+  border:1px solid #cbdfe4;
+  border-radius:9px;
+  background:#fff;
+  padding:14px 17px;
+  font-family:inherit;
+  font-size:14px;
+  transition:border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+#whatsapp-form input:hover,#whatsapp-form textarea:hover{border-color:#77b7c5}
+#whatsapp-form input:focus,#whatsapp-form textarea:focus{
+  border-color:#087b96;
+  background:#fbfeff;
+  box-shadow:0 0 0 4px rgba(8,123,150,.12);
+}
+#whatsapp-form input:user-invalid,#whatsapp-form textarea:user-invalid{border-color:#c65a4c}
+#whatsapp-form button{
+  min-height:64px;
+  padding:12px 24px;
+  border-radius:8px;
+  background:#fda403;
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  box-shadow:0 7px 18px rgba(180,112,0,.18);
+  transition:background .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+#whatsapp-form button:hover,#whatsapp-form button:focus-visible{
+  background:#00486d;
+  box-shadow:0 12px 24px rgba(0,72,109,.2);
+  transform:translateY(-2px);
+}
+#whatsapp-form button:active{transform:translateY(0) scale(.99)}
+#whatsapp-form .form-status{
+  min-height:24px;
+  margin:8px 0 0;
+  color:#07536a;
+  font-size:12px;
+}
+@media(hover:none){
+ .content-grid .info-card:hover{transform:none;box-shadow:0 8px 22px #0a52620a;background:linear-gradient(145deg,#f5fbfc,#e8f4f6)}
+}
+@media(prefers-reduced-motion:reduce){
+ .content-grid .info-card,#whatsapp-form input,#whatsapp-form textarea,#whatsapp-form button{transition:none!important}
+}
