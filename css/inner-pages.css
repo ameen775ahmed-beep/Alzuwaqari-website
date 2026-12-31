@@ -414,7 +414,7 @@ button,input,textarea{font:inherit}
 }
 .xd-transport-board:before{display:block;height:25%;background-image:var(--board-image);background-size:100% 100%;background-position:center top}
 .xd-flight-board{
- background-image:url('../1798502099517.png'),url('../1798515597395.jpg');
+ background-image:url('../1798502099517.png'),url('../1796665318063.png');
  background-size:100% 100%,100% 100%;
  background-position:center top,center top;
 }
