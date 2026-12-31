@@ -1179,3 +1179,16 @@ html:has(.home-page){font-size:clamp(10.63px,1.384vw,26.57px)}
 .home-page .why-item:nth-child(2):before{background-position:33.333% 36%!important}
 .home-page .why-item:nth-child(3):before{background-position:66.666% 36%!important}
 .home-page .why-item:nth-child(4):before{background-position:100% 36%!important}
+
+
+/* Final section-height calibration from the supplied 867 × 2048 homepage reference.
+   Values are proportional to the reference artboard; mobile layout remains content-driven. */
+@media (min-width:761px){
+  .home-page .hero{height:37.58rem}
+  .home-page .about-section{height:22.17rem}
+  .home-page .services-section{height:22.5rem}
+  .home-page .branches-section{height:20.83rem}
+  .home-page .why-section{height:8.75rem}
+  .home-page .explore-section{height:21.5rem}
+  .home-page .footer{height:37.33rem}
+}
