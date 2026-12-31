@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import re, sys
+
+ROOT = Path(__file__).resolve().parents[1]
+HTML_FILES = [ROOT / "index.html", *sorted((ROOT / "pages").glob("*.html"))]
+VOID = {"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
+
+class Audit(HTMLParser):
+    def __init__(self, path):
+        super().__init__(convert_charrefs=True)
+        self.path = path
+        self.stack = []
+        self.ids = set()
+        self.errors = []
+        self.refs = []
+        self.lang_ok = False
+        self.title_seen = False
+        self.viewport_seen = False
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "html":
+            self.lang_ok = a.get("lang") == "ar" and a.get("dir") == "rtl"
+        if tag == "title": self.title_seen = True
+        if tag == "meta" and a.get("name", "").lower() == "viewport": self.viewport_seen = True
+        if "id" in a:
+            if a["id"] in self.ids: self.errors.append(f"duplicate id: {a['id']}")
+            self.ids.add(a["id"])
+        for key in ("href","src"):
+            value = a.get(key)
+            if value: self.refs.append(value)
+        if tag not in VOID: self.stack.append(tag)
+    def handle_endtag(self, tag):
+        if tag in VOID: return
+        if tag in self.stack:
+            while self.stack:
+                popped = self.stack.pop()
+                if popped == tag: break
+        else:
+            self.errors.append(f"unexpected closing tag: {tag}")
+
+errors = []
+if len(HTML_FILES) != 16:
+    errors.append(f"expected 16 HTML pages, found {len(HTML_FILES)}")
+for file in HTML_FILES:
+    if not file.exists():
+        errors.append(f"missing page: {file.relative_to(ROOT)}")
+        continue
+    parser = Audit(file)
+    try:
+        parser.feed(file.read_text(encoding="utf-8"))
+        parser.close()
+    except Exception as exc:
+        errors.append(f"{file.relative_to(ROOT)}: HTML parse error: {exc}")
+        continue
+    rel = file.relative_to(ROOT)
+    if not parser.lang_ok: errors.append(f"{rel}: missing Arabic RTL html attributes")
+    if not parser.title_seen: errors.append(f"{rel}: missing title")
+    if not parser.viewport_seen: errors.append(f"{rel}: missing viewport meta")
+    errors.extend(f"{rel}: {e}" for e in parser.errors)
+    for ref in parser.refs:
+        parsed = urlsplit(ref)
+        if parsed.scheme or ref.startswith(("#","//")): continue
+        path = unquote(parsed.path)
+        if not path: continue
+        target = (file.parent / path).resolve()
+        try: target.relative_to(ROOT.resolve())
+        except ValueError:
+            errors.append(f"{rel}: reference escapes project: {ref}")
+            continue
+        if not target.exists(): errors.append(f"{rel}: missing local reference: {ref}")
+
+if errors:
+    print("\n".join("ERROR: " + e for e in errors))
+    sys.exit(1)
+print(f"Site audit passed: {len(HTML_FILES)} HTML pages and all local asset/page references resolved.")
