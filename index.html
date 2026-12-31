@@ -3,65 +3,201 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#075b73">
-  <meta name="description" content="مكتب الزوقري للسفريات والسياحة — خدمات السفر والتأشيرات والحجوزات والنقل.">
-  <title>مكتب الزوقري للسفريات والسياحة</title>
+  <meta name="theme-color" content="#087c98">
+  <meta name="description" content="الزوقري للسفريات والسياحة — خدمات السفر والسياحة والحجوزات والتأشيرات والنقل.">
+  <title>الزوقري للسفريات والسياحة</title>
+  <link rel="preload" href="Cairo-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/script.js"></script>
 </head>
-<body>
-  <div class="topbar"><div class="container topbar-inner"><span>رحلتك تبدأ معنا بثقة وراحة</span><a href="pages/contact.html">تواصل معنا <span aria-hidden="true">←</span></a></div></div>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="مكتب الزوقري - الرئيسية"><img class="brand-logo" src="3.png" alt="شعار مكتب الزوقري للسفريات والسياحة"><span><strong>الزوقري</strong><small>للسفريات والسياحة</small></span></a>
-      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="main-nav" aria-label="القائمة الرئيسية">
-        <a class="active" href="#home">الرئيسية</a><a href="pages/about.html">من نحن</a><a href="pages/services.html">خدماتنا</a><a href="pages/branches.html">فروعنا</a><a href="pages/contact.html">تواصل معنا</a>
-      </nav>
-      <a class="header-cta" href="pages/contact.html">اطلب خدمتك <span>↗</span></a>
-    </div>
-  </header>
+<body class="home-page">
   <main>
     <section class="hero" id="home">
-      <div class="hero-shape shape-one"></div><div class="hero-shape shape-two"></div>
+      <header class="site-header">
+        <div class="container header-inner">
+          <a class="brand" href="#home" aria-label="الزوقري للسفريات والسياحة - الرئيسية">
+            <img class="brand-logo" src="3.png" alt="شعار الزوقري للسفريات والسياحة">
+          </a>
+          <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <nav class="main-nav" aria-label="القائمة الرئيسية">
+            <a class="active" href="#home">الرئيسية</a>
+            <a href="#about">نبذة عنا</a>
+            <a href="#services">خدماتنا</a>
+            <a href="#branches">فروعنا</a>
+            <a href="#contact">تواصل معنا</a>
+          </nav>
+        </div>
+      </header>
+
       <div class="container hero-layout">
         <div class="hero-copy">
-          <span class="eyebrow"><i></i> شريكك الموثوق في السفر</span>
-          <h1>نسهّل رحلتك،<br><em>ونعتني بتفاصيلها</em></h1>
-          <p>يقدم مكتب الزوقري للسفريات والسياحة خدمات حجز تذاكر الطيران والفنادق، والتأشيرات، والنقل، والترجمة والتصديق، والحج والعمرة، وخدمات كبار الشخصيات.</p>
-          <div class="hero-actions"><a class="button button-gold" href="pages/services.html">اكتشف خدماتنا <span>←</span></a><a class="text-link" href="pages/contact.html">تواصل مع فريقنا <span>↗</span></a></div>
-          <div class="hero-note"><span class="note-icon">✦</span><span><b>خدمات سفر متكاملة</b><small>نرافقك في كل خطوة من رحلتك</small></span></div>
+          <h1>الزوقري للسفريات والسياحة</h1>
+          <p class="hero-subtitle">رحلتك لحظات ممتعة، نحن نعينك لترتيب تفاصيلها</p>
+          <span class="gold-rule"></span>
+          <p class="hero-description">نقدم لكم أرقى خدمات السفر والسياحة بكل احترافية لنصنع رحلتك أكثر سهولة وراحة.</p>
+          <div class="hero-actions">
+            <a class="button button-outline" href="#services">خدماتنا <span aria-hidden="true">‹</span></a>
+            <a class="button button-primary" href="#contact">تواصل معنا <span aria-hidden="true">‹</span></a>
+          </div>
         </div>
-        <div class="hero-visual hero-photo" aria-label="السفر والسياحة">
-          <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
-          <div class="travel-card"><span class="plane">✈</span><span class="card-label">YOUR JOURNEY</span><strong>رحلة تبدأ<br>بخطوة واثقة</strong><div class="route"><i></i><span></span><i></i></div><div class="route-labels"><small>البداية</small><small>وجهتك</small></div></div>
-          <div class="floating-stamp">TRAVEL<br><b>WITH</b><br>CONFIDENCE</div><div class="visual-spark">✧</div>
+        <div class="hero-scene" aria-label="مشهد سفر ومعالم عالمية">
+          <img src="1798420209347.jpg" alt="معالم سياحية عالمية" fetchpriority="high">
+          <span class="hero-plane" aria-hidden="true">✈</span>
+          <span class="hero-earth" aria-hidden="true"></span>
+          <span class="hero-cloud cloud-one" aria-hidden="true"></span>
+          <span class="hero-cloud cloud-two" aria-hidden="true"></span>
         </div>
       </div>
-      <div class="hero-bottom"><div class="container"><span>خبرة في خدمات السفر والسياحة</span><span class="bottom-line"></span><span>اهتمام بالتفاصيل · ثقة في التعامل</span></div></div>
+      <div class="hero-wave hero-wave-one"></div>
+      <div class="hero-wave hero-wave-two"></div>
     </section>
-    <section class="trust-strip"><div class="container trust-grid"><div><b>01</b><span>خدمات متنوعة</span></div><div><b>02</b><span>متابعة واهتمام</span></div><div><b>03</b><span>حلول تناسب احتياجك</span></div><div><b>04</b><span>وجهتك أولويتنا</span></div></div></section>
-    <section class="section about-section" id="about"><div class="container about-grid"><div class="section-kicker"><span>من نحن</span><i></i></div><div><h2>نضع راحتك في <em>مقدمة أولوياتنا</em></h2><p class="section-lead">مكتب الزوقري للسفريات والسياحة مكتب متخصص في تقديم خدمات السفر والسياحة، ويعمل على توفير تجربة سفر مريحة ومميزة من خلال مجموعة متنوعة من الخدمات التي تلبي احتياجات المسافرين.</p><a class="under-link" href="pages/about.html">تعرّف علينا أكثر <span>←</span></a></div><div class="about-note"><span>✦</span><p>كل رحلة لها حكاية،<br>ونحن هنا لنجعل بدايتها أسهل.</p></div></div></section>
-    <section class="section services-section" id="services"><div class="container"><div class="section-heading"><div><div class="section-kicker"><span>خدماتنا</span><i></i></div><h2>كل ما تحتاجه لرحلتك<br><em>في مكان واحد</em></h2></div><p>مجموعة من الخدمات المصممة لتختصر عليك الوقت والجهد، وتمنحك خيارات متعددة للسفر والتنقل.</p></div>
-      <div class="services-grid">
-        <a class="service-card featured" href="pages/flight.html"><span class="service-number">01</span><span class="service-icon">✈</span><h3>حجز تذاكر الطيران</h3><p>رحلات إلى جميع أنحاء العالم، مع خيارات للحجز الدولي والداخلي وخدمات متابعة الحجز.</p><span class="card-arrow">↗</span></a>
-        <a class="service-card" href="pages/hotels.html"><span class="service-number">02</span><span class="service-icon">⌂</span><h3>حجز الفنادق</h3><p>خيارات إقامة اقتصادية وفاخرة، وحجوزات للغرف الفردية والزوجية والعائلية.</p><span class="card-arrow">↗</span></a>
-        <a class="service-card" href="pages/visas.html"><span class="service-number">03</span><span class="service-icon">▱</span><h3>التأشيرات</h3><p>التأشيرات السياحية والعلاجية والدراسية، وتأشيرات الزيارة والعمل والترانزيت.</p><span class="card-arrow">↗</span></a>
-        <a class="service-card" href="pages/transport.html"><span class="service-number">04</span><span class="service-icon">⇄</span><h3>النقل البري</h3><p>حجز تذاكر النقل بين المدن، ورحلات مريحة وآمنة بمواعيد مرنة.</p><span class="card-arrow">↗</span></a>
-        <a class="service-card" href="pages/airport-transfer.html"><span class="service-number">05</span><span class="service-icon">⌖</span><h3>التوصيل من وإلى المطارات</h3><p>خدمات التوصيل من وإلى المطارات، مع ترتيبات الاستقبال والنقل.</p><span class="card-arrow">↗</span></a>
-        <a class="service-card" href="pages/hajj-umrah.html"><span class="service-number">06</span><span class="service-icon">☾</span><h3>الحج والعمرة</h3><p>تنظيم رحلات العمرة والحج، وتوفير الباقات وحجوزات الفنادق والتنقلات.</p><span class="card-arrow">↗</span></a>
-        <a class="service-card" href="pages/translation.html"><span class="service-number">07</span><span class="service-icon">文</span><h3>ترجمة الوثائق وتصديق الأوراق</h3><p>ترجمة الوثائق الرسمية والطبية والشهادات والعقود، وخدمات التصديق.</p><span class="card-arrow">↗</span></a>
-        <a class="service-card" href="pages/vip.html"><span class="service-number">08</span><span class="service-icon">♧</span><h3>خدمات كبار الشخصيات</h3><p>تقديم خدمات خاصة لكبار الشخصيات، مع الاهتمام بتفاصيل الاستقبال والتنقل.</p><span class="card-arrow">↗</span></a>
-        <a class="service-card" href="pages/work-visas.html"><span class="service-number">09</span><span class="service-icon">▤</span><h3>تأشيرات الأيدي العاملة</h3><p>تجهيز المستندات ومتابعة إجراءات تأشيرات العمل والعقود.</p><span class="card-arrow">↗</span></a>
-        <a class="service-card" href="pages/legal.html"><span class="service-number">10</span><span class="service-icon">⚖</span><h3>الاستشارات القانونية</h3><p>استشارات الهجرة والسفر والإقامة والعمل، ومراجعة الوثائق والتنسيق القانوني.</p><span class="card-arrow">↗</span></a>
-        <a class="service-card" href="pages/visit-visas.html"><span class="service-number">11</span><span class="service-icon">♧</span><h3>تأشيرات الزيارات العائلية والسياحية</h3><p>توضيح متطلبات الزيارة ومتابعة الطلب.</p><span class="card-arrow">↗</span></a>
+
+    <section class="about-section" id="about">
+      <div class="container about-layout">
+        <div class="about-copy">
+          <div class="section-title"><span></span><h2>نبذة عنا</h2><span></span></div>
+          <p>الزوقري للسفريات والسياحة وكالة رائدة في مجال السفر والسياحة، تمتلك خبرة واسعة وخدمات متميزة تلبي احتياجات المسافرين، وتوفر لهم أفضل الحلول بأعلى معايير الجودة والاحترافية.</p>
+          <a class="small-pill" href="pages/about.html">المزيد عنا <span aria-hidden="true">‹</span></a>
+        </div>
+        <div class="about-art" role="img" aria-label="حقيبة سفر وخريطة العالم">
+          <div class="about-map"></div>
+          <div class="about-palm palm-one" aria-hidden="true">🌴</div>
+          <div class="suitcase">
+            <span class="case-handle"></span>
+            <span class="case-lock"></span>
+            <img src="3.png" alt="" class="case-logo">
+            <span class="case-wheel wheel-one"></span><span class="case-wheel wheel-two"></span>
+          </div>
+          <div class="travel-hat" aria-hidden="true"></div>
+          <div class="map-roll" aria-hidden="true"></div>
+        </div>
       </div>
-      <div class="more-services"><span>استعرض تفاصيل كل خدمة ومتطلباتها من صفحة الخدمات.</span><a href="pages/contact.html">استفسر عن الخدمة <b>←</b></a></div>
-    </div></section>
-    <section class="journey-band"><div class="container journey-inner"><div><span class="eyebrow light"><i></i> جاهزون لمساعدتك</span><h2>خطوتك القادمة<br>تبدأ من هنا.</h2></div><a class="button button-light" href="pages/contact.html">ابدأ بالتواصل معنا <span>↗</span></a><div class="band-decoration">✧</div></div></section>
-    <section class="section branches-section" id="branches"><div class="container branches-grid"><div><div class="section-kicker"><span>فروعنا</span><i></i></div><h2>قريبون منك،<br><em>أينما كنت.</em></h2><p class="section-lead">تواصل مع المكتب للاستفسار عن مواقع الفروع ومواعيد العمل والخدمة الأقرب إليك.</p></div><div class="branch-panel"><span class="branch-pin">⌖</span><div><small>معلومات الفروع</small><h3>يسعدنا استقبال استفساراتك</h3><p>يمكنك الوصول إلى فرعينا في إب وعدن مباشرة عبر الخريطة.</p><a href="https://maps.app.goo.gl/LbWba1T7rymk3dDx6?g_st=aw" target="_blank" rel="noopener">موقع فرع إب على الخريطة ↗</a><a href="https://maps.app.goo.gl/gk5sUjUYvdXUVEEDA?g_st=aw" target="_blank" rel="noopener">موقع فرع عدن على الخريطة ↗</a><a href="pages/branches.html">تفاصيل الفروع وأرقام التواصل <b>←</b></a></div></div></div></section>
-    <section class="contact-section" id="contact"><div class="container contact-layout"><div><div class="section-kicker light"><span>تواصل معنا</span><i></i></div><h2>يسعدنا أن نكون<br><em>جزءًا من رحلتك.</em></h2><p>أخبرنا بما تحتاج إليه، وسيقوم فريقنا بمساعدتك في معرفة التفاصيل والخطوات التالية.</p></div><div class="contact-card"><span class="contact-card-icon">✦</span><h3>للاستفسار وطلب الخدمات</h3><p>تواصل مع مكتب الزوقري للسفريات والسياحة عبر قنوات التواصل المعتمدة.</p><a class="button button-gold" href="pages/contact.html">راسلنا الآن <span>↗</span></a><small>للاطلاع على قنوات التواصل المعتمدة، انتقل إلى صفحة التواصل.</small></div></div></section>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-title"><span></span><h2>خدماتنا</h2><span></span></div>
+        <p class="section-intro">مجموعة كاملة من خدمات السفر والسياحة</p>
+        <div class="services-grid">
+          <a class="service-card" href="pages/flight.html">
+            <span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 37 56 8c3-2 6 1 4 4L32 60l-7-20-18-3Z"/><path d="m25 40 11-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+            <h3>حجز تذاكر<br>الطيران</h3>
+          </a>
+          <a class="service-card" href="pages/hotels.html">
+            <span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 56V18h46v38M4 56h56M18 18V8h28v10M18 28h8v8h-8zm20 0h8v8h-8zM18 42h8v8h-8zm20 0h8v8h-8z"/></svg></span>
+            <h3>حجز الفنادق</h3>
+          </a>
+          <a class="service-card" href="pages/visas.html">
+            <span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 7h29l5 43-28 7-6-50Z"/><path d="M25 18h17M26 27h14M28 36h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="46" r="8" fill="#f1b53e"/></svg></span>
+            <h3>التأشيرات السياحية<br>والعلاجية والدراسية</h3>
+          </a>
+          <a class="service-card" href="pages/services.html">
+            <span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 49c7-12 15-12 22 0 6-17 17-17 28 0M13 26c0-8 4-14 11-17-1 9-4 14-11 17Zm18-3c0-9 5-16 13-19-1 11-5 17-13 19Zm14 1c4-6 10-8 16-7-4 7-9 9-16 7Z"/><path d="M5 55h54" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+            <h3>تنظيم الرحلات<br>السياحية</h3>
+          </a>
+          <a class="service-card" href="pages/transport.html">
+            <span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 17h38v28H7zM45 27h8l7 9v9H45z"/><path d="M13 23h26v13H13zM48 32h7l4 5H48z" fill="#dff4f7"/><circle cx="19" cy="48" r="6"/><circle cx="50" cy="48" r="6"/></svg></span>
+            <h3>خدمات النقل<br>والتوصيل</h3>
+          </a>
+          <a class="service-card" href="pages/hajj-umrah.html">
+            <span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 19 32 9l20 10v34H12z"/><path d="M12 19h40v9H12zM24 33h16v20H24z" fill="#d6edf1"/><path d="M20 14h24" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+            <h3>خدمات العمرة<br>والحج</h3>
+          </a>
+        </div>
+        <a class="small-pill services-more" href="pages/services.html">المزيد من الخدمات <span aria-hidden="true">‹</span></a>
+      </div>
+    </section>
+
+    <section class="branches-section" id="branches">
+      <div class="branches-wave"></div>
+      <div class="container branches-layout">
+        <div class="branches-copy">
+          <h2>فروعنا</h2>
+          <p>قريبون منكم في أهم المدن</p>
+          <a class="small-pill" href="pages/branches.html">تعرف أكثر <span aria-hidden="true">‹</span></a>
+        </div>
+        <div class="branch-cards">
+          <a class="branch-card branch-aden" href="https://maps.app.goo.gl/gk5sUjUYvdXUVEEDA?g_st=aw" target="_blank" rel="noopener">
+            <span class="branch-city-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="branch-card-info"><b>الفرع الثاني - عدن</b><small>عدن، المنصورة، شارع التسعين</small><small>+967 776446141</small><small>+967 771371100</small><small>+967 774558833</small></span>
+          </a>
+          <a class="branch-card branch-ibb" href="https://maps.app.goo.gl/LbWba1T7rymk3dDx6?g_st=aw" target="_blank" rel="noopener">
+            <span class="branch-city-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="branch-card-info"><b>الفرع الرئيسي - إب</b><small>إب، بداية شارع بغداد</small><small>+967 733044466</small><small>+967 774554534</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-section" aria-labelledby="why-title">
+      <div class="container">
+        <h2 id="why-title">لماذا تختارنا؟</h2>
+        <div class="why-grid">
+          <div class="why-item"><span class="why-icon">★</span><b>خبرة طويلة في المجال</b></div>
+          <div class="why-item"><span class="why-icon">▤</span><b>أسعار منافسة</b></div>
+          <div class="why-item"><span class="why-icon">✓</span><b>أمان وموثوقية</b></div>
+          <div class="why-item"><span class="why-icon">☏</span><b>دعم ومتابعة مستمرة</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="explore-section">
+      <div class="container explore-layout">
+        <div class="postcard-stack" aria-label="صور وجهات سياحية">
+          <div class="postcard postcard-one"><img src="1798420209347.jpg" alt="وجهة سياحية عالمية" loading="lazy"></div>
+          <div class="postcard postcard-two"><img src="1798420232842.jpg" alt="منتجع سياحي" loading="lazy"></div>
+          <div class="postcard postcard-three"><img src="1798420209347.jpg" alt="معالم سياحية" loading="lazy"></div>
+          <span class="postcard-plane" aria-hidden="true">✈</span>
+        </div>
+        <div class="explore-copy">
+          <h2>اكتشف العالم معنا</h2>
+          <p>مع الزوقري للسفريات والسياحة..</p>
+          <p>رحلتك إلى أجمل الوجهات حول العالم</p>
+          <a class="button button-gold" href="pages/contact.html">تواصل معنا <span aria-hidden="true">‹</span></a>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="footer"><div class="container footer-main"><a class="brand footer-brand" href="#home"><img class="brand-logo" src="3.png" alt="شعار مكتب الزوقري للسفريات والسياحة"><span><strong>الزوقري</strong><small>للسفريات والسياحة</small></span></a><p>رحلتك تبدأ معنا بثقة وراحة.</p><a href="#home">العودة إلى الأعلى ↑</a></div><div class="container footer-bottom"><span>© <span id="year"></span> مكتب الزوقري للسفريات والسياحة</span><span>جميع الحقوق محفوظة</span></div></footer>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand-block">
+        <a href="#home" class="footer-logo"><img src="3.png" alt="الزوقري للسفريات والسياحة"></a>
+        <p>رحلتك لحظات ممتعة نحن<br>نعونك لترتيب تفاصيلها</p>
+      </div>
+      <div class="footer-links">
+        <h3>روابط سريعة</h3>
+        <a href="#home">الرئيسية</a>
+        <a href="#about">نبذة عنا</a>
+        <a href="#branches">فروعنا</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+      <div class="footer-contact">
+        <h3>تواصل معنا</h3>
+        <div class="footer-branches">
+          <div>
+            <b>الفرع الرئيسي - إب</b>
+            <span>إب - بداية شارع بغداد</span>
+            <a href="tel:+967733044466">+967 733044466</a>
+            <a href="tel:+967774554534">+967 774554534</a>
+          </div>
+          <div>
+            <b>الفرع الثاني - عدن</b>
+            <span>عدن - المنصورة شارع التسعين</span>
+            <a href="tel:+967776446141">+967 776446141</a>
+            <a href="tel:+967771371100">+967 771371100</a>
+            <a href="https://wa.me/967774558833" target="_blank" rel="noopener">+967 774558833</a>
+          </div>
+        </div>
+        <a class="footer-email" href="mailto:Alzokaritravel2021@gmail.com">Alzokaritravel2021@gmail.com</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> الزوقري للسفريات والسياحة - جميع الحقوق محفوظة</span>
+    </div>
+  </footer>
 </body>
 </html>
