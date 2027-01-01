@@ -1,0 +1,25 @@
+name: Site quality checks
+on:
+  push:
+    branches: [rebuild/website-structure, main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate page structure and local references
+        run: python scripts/check-site.py
+      - name: Validate JavaScript syntax
+        run: |
+          node --check js/script.js
+          node --check js/inner.js
