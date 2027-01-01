@@ -25,6 +25,8 @@ Latest update (2027-01-01): all 16 desktop and 16 mobile full-page captures, plu
 
 ## أحدث معاينات كاملة — 1 يناير 2027
 
+- [PDF - 32 لقطة كاملة (16 كمبيوتر + 16 هاتف)](site-screenshots-comparison.pdf)
+
 - لوحة الصفحات الكاملة — الكمبيوتر 1440px: desktop-full-page-contact-sheet.jpg
 - لوحة الصفحات الكاملة — الهاتف 390px: mobile-full-page-contact-sheet.jpg
 - لقطات كل صفحة على الكمبيوتر موجودة في desktop/، وعلى الهاتف في mobile/، بصيغ JPG كاملة الارتفاع.
