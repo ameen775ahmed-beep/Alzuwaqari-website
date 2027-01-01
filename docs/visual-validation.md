@@ -1,9 +1,31 @@
-# Visual validation
+# Visual validation and screenshot report
 
-- Source comparison: PDF page 9 (homepage) and the matching Adobe XD artboard.
-- Captures: artifacts/homepage-desktop.jpg (1280 px viewport) and artifacts/homepage-mobile.jpg (390 px viewport).
-- Automated route checks: 16 HTML routes at 1280 px and 390 px (32 checks).
-- Results: HTTP 200 on all routes; zero horizontal overflow; zero broken image elements; zero external image sources; Cairo font check passed; zero page JavaScript errors.
-- Interaction checks: mobile navigation opens and updates aria-expanded; six homepage service cards point to their corresponding local pages; service directory has ten linked service cards.
-- Image source exception: flight booking background 1798515597395.jpg is missing from the tracked repository. It is documented in xd-asset-map.md and was not replaced.
-- No production deployment or merge to main was made.
+تاريخ الإنشاء: 2027-01-01  
+فرع التنفيذ: `xd/pdf-pixel-match-20270101`  
+المقاسات: desktop 1280px وmobile 390px.
+
+## نتائج الالتقاط
+- تم التقاط 16 صفحة كاملة على الكمبيوتر و16 صفحة كاملة على الهاتف (32 لقطة).
+- جميع مسارات الصفحات أعادت HTTP 200.
+- لم يسجل الالتقاط تمريراً أفقياً أو صوراً مكسورة أو أخطاء JavaScript أو طلبات صور خارجية.
+- أنشئت لقطات JPEG كاملة في مساحة العمل ضمن `reports/previews/desktop/` و`reports/previews/mobile/`.
+- أنشئت لوحتا Contact Sheet تبرهنان بصرياً على صفحات الكمبيوتر والهاتف كافة (16 بطاقة في كل لوحة).
+
+## صور معاينة قابلة للفتح والتنزيل على GitHub
+- [لوحة معاينة الكمبيوتر — 16 صفحة](../reports/previews/contact-sheet-desktop-proof.png)
+- [لوحة معاينة الهاتف — 16 صفحة](../reports/previews/contact-sheet-mobile-proof.png)
+
+هذه صورتا إثبات مضغوطتان لشبكة الصفحات، وليستا ملفات الـ32 لقطة الفردية. ملفات اللقطات الفردية ما زالت في مجلد المعاينة المحلي ولم تُرفع بعد كملفات منفصلة في GitHub؛ لا تُستخدم روابط مفترضة لها.
+
+## فحص التفاعل والمسارات
+- قائمة الهاتف وأزرار التنقل وروابط صفحات الخدمات بقيت ضمن مسارات محلية.
+- توجد 10 بطاقات في دليل الخدمات.
+- اختبار العرض على 1280px و390px؛ لم يظهر overflow أفقي في نتائج الالتقاط.
+
+## أصول XD المستعادة
+- عُثر على الأصل الفوتوغرافي `1798515597395.jpg` (1664×2496) داخل موارد XD ومرفقات المشروع؛ لا يزال غير موجود في شجرة GitHub ولم يستخدم بديل.
+- عُثر على شريط الأيقونات الذهبية `1796505225039.png` (2172×724) في موارد XD ومرفقات المشروع؛ لا يزال غير موجود في شجرة GitHub.
+- الأصول الأخرى ذات الأسماء الخاصة لها نسخ byte-identical في المستودع: `dvbn.png`, `oiu.png`, `jhg.png`, `567.png`.
+
+## حدود الاعتماد
+الاختبارات هنا تؤكد تحميل الصفحات وعدم وجود أخطاء تقنية ظاهرة أثناء الالتقاط؛ لا تعني أن كل صفحة مطابقة بكسلياً 100% للـPDF. تظل صورة الطيران الأصلية غير مركبة حتى يضاف ملفها الأصلي إلى شجرة GitHub. لم يتم الدمج في `main` ولم يتم النشر إلى Vercel.
