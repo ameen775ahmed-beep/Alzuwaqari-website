@@ -1,4 +1,32 @@
 (() => {
+  if (!("FontFace" in window) || !document.fonts) return;
+
+  const cairoFaces = [
+    ["400", "Cairo-Regular.ttf"],
+    ["500", "Cairo-Medium.ttf"],
+    ["600", "Cairo-SemiBold.ttf"],
+    ["700", "Cairo-Bold.ttf"]
+  ];
+
+  for (const [weight, file] of cairoFaces) {
+    try {
+      const face = new FontFace("Cairo", `url("/${file}")`, {
+        weight,
+        style: "normal",
+        display: "swap"
+      });
+      document.fonts.add(face);
+      face.load().catch(() => {
+        document.fonts.delete(face);
+        console.warn(`Cairo ${weight} font could not be loaded.`);
+      });
+    } catch (error) {
+      console.warn(`Cairo ${weight} font registration failed.`, error);
+    }
+  }
+})();
+
+(() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion || !("IntersectionObserver" in window)) return;
 

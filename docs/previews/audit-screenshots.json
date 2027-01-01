@@ -1,0 +1,200 @@
+{
+  "generatedAt": "2027-01-01",
+  "desktopViewport": "1440×1000",
+  "mobileViewport": "390×844",
+  "pageOrder": "Semantic order matching the original design PDF pages 1–16",
+  "pages": [
+    {
+      "designPage": 1,
+      "page": "transport",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/transport.jpg",
+        "bytes": 365214
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/transport.jpg",
+        "bytes": 93943
+      }
+    },
+    {
+      "designPage": 2,
+      "page": "hotels",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/hotels.jpg",
+        "bytes": 398612
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/hotels.jpg",
+        "bytes": 78612
+      }
+    },
+    {
+      "designPage": 3,
+      "page": "services",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/services.jpg",
+        "bytes": 445887
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/services.jpg",
+        "bytes": 129339
+      }
+    },
+    {
+      "designPage": 4,
+      "page": "branches",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/branches.jpg",
+        "bytes": 515760
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/branches.jpg",
+        "bytes": 87095
+      }
+    },
+    {
+      "designPage": 5,
+      "page": "about",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/about.jpg",
+        "bytes": 521560
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/about.jpg",
+        "bytes": 145536
+      }
+    },
+    {
+      "designPage": 6,
+      "page": "vip",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/vip.jpg",
+        "bytes": 385188
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/vip.jpg",
+        "bytes": 78395
+      }
+    },
+    {
+      "designPage": 7,
+      "page": "legal",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/legal.jpg",
+        "bytes": 372308
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/legal.jpg",
+        "bytes": 91533
+      }
+    },
+    {
+      "designPage": 8,
+      "page": "visas",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/visas.jpg",
+        "bytes": 357144
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/visas.jpg",
+        "bytes": 87337
+      }
+    },
+    {
+      "designPage": 9,
+      "page": "home",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/home.jpg",
+        "bytes": 723533
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/home.jpg",
+        "bytes": 150375
+      }
+    },
+    {
+      "designPage": 10,
+      "page": "work-visas",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/work-visas.jpg",
+        "bytes": 384473
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/work-visas.jpg",
+        "bytes": 85982
+      }
+    },
+    {
+      "designPage": 11,
+      "page": "visit-visas",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/visit-visas.jpg",
+        "bytes": 370122
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/visit-visas.jpg",
+        "bytes": 85568
+      }
+    },
+    {
+      "designPage": 12,
+      "page": "translation",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/translation.jpg",
+        "bytes": 354027
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/translation.jpg",
+        "bytes": 86035
+      }
+    },
+    {
+      "designPage": 13,
+      "page": "contact",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/contact.jpg",
+        "bytes": 434911
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/contact.jpg",
+        "bytes": 102492
+      }
+    },
+    {
+      "designPage": 14,
+      "page": "flight",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/flight.jpg",
+        "bytes": 384247
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/flight.jpg",
+        "bytes": 99935
+      }
+    },
+    {
+      "designPage": 15,
+      "page": "airport-transfer",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/airport-transfer.jpg",
+        "bytes": 329026
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/airport-transfer.jpg",
+        "bytes": 80689
+      }
+    },
+    {
+      "designPage": 16,
+      "page": "hajj-umrah",
+      "desktop": {
+        "path": "docs/previews/audit/desktop/hajj-umrah.jpg",
+        "bytes": 366519
+      },
+      "mobile": {
+        "path": "docs/previews/audit/mobile/hajj-umrah.jpg",
+        "bytes": 78337
+      }
+    }
+  ]
+}

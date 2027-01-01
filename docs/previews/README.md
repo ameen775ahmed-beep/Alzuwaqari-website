@@ -31,3 +31,13 @@ Latest update (2027-01-01): all 16 desktop and 16 mobile full-page captures, plu
 - لوحة الصفحات الكاملة — الهاتف 390px: mobile-full-page-contact-sheet.jpg
 - لقطات كل صفحة على الكمبيوتر موجودة في desktop/، وعلى الهاتف في mobile/، بصيغ JPG كاملة الارتفاع.
 - نتائج تشغيل Chromium: test-results.json، استجابات الشبكة: network-test-results.json، اختبارات التفاعل: interaction-test-results.json.
+
+
+## المعاينة بعد التدقيق البصري — 1 يناير 2027
+
+- [PDF جديد — 32 صفحة Full Page (16 سطح مكتب + 16 هاتف)](site-screenshots-after-audit.pdf)
+- [تقرير التدقيق التفصيلي](../visual-audit-report.md)
+- [نتائج اختبارات 144 حالة responsive](visual-audit-results.json)
+- [فهرس صور اللقطات الـ32](audit-screenshots.json)
+- الصور الفردية: `audit/desktop/` و`audit/mobile/`.
+- ترتيب PDF يطابق ترتيب لوحات التصميم الأصلية بحسب اسم الصفحة ومحتواها.
