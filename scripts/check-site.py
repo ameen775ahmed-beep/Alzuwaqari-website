@@ -70,7 +70,7 @@ for file in HTML_FILES:
         }
         source = file.read_text(encoding="utf-8")
         for nav in re.findall(r'<nav class="xd-nav"[^>]*>(.*?)</nav>', source, flags=re.S):
-            for href, label_html in re.findall(r'<a\\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', nav, flags=re.S | re.I):
+            for href, label_html in re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', nav, flags=re.S | re.I):
                 label = re.sub(r"<[^>]+>", "", label_html).strip()
                 if label in expected and href != expected[label]:
                     errors.append(f"{rel}: navigation {label!r} must target {expected[label]}, got {href}")
