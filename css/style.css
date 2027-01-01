@@ -1,0 +1,1512 @@
+@font-face{font-family:Cairo;src:url('../Cairo-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Cairo;src:url('../Cairo-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:Cairo;src:url('../Cairo-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Cairo;src:url('../Cairo-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{--teal:#087b96;--teal-dark:#00465b;--teal-deep:#003d51;--sky:#e8f8ff;--sky-pale:#f4f9ff;--gold:#d9a12f;--ink:#07536a;--text:#26596a;--line:#c7d6dd;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--sky-pale);color:var(--ink);font-family:Cairo,Arial,sans-serif;line-height:1.85}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1220px,calc(100% - 52px));margin-inline:auto}
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:620px;background:radial-gradient(ellipse at 23% 42%,#80d0f5 0,#c7ecff 36%,#f7fbff 70%);padding-bottom:40px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1798419919959_upscayl_2x_upscayl-standard-4x.png&w=1920&q=82&output=webp") center/cover no-repeat;opacity:.19;mix-blend-mode:multiply}
+.site-header{position:relative;z-index:5}
+.header-inner{height:96px;display:flex;align-items:center;justify-content:space-between;gap:34px}
+.brand{display:flex;align-items:center;flex:0 0 auto}
+.brand-logo{width:150px;height:72px;object-fit:contain}
+.main-nav{display:flex;align-items:center;gap:clamp(18px,3vw,48px);margin-inline-start:auto;margin-inline-end:clamp(30px,7vw,110px);font-size:14px;font-weight:700;color:#155c70}
+.main-nav a{position:relative;padding:8px 2px;transition:color .2s ease}
+.main-nav a:hover,.main-nav a.active{color:#fff}
+.main-nav a.active{padding:5px 14px;border-radius:8px;background:var(--teal);box-shadow:0 5px 12px #086f8a30}
+.menu-toggle{display:none}
+.hero-layout{position:relative;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;min-height:500px;gap:10px;padding-top:8px}
+.hero-copy{position:relative;z-index:2;padding:18px 10px 38px 0;text-align:right}
+.hero-copy h1{font-size:clamp(29px,3.2vw,48px);line-height:1.4;margin:0 0 8px;color:#07536b;font-weight:800}
+.hero-subtitle{font-size:clamp(15px,1.5vw,20px);margin:0;color:#28687d;font-weight:600}
+.gold-rule{display:block;width:110px;height:2px;background:var(--gold);margin:16px 0 14px auto}
+.hero-description{max-width:520px;margin:0 0 22px;color:#28677b;font-size:16px;line-height:2.1}
+.hero-actions{display:flex;align-items:center;gap:14px}
+.button{min-width:148px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:8px 20px;border-radius:16px;font-size:14px;font-weight:700;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.button:hover,.small-pill:hover{transform:translateY(-3px);box-shadow:0 9px 20px #006e8a25}
+.button span,.small-pill span{font-size:21px;line-height:1}
+.button-primary{background:var(--teal);color:#fff;box-shadow:0 5px 12px #087b9630}
+.button-outline{border:2px solid var(--gold);color:#8f6a1f;background:#ffffff9c}
+.hero-scene{position:relative;align-self:stretch;min-height:455px;display:flex;align-items:center;justify-content:center;margin-inline-start:-35px}
+.hero-scene>img{position:relative;z-index:1;width:100%;height:440px;object-fit:cover;object-position:center;border-radius:0 0 47% 0;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,#000 76%,transparent 100%);filter:saturate(1.05)}
+.hero-plane{position:absolute;z-index:3;top:4%;left:11%;font-size:clamp(44px,7vw,88px);color:#f7fdff;text-shadow:0 4px 10px #07536b55;transform:rotate(-9deg)}
+.hero-earth{position:absolute;z-index:2;bottom:-8px;left:-7%;width:112%;height:118px;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 55% 5%,#c5f2ff 0 5%,#1b94c1 17%,#067aab 48%,#07526c 75%);box-shadow:0 -7px 22px #fff9;border-top:6px solid #dff8ff}
+.hero-earth:after{content:"";position:absolute;inset:17px 8% 0;border-radius:50%;background:repeating-linear-gradient(170deg,transparent 0 10px,#ffffff27 11px 13px,transparent 14px 24px);opacity:.6}
+.hero-cloud{position:absolute;z-index:3;bottom:18px;width:150px;height:35px;border-radius:50%;background:#fff;filter:blur(8px);opacity:.85}
+.cloud-one{left:-4%}.cloud-two{right:1%;bottom:36px;width:95px}
+.hero-wave{position:absolute;z-index:4;pointer-events:none;left:-5%;width:110%;height:80px;border-radius:50%;transform:rotate(-5deg)}
+.hero-wave-one{bottom:-48px;background:var(--teal-dark);border-top:11px solid #d4f6ff}
+.hero-wave-two{bottom:-61px;background:#087a96;border-top:7px solid #54c5e8;transform:rotate(5deg)}
+.about-section{position:relative;overflow:hidden;background:linear-gradient(105deg,#e6f7fc 0%,#f7fbff 48%,#e7f8ff 100%);min-height:300px}
+.about-section:before{content:"";position:absolute;inset:0;background:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1798419919959_upscayl_2x_upscayl-standard-4x.png&w=1920&q=82&output=webp") center/cover no-repeat;opacity:.15}
+.about-layout{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:300px;gap:26px}
+.about-copy{padding:24px 0 25px 30px;text-align:right}
+.section-title{display:flex;justify-content:center;align-items:center;gap:18px;margin:0 auto 20px}
+.section-title h2{font-size:clamp(27px,3vw,37px);line-height:1.3;margin:0;color:#075a72;font-weight:800}
+.section-title>span{width:42px;height:3px;background:var(--gold);border-radius:2px}
+.about-copy p{margin:0 auto 18px;max-width:560px;color:#285e70;font-size:16px;line-height:2.05}
+.small-pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:125px;padding:5px 17px;border-radius:20px;background:var(--teal);color:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 10px #006e8a25;transition:transform .25s ease,box-shadow .25s ease}
+.about-art{position:relative;min-height:280px;align-self:stretch;overflow:hidden;background:linear-gradient(110deg,#06718b,#11a4c4 48%,#e6f9ff 100%);clip-path:ellipse(76% 72% at 30% 53%)}
+.about-map{position:absolute;inset:0;background:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1798419919959_upscayl_2x_upscayl-standard-4x.png&w=1920&q=82&output=webp") center/cover no-repeat;opacity:.55;mix-blend-mode:screen}
+.about-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff12 55%,#fff 100%);pointer-events:none}
+.suitcase{position:absolute;z-index:2;left:19%;bottom:19px;width:245px;height:142px;border-radius:21px;background:linear-gradient(135deg,#0c7d99,#034e66 65%,#023f57);border:5px solid #073e52;box-shadow:0 17px 24px #002e443d,inset 0 0 0 3px #70bfd0}
+.suitcase:before{content:"";position:absolute;inset:13px 12px 12px;border:2px solid #ffffff38;border-radius:13px}
+.case-handle{position:absolute;right:67px;top:-27px;width:95px;height:29px;border:7px solid #d9b06a;border-bottom:0;border-radius:15px 15px 0 0}
+.case-lock{position:absolute;right:calc(50% - 10px);bottom:-2px;width:20px;height:17px;background:#d7ae60;border-radius:3px}
+.case-logo{position:absolute;z-index:1;width:130px;height:70px;object-fit:contain;left:calc(50% - 65px);top:36px;filter:drop-shadow(0 2px 2px #002f40)}
+.case-wheel{position:absolute;bottom:-12px;width:22px;height:18px;background:#123b49;border-radius:7px}
+.wheel-one{left:33px}.wheel-two{right:33px}
+.travel-hat{position:absolute;z-index:3;left:24%;top:18%;width:140px;height:35px;border-radius:80% 80% 18% 18%;background:linear-gradient(#e7c48d,#b78b4e);transform:rotate(-12deg);box-shadow:0 7px 0 -3px #f4d5a2}
+.travel-hat:before{content:"";position:absolute;left:-15px;right:-15px;bottom:-9px;height:15px;border-radius:50%;background:#d5a86c;border-bottom:4px solid #8e673c}
+.map-roll{position:absolute;z-index:2;left:55%;bottom:17px;width:85px;height:125px;background:linear-gradient(90deg,#f3e3bd,#fff8e5 50%,#c9ad7a);border-radius:6px 18px 9px 6px;transform:rotate(-13deg);box-shadow:0 9px 12px #002e4433}
+.map-roll:after{content:"";position:absolute;inset:15px 12px;background:repeating-linear-gradient(35deg,transparent 0 9px,#9ac6c8 10px 11px,transparent 12px 19px)}
+.about-palm{position:absolute;z-index:1;left:2%;bottom:9px;font-size:65px;filter:drop-shadow(0 4px 4px #003e4455)}
+.services-section{position:relative;padding:44px 0 54px;background:#f4f8ff;overflow:hidden;text-align:center}
+.services-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0,#e5f8ff 0,transparent 50%);pointer-events:none}
+.services-section .container{position:relative}
+.services-section .section-title{margin-bottom:14px}
+.section-intro{margin:0 auto 25px;color:#185d72;font-size:19px;font-weight:600}
+.services-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.service-card{display:flex;min-height:142px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:13px 8px 10px;border:1px solid #b8c7cc;border-radius:27px;background:linear-gradient(145deg,#fff,#f2f8fc);box-shadow:0 5px 9px #173a4a13;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.service-card:hover{transform:translateY(-7px);border-color:#0b91ac;box-shadow:0 13px 24px #0a5d751c}
+.service-icon{width:56px;height:55px;display:grid;place-items:center;color:#08758d}
+.service-icon svg{width:53px;height:53px;fill:#087a92;stroke:#07536a;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}\n.service-icon img{display:block;width:100%;height:100%;object-fit:contain}
+.service-card h3{margin:0;color:#164f60;font-size:13px;line-height:1.5;font-weight:700}
+.services-more{margin-top:30px;min-width:148px}
+.branches-section{position:relative;overflow:hidden;padding:64px 0 48px;background:linear-gradient(180deg,#e3f7fd,#f5fcff 50%,#e4f8ff)}
+.branches-wave{position:absolute;left:-4%;right:-4%;top:-27px;height:65px;background:linear-gradient(175deg,#007d9e 0 17%,#0fa6c8 18% 30%,#e7faff 31% 100%);border-radius:0 0 55% 40%;transform:rotate(-1deg)}
+.branches-layout{position:relative;display:grid;grid-template-columns:.82fr 1.3fr;gap:50px;align-items:center;direction:rtl}
+.branches-copy{text-align:center}
+.branches-copy h2{margin:0 0 2px;color:#075c73;font-size:36px;font-weight:800}
+.branches-copy p{margin:0 0 14px;color:#286579;font-size:18px;font-weight:600}
+.branch-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;direction:rtl}
+.branch-card{position:relative;display:grid;grid-template-columns:1.1fr .9fr;min-height:142px;overflow:hidden;border:2px solid #63c7dc;border-radius:20px;background:#fff;box-shadow:0 4px 10px #07516a13}
+.branch-city-art{position:relative;overflow:hidden;background:linear-gradient(160deg,#6fc7e9,#dff8ff 58%,#1a94bb)}
+.branch-city-art:before{content:"";position:absolute;inset:18% -10% -5%;background:linear-gradient(165deg,transparent 0 22%,#4297b0 23% 30%,transparent 31%),linear-gradient(12deg,#0e779b 0 23%,#65b2c7 24% 32%,#e5f9ff 33% 39%,#237f9e 40%);clip-path:polygon(0 63%,20% 42%,38% 50%,58% 22%,78% 44%,100% 19%,100% 100%,0 100%)}
+.branch-city-art:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(90deg,#087b9a,#d6f7ff,#087b9a)}
+.branch-city-art i{position:absolute;z-index:1;bottom:20px;width:16px;background:#d5eff7;border:1px solid #4a9db6;border-radius:2px 2px 0 0}
+.branch-city-art i:nth-child(1){height:37px;left:15%}.branch-city-art i:nth-child(2){height:55px;left:34%}.branch-city-art i:nth-child(3){height:29px;left:54%}.branch-city-art i:nth-child(4){height:45px;left:72%}
+.branch-aden .branch-city-art{background:linear-gradient(145deg,#4e9fce,#dff7ff 60%,#0a7093)}
+.branch-ibb .branch-city-art{background:linear-gradient(145deg,#69b8dd,#e9fbff 63%,#168cae)}
+.branch-card-info{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 9px;text-align:right;color:#347080;font-size:9px;line-height:1.55}
+.branch-card-info b{color:#15586c;font-size:11px;margin-bottom:3px}
+.branch-card-info small{font-size:9px;color:#567984}
+.why-section{position:relative;padding:16px 0 25px;background:linear-gradient(105deg,#00465b,#00617a 50%,#00465b);color:#fff;overflow:hidden}
+.why-section:before{content:"";position:absolute;inset:0;background:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317510.png&w=1920&q=82&output=webp") center/cover no-repeat;opacity:.17}
+.why-section .container{position:relative}
+.why-section h2{margin:0 0 10px;text-align:center;font-size:23px;color:#fff}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.why-item{display:flex;min-height:70px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-left:1px solid #ffffff35}
+.why-item:last-child{border-left:0}
+.why-icon{color:#e0a32e;font-size:33px;line-height:1.1;font-weight:700}
+.why-item b{font-size:12px;color:#e5f4f7;font-weight:500}
+.explore-section{position:relative;overflow:hidden;padding:52px 0 62px;background:linear-gradient(180deg,#d5f1fb,#ecfaff 68%,#b2e8f5)}
+.explore-section:before{content:"";position:absolute;inset:0;background:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1798419919959_upscayl_2x_upscayl-standard-4x.png&w=1920&q=82&output=webp") center/cover no-repeat;opacity:.22}
+.explore-section:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-63px;height:125px;border-radius:50%;background:#00617a;border-top:12px solid #10a2c1;box-shadow:0 -9px 0 #e4faff}
+.explore-layout{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;direction:rtl}
+.postcard-stack{position:relative;height:235px;display:flex;align-items:center;justify-content:center;direction:ltr;padding-inline:22px}
+.postcard{position:absolute;width:28%;height:190px;overflow:hidden;border:5px solid #fff;border-radius:13px;box-shadow:0 8px 20px #063f5427;background:#fff}
+.postcard img{width:100%;height:100%;object-fit:cover}
+.postcard-one{left:4%;transform:rotate(-11deg)}
+.postcard-two{left:34%;z-index:2;transform:rotate(6deg)}
+.postcard-three{right:5%;z-index:1;transform:rotate(12deg)}
+.postcard-plane{position:absolute;right:2%;top:-2px;font-size:44px;color:#087b96;transform:rotate(-9deg)}
+.explore-copy{text-align:right}
+.explore-copy h2{margin:0 0 9px;color:#075a72;font-size:clamp(29px,3.5vw,44px);font-weight:800}
+.explore-copy p{margin:0 0 8px;color:#245e72;font-size:18px;font-weight:600}
+.button-gold{margin-top:12px;background:#d99b2d;color:#fff;box-shadow:0 5px 15px #a96e1738}
+.footer{position:relative;z-index:2;margin-top:-4px;padding:58px 0 14px;background:#004357 url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317510.png&w=1920&q=82&output=webp") center/cover no-repeat;color:#d6edf1}
+.footer:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#003f54ed,#00475deb 58%,#003f54f2)}
+.footer-grid{position:relative;display:grid;grid-template-columns:.85fr .55fr 1.55fr;gap:65px;align-items:start;padding-bottom:36px}
+.footer-brand-block{text-align:center}
+.footer-logo{display:block;width:210px;height:110px;margin:0 auto 8px}
+.footer-logo img{width:100%;height:100%;object-fit:contain}
+.footer-brand-block p{margin:0;color:#e1f4f7;font-size:19px;line-height:2}
+.footer h3{margin:0 0 12px;color:#e3a631;font-size:17px}
+.footer-links{display:flex;flex-direction:column;align-items:center;gap:6px}
+.footer-links a{font-size:13px;color:#e0f0f2;transition:color .2s ease,transform .2s ease}
+.footer-links a:hover{color:#e9b64a;transform:translateX(-3px)}
+.footer-contact{text-align:center}
+.footer-branches{display:grid;grid-template-columns:1fr 1fr;gap:25px;text-align:right}
+.footer-branches>div{display:flex;flex-direction:column;gap:3px;font-size:12px}
+.footer-branches b{color:#e9b14a;font-size:13px}
+.footer-branches span{color:#d2e7eb}
+.footer-branches a{color:#e4f5f6;direction:ltr;text-align:right;font-size:12px}
+.footer-email{display:inline-block;margin-top:14px;color:#dff2f5;font-size:12px;direction:ltr}
+.footer-bottom{position:relative;border-top:1px solid #ffffff38;padding-top:12px;text-align:center;color:#c0dbe0;font-size:10px}
+:where(a,button){-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:3px solid #e2a431;outline-offset:4px}
+@media(max-width:1000px){
+ .main-nav{gap:20px;margin-inline-end:25px;font-size:13px}.brand-logo{width:130px}
+ .hero{min-height:570px}.hero-layout{min-height:465px}.hero-scene{min-height:410px}.hero-scene>img{height:390px}
+ .services-grid{gap:11px}.service-card{min-height:135px}
+ .branches-layout{gap:25px}.footer-grid{gap:35px}
+}
+@media(max-width:760px){
+ .container{width:min(100% - 32px,600px)}
+ .hero{min-height:0;padding-bottom:54px}
+ .header-inner{height:76px}.brand-logo{width:120px;height:64px}
+ .menu-toggle{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #8ac7d3;border-radius:9px;background:#ffffffa8}
+ .menu-toggle span{display:block;width:21px;height:2px;border-radius:2px;background:#075b72}
+ .main-nav{display:none;position:absolute;top:69px;right:16px;left:16px;z-index:10;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px 14px;border:1px solid #c5e2e9;border-radius:13px;background:#fff;box-shadow:0 13px 28px #00465b20}
+ .main-nav.open{display:flex}.main-nav a{padding:10px 7px;border-bottom:1px solid #e5f0f2}.main-nav a:last-child{border:0}.main-nav a.active{margin:4px 0;background:transparent;color:var(--teal);box-shadow:none}
+ .hero-layout{display:flex;flex-direction:column;gap:0;min-height:0;padding-top:8px}
+ .hero-copy{order:0;width:100%;padding:18px 0 10px;text-align:center}
+ .hero-copy h1{font-size:29px}.hero-subtitle{font-size:15px}.gold-rule{margin:13px auto}.hero-description{max-width:440px;margin:0 auto 18px;font-size:14px}
+ .hero-actions{justify-content:center;flex-wrap:wrap}.button{min-width:132px;min-height:44px;font-size:13px}
+ .hero-scene{order:1;width:100%;min-height:260px;margin:0;overflow:hidden}
+ .hero-scene>img{height:255px;object-fit:cover;object-position:center;border-radius:0 0 40% 0}
+ .hero-plane{font-size:50px;top:4%;left:12%}.hero-earth{height:62px;bottom:-7px}
+ .hero-cloud{bottom:4px}.hero-wave{height:48px}.hero-wave-one{bottom:-32px}.hero-wave-two{bottom:-40px}
+ .about-section{min-height:0}
+ .about-layout{display:flex;flex-direction:column;gap:0;min-height:0}
+ .about-art{order:0;width:100%;min-height:215px;clip-path:ellipse(90% 75% at 40% 50%)}
+ .suitcase{width:190px;height:112px;left:28%;bottom:13px}.case-logo{width:98px;height:57px;left:calc(50% - 49px);top:28px}
+ .case-handle{right:50px;width:76px;height:24px;top:-22px}.travel-hat{left:29%;top:16%;width:110px}.map-roll{height:93px;width:63px}.about-palm{font-size:45px}
+ .about-copy{order:1;padding:22px 0 30px;text-align:center}.about-copy p{font-size:14px}
+ .services-section{padding:36px 0 40px}.section-title{gap:12px;margin-bottom:13px}.section-title h2{font-size:28px}.section-title>span{width:30px}.section-intro{font-size:15px;margin-bottom:20px}
+ .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .service-card{min-height:128px;border-radius:22px;padding:12px 6px}.service-icon,.service-icon svg{width:47px;height:47px}.service-card h3{font-size:12px}
+ .services-more{margin-top:22px}
+ .branches-section{padding:55px 0 35px}.branches-layout{display:flex;flex-direction:column;gap:20px}
+ .branches-copy h2{font-size:30px}.branches-copy p{font-size:15px}
+ .branch-cards{width:100%;grid-template-columns:1fr 1fr;gap:8px}.branch-card{grid-template-columns:1fr;grid-template-rows:85px 1fr;min-height:0}
+ .branch-city-art{min-height:85px}.branch-city-art i{bottom:15px}.branch-card-info{padding:8px;font-size:9px}.branch-card-info b{font-size:10px}.branch-card-info small{font-size:8px}
+ .why-section{padding:16px 0 22px}.why-section h2{font-size:19px}.why-grid{grid-template-columns:repeat(2,1fr);gap:12px 0}
+ .why-item{min-height:72px}.why-item:nth-child(2){border-left:0}.why-icon{font-size:28px}.why-item b{font-size:10px}
+ .explore-section{padding:38px 0 50px}.explore-layout{display:flex;flex-direction:column;gap:10px}
+ .explore-copy{order:0;text-align:center}.explore-copy h2{font-size:29px}.explore-copy p{font-size:14px}
+ .postcard-stack{order:1;width:100%;height:185px}.postcard{height:145px;width:29%;border-width:4px}
+ .postcard-plane{font-size:34px;top:0}.button-gold{margin-top:8px}
+ .footer{padding-top:38px}.footer-grid{grid-template-columns:1fr;gap:28px;padding-bottom:25px}
+ .footer-brand-block{order:0}.footer-links{order:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px}
+ .footer-links h3{grid-column:1/-1;text-align:center}
+ .footer-contact{order:2}.footer-branches{gap:12px}.footer-branches>div{font-size:10px}.footer-branches b{font-size:11px}.footer-branches a{font-size:10px}
+ .footer-brand-block p{font-size:15px}.footer-logo{height:88px;width:170px}.footer-bottom{font-size:9px}
+}
+@media(max-width:380px){
+ .container{width:calc(100% - 24px)}
+ .hero-copy h1{font-size:25px}.hero-actions{gap:8px}.button{min-width:120px;padding-inline:12px}
+ .service-card{min-height:122px}.branch-card-info small{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+/* Reference-asset alignment: use the original supplied visual assets rather than drawn substitutes */
+.home-page>main,.home-page>footer{width:min(100%,1440px);margin-inline:auto}
+.home-page .container{width:calc(100% - 52px)}
+.home-page .hero{min-height:451px;padding-bottom:0;background:linear-gradient(90deg,#8bd4f3,#f5fbff)}
+.home-page .header-inner{height:65px}
+.home-page .brand-logo{width:118px;height:57px}
+.home-page .hero-layout{min-height:386px;grid-template-columns:1fr 1.08fr;gap:0;padding:0 0 18px}
+.home-page .hero-copy{padding:12px 4px 20px 0;background:transparent}
+.home-page .hero-copy h1{font-size:clamp(27px,3.2vw,33px);margin-bottom:5px}
+.home-page .hero-subtitle{font-size:15px}
+.home-page .hero-description{font-size:14px;line-height:1.9;max-width:350px;margin-bottom:16px}
+.home-page .gold-rule{margin:12px 0 10px auto;width:82px}
+.home-page .hero-actions{gap:12px}
+.home-page .button{min-width:130px;min-height:40px;border-radius:13px;font-size:12px;padding:6px 16px}
+.home-page .hero-scene{min-height:380px;height:380px;margin-inline-start:0;background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F888.png&w=1920&q=82&output=webp");background-repeat:no-repeat;background-position:center 2%;background-size:auto 950px;overflow:hidden;border-radius:0;box-shadow:none}
+.home-page .hero-earth{background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F888.png&w=1920&q=82&output=webp");background-size:cover;background-position:center bottom;border-top:5px solid #dff8ff}
+.home-page .hero-plane,.home-page .hero-cloud{display:none}
+.home-page .hero-wave{height:58px}
+.home-page .hero-wave-one{bottom:-39px}
+.home-page .hero-wave-two{bottom:-50px}
+.home-page .about-section{min-height:262px}
+.home-page .about-layout{min-height:262px;grid-template-columns:1fr 1fr;gap:14px}
+.home-page .about-copy{padding:18px 0 16px 10px}
+.home-page .about-copy p{font-size:13px;line-height:1.9;margin-bottom:13px}
+.home-page .about-art{min-height:250px;clip-path:none;border-radius:0 48% 48% 0;background:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F333.png&w=1920&q=82&output=webp") left center/cover no-repeat;position:relative}
+.home-page .about-art:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 72%,#f2fbff 100%)}
+.home-page .services-section{min-height:291px;padding:22px 0 22px}
+.home-page .services-section .section-title{margin-bottom:8px}
+.home-page .services-section .section-title h2{font-size:27px}
+.home-page .section-intro{font-size:15px;margin-bottom:16px}
+.home-page .services-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.home-page .service-card{position:relative;min-height:105px;height:105px;padding:0;border-radius:21px;overflow:hidden;background:#fff;border:1px solid #b9c7cd;box-shadow:0 4px 8px #14384714}
+.home-page .service-card>*{opacity:0;pointer-events:none}
+.home-page .service-card:before{content:"";position:absolute;inset:4px 3px;background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317877.png&w=1920&q=82&output=webp");background-repeat:no-repeat;background-size:600% 100%;background-position:center}
+.home-page .service-card:nth-child(1):before{background-position:100% center}
+.home-page .service-card:nth-child(2):before{background-position:80% center}
+.home-page .service-card:nth-child(3):before{background-position:60% center}
+.home-page .service-card:nth-child(4):before{background-position:40% center}
+.home-page .service-card:nth-child(5):before{background-position:20% center}
+.home-page .service-card:nth-child(6):before{background-position:0 center}
+.home-page .services-more{margin-top:18px}
+.home-page .branches-section{min-height:232px;padding:52px 0 28px}
+.home-page .branches-layout{gap:22px;grid-template-columns:.85fr 1.35fr}
+.home-page .branches-copy h2{font-size:31px}
+.home-page .branches-copy p{font-size:15px;margin-bottom:10px}
+.home-page .branch-card{min-height:120px;border-radius:15px}
+.home-page .branch-card-info{font-size:8px;padding:7px}
+.home-page .branch-card-info b{font-size:10px}
+.home-page .branch-card-info small{font-size:8px}
+.home-page .why-section{min-height:104px;padding:7px 0 9px}
+.home-page .why-section h2{font-size:19px;margin-bottom:4px}
+.home-page .why-grid{min-height:62px;background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317366.png&w=1920&q=82&output=webp");background-repeat:no-repeat;background-size:100% 100%;background-position:center}
+.home-page .why-icon{display:none}
+.home-page .why-item b{font-size:9px;text-shadow:0 1px 2px #004154}
+.home-page .why-item{min-height:58px;justify-content:flex-end;padding-bottom:0}
+.home-page .explore-section{min-height:260px;padding:35px 0 46px}
+.home-page .postcard{height:156px;border-width:4px}
+.home-page .postcard-stack{height:190px}
+.home-page .footer{min-height:448px;padding:50px 0 12px}
+.home-page .footer-grid{grid-template-columns:.9fr .55fr 1.55fr;gap:30px;padding-bottom:28px}
+.home-page .footer-logo{width:175px;height:92px}
+.home-page .footer-brand-block p{font-size:15px}
+.home-page .footer h3{font-size:15px}
+.home-page .footer-branches{gap:12px}
+.home-page .footer-branches>div{font-size:10px}
+.home-page .footer-branches a{font-size:10px}
+.home-page .footer-bottom{font-size:9px}
+@media(max-width:760px){
+ .home-page>main,.home-page>footer{width:100%}
+ .home-page .container{width:calc(100% - 28px)}
+ .home-page .hero{min-height:0}
+ .home-page .header-inner{height:66px}
+ .home-page .hero-layout{min-height:0;padding:0 0 36px}
+ .home-page .hero-copy{padding:15px 0 10px}
+ .home-page .hero-scene{height:250px;min-height:250px;background-size:auto 660px;background-position:center 1%}
+ .home-page .about-section,.home-page .about-layout{min-height:0}
+ .home-page .about-art{width:100%;min-height:195px;background-position:left 40%;background-size:cover}
+ .home-page .about-copy{padding:18px 0 25px}
+ .home-page .services-section{min-height:0}
+ .home-page .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .home-page .service-card{height:120px;min-height:120px}
+ .home-page .service-card:before{background-size:600% 100%}
+ .home-page .branches-section{min-height:0}
+ .home-page .why-grid{background-size:100% 100%}
+ .home-page .explore-section{min-height:0}
+ .home-page .footer{min-height:0}
+ .home-page .footer-grid{grid-template-columns:1fr;gap:22px}
+}
+@media(prefers-reduced-motion:reduce){.home-page *{transition:none!important}}
+
+/* Exact reference artboard geometry (867 × 2048) */
+@media (min-width:761px){
+  .home-page .hero{height:451px;min-height:451px;padding:0;overflow:hidden}
+  .home-page .header-inner{height:65px}
+  .home-page .hero-layout{height:386px;min-height:386px;padding:0;grid-template-columns:1fr 1.08fr}
+  .home-page .about-section{height:256px;min-height:256px;overflow:hidden}
+  .home-page .about-layout{height:256px;min-height:256px}
+  .home-page .services-section{height:282px;min-height:282px;padding:20px 0 14px;overflow:hidden}
+  .home-page .services-grid{gap:17px}
+  .home-page .service-card{height:105px;min-height:105px}
+  .home-page .branches-section{height:247px;min-height:247px;padding:48px 0 26px;overflow:hidden}
+  .home-page .why-section{height:108px;min-height:108px;padding:7px 0 8px;overflow:hidden}
+  .home-page .why-grid{height:73px;min-height:73px;background:none}
+  .home-page .why-item{position:relative;height:73px;min-height:73px;justify-content:flex-end;padding-bottom:2px}
+  .home-page .why-icon{display:none}
+  .home-page .why-item:before{content:"";display:block;width:46px;height:45px;position:absolute;top:0;left:calc(50% - 23px);background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317366.png&w=1920&q=82&output=webp");background-repeat:no-repeat;background-size:400% auto}
+  .home-page .why-item:nth-child(1):before{background-position:0% 36%}
+  .home-page .why-item:nth-child(2):before{background-position:33.333% 36%}
+  .home-page .why-item:nth-child(3):before{background-position:66.666% 36%}
+  .home-page .why-item:nth-child(4):before{background-position:100% 36%}
+  .home-page .why-item b{font-size:9px}
+  .home-page .explore-section{height:243px;min-height:243px;padding:30px 0 36px;overflow:hidden}
+  .home-page .explore-layout{height:177px}
+  .home-page .postcard-stack{height:177px}
+  .home-page .postcard{height:152px}
+  .home-page .footer{height:461px;min-height:461px;margin-top:0;padding:48px 0 12px;overflow:hidden}
+  .home-page .footer-grid{padding-bottom:24px}
+}
+@media(max-width:760px){
+  .home-page .hero,.home-page .about-section,.home-page .services-section,.home-page .branches-section,.home-page .why-section,.home-page .explore-section,.home-page .footer{height:auto;min-height:0}
+  .home-page .hero-layout,.home-page .about-layout,.home-page .explore-layout{height:auto;min-height:0}
+  .home-page .why-grid{height:auto;min-height:0;background:none}
+}
+
+
+/* =========================================================
+   HOMEPAGE REBUILD — reference layout calibrated at 867px
+   ========================================================= */
+.home-page{
+  --ref-unit:1rem;
+  --ref-teal:#087f9b;
+  --ref-deep:#00445a;
+  --ref-text:#15576c;
+  --ref-gold:#d9a02c;
+  width:100%;
+  overflow-x:hidden;
+  background:#f4f8ff;
+  color:var(--ref-text);
+  font-family:Cairo,Arial,sans-serif;
+}
+html:has(.home-page){font-size:clamp(10.63px,1.384vw,26.57px)}
+.home-page *{box-sizing:border-box}
+.home-page .hero{
+  height:37.667rem;
+  min-height:0;
+  padding:0;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#d9f1ff;
+}
+.home-page .hero-scene{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  min-height:0;
+  background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2Ffile_0000000068cc9208b7a8829ada9a3e2f.png&w=1920&q=82&output=webp");
+  background-size:cover;
+  background-position:left center;
+  background-repeat:no-repeat;
+}
+.home-page .hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(270deg,rgba(248,252,255,.86) 0%,rgba(248,252,255,.64) 27%,rgba(248,252,255,.08) 48%,transparent 65%);
+}
+.home-page .site-header{position:absolute;inset:0 0 auto;height:5.8rem;z-index:5}
+.home-page .header-inner{
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0 4.4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.1rem;
+}
+.home-page .brand{flex:0 0 auto;display:flex;align-items:center}
+.home-page .brand-logo{width:8.4rem;height:5.1rem;object-fit:contain}
+.home-page .main-nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:2.4rem;
+  margin:0 auto;
+  color:#155b70;
+  font-size:.76rem;
+  font-weight:700;
+}
+.home-page .main-nav a{
+  padding:.18rem .1rem;
+  white-space:nowrap;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.home-page .main-nav a:hover{color:#07809b;transform:translateY(-2px)}
+.home-page .main-nav a.active{
+  color:#fff;
+  background:#087e99;
+  padding:.25rem .75rem;
+  border-radius:.48rem;
+  box-shadow:0 3px 10px #00627c28;
+}
+.home-page .menu-toggle{display:none}
+.home-page .hero-copy{
+  position:absolute;
+  z-index:2;
+  top:27.5%;
+  right:5.4%;
+  width:39.5%;
+  padding:0;
+  margin:0;
+  text-align:right;
+  direction:rtl;
+}
+.home-page .hero-copy h1{
+  margin:0 0 .55rem;
+  color:#07566e;
+  font-size:2rem;
+  font-weight:800;
+  line-height:1.48;
+}
+.home-page .hero-subtitle{
+  margin:0;
+  color:#285f70;
+  font-size:1.03rem;
+  font-weight:600;
+  line-height:1.6;
+}
+.home-page .gold-rule{
+  display:block;
+  width:7.4rem;
+  height:2px;
+  margin:.9rem 0 .8rem auto;
+  background:var(--ref-gold);
+}
+.home-page .hero-description{
+  width:90%;
+  margin:0 0 1.35rem auto;
+  color:#2a687c;
+  font-size:.97rem;
+  line-height:1.95;
+}
+.home-page .hero-actions{display:flex;align-items:center;gap:1.25rem}
+.home-page .button{
+  min-width:9.8rem;
+  min-height:2.8rem;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55rem;
+  padding:.35rem 1.1rem;
+  border-radius:1rem;
+  font-size:.86rem;
+  font-weight:700;
+  line-height:1.3;
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.home-page .button:hover,.home-page .small-pill:hover{
+  transform:translateY(-3px);
+  box-shadow:0 .6rem 1.2rem #004b6228;
+}
+.home-page .button span,.home-page .small-pill span{font-size:1.25rem;line-height:1}
+.home-page .button-primary{background:#0b819c;color:#fff;box-shadow:0 4px 9px #006f8b25}
+.home-page .button-outline{background:#ffffffa8;border:2px solid #d7a13c;color:#8a6a2c}
+.home-page .about-section{
+  position:relative;
+  height:21.45rem;
+  min-height:0;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:stretch;
+  background:linear-gradient(105deg,#e5f7ff,#f9fcff 48%,#e7f8ff);
+}
+.home-page .about-art{
+  grid-column:2;
+  grid-row:1;
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  position:relative;
+  overflow:hidden;
+  background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F333.png&w=1920&q=82&output=webp");
+  background-size:cover;
+  background-position:left center;
+  background-repeat:no-repeat;
+  clip-path:ellipse(96% 92% at 22% 53%);
+}
+.home-page .about-copy{
+  grid-column:1;
+  grid-row:1;
+  padding:1rem 2.5rem 1rem .7rem;
+  align-self:center;
+  text-align:right;
+}
+.home-page .section-title{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:1rem;
+  margin:0 auto 1.15rem;
+}
+.home-page .section-title h2{
+  margin:0;
+  color:#075b72;
+  font-size:2rem;
+  font-weight:800;
+  line-height:1.35;
+}
+.home-page .section-title>span{
+  width:2.9rem;
+  height:2px;
+  flex:0 0 auto;
+  background:#d6a033;
+}
+.home-page .about-copy p{
+  max-width:30rem;
+  margin:0 auto 1.55rem;
+  color:#285d70;
+  font-size:.98rem;
+  line-height:2.05;
+}
+.home-page .small-pill{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:.5rem;
+  min-width:7.9rem;
+  padding:.34rem 1rem;
+  border-radius:1.5rem;
+  background:#0b829d;
+  color:#fff;
+  font-size:.78rem;
+  font-weight:700;
+  line-height:1.4;
+  box-shadow:0 3px 8px #006b8222;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.home-page .services-section{
+  position:relative;
+  height:24.6rem;
+  min-height:0;
+  padding:1.45rem 4.2% 1rem;
+  overflow:hidden;
+  text-align:center;
+  background:#f4f8ff;
+}
+.home-page .services-section:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0,#e8f8ff 0,transparent 58%);
+}
+.home-page .services-section>.section-title,.home-page .services-section>.section-intro,
+.home-page .services-section>.services-grid,.home-page .services-section>.services-more{position:relative;z-index:1}
+.home-page .services-section .section-title{margin-bottom:.75rem}
+.home-page .section-intro{
+  margin:0 auto 1.6rem;
+  color:#1e5d70;
+  font-size:1.18rem;
+  font-weight:600;
+}
+.home-page .services-grid{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:1.45rem;
+  align-items:stretch;
+}
+.home-page .service-card{
+  min-width:0;
+  height:8.85rem;
+  padding:.6rem .35rem .45rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:.35rem;
+  border:1px solid #bdc9ce;
+  border-radius:2rem;
+  background:linear-gradient(145deg,#fff,#f7fbff);
+  box-shadow:0 3px 8px #183f501c;
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+.home-page .service-card:hover{
+  transform:translateY(-.45rem);
+  border-color:#0a91ad;
+  box-shadow:0 .9rem 1.4rem #0a5b741f;
+}
+.home-page .service-icon{
+  width:4.5rem;
+  height:4.25rem;
+  display:grid;
+  place-items:center;
+  color:#08758c;
+}
+.home-page .service-icon svg{
+  width:100%;
+  height:100%;
+  fill:#087a91;
+  stroke:#075267;
+  stroke-width:2.3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.home-page .service-card h3{
+  margin:0;
+  color:#164e60;
+  font-size:.78rem;
+  line-height:1.46;
+  font-weight:700;
+}
+.home-page .services-more{margin-top:2.55rem;min-width:9.8rem}
+.home-page .branches-section{
+  position:relative;
+  height:19.75rem;
+  min-height:0;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2.1rem;
+  padding:1.4rem 5.2%;
+  background:linear-gradient(180deg,#e1f7ff 0%,#f4fbff 64%,#e3f7ff 100%);
+}
+.home-page .branches-section:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:-2.8rem;
+  left:-3%;
+  width:106%;
+  height:5.7rem;
+  border-radius:0 0 48% 36%;
+  border-bottom:1.15rem solid #0c91b1;
+  box-shadow:0 .72rem 0 #8ed7e9,0 1.45rem 0 #d5f2fa;
+  transform:rotate(-1.2deg);
+}
+.home-page .branches-art{
+  position:relative;
+  z-index:1;
+  flex:0 0 58%;
+  width:58%;
+  height:10.5rem;
+  margin-top:1.2rem;
+}
+.home-page .branches-art>img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+.home-page .branch-info{
+  position:absolute;
+  top:12%;
+  height:76%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:.08rem;
+  padding:.15rem .2rem;
+  color:#4d7780;
+  font-size:.6rem;
+  line-height:1.45;
+  text-align:right;
+  white-space:nowrap;
+  overflow:hidden;
+}
+.home-page .branch-info b{
+  color:#3a6572;
+  font-size:.72rem;
+  font-weight:700;
+}
+.home-page .branch-info small{font-size:.57rem;color:#62818a}
+.home-page .branch-aden{left:27%;width:21.5%}
+.home-page .branch-ibb{left:77%;width:21%}
+.home-page .branches-copy{
+  position:relative;
+  z-index:1;
+  flex:0 0 32%;
+  text-align:center;
+}
+.home-page .branches-copy h2{
+  margin:0 0 .2rem;
+  color:#075b72;
+  font-size:2.55rem;
+  line-height:1.35;
+  font-weight:800;
+}
+.home-page .branches-copy p{
+  margin:0 0 1.15rem;
+  color:#2a6172;
+  font-size:1.15rem;
+  font-weight:600;
+}
+.home-page .why-section{
+  position:relative;
+  height:8.7rem;
+  min-height:0;
+  padding:.55rem 3.4% .45rem;
+  overflow:hidden;
+  color:#fff;
+  background:linear-gradient(100deg,#004357,#005f76 52%,#004357);
+}
+.home-page .why-section h2{
+  margin:0 0 .35rem;
+  text-align:center;
+  color:#fff;
+  font-size:1.35rem;
+  font-weight:800;
+}
+.home-page .why-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  align-items:center;
+}
+.home-page .why-item{
+  min-height:4.8rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:.12rem;
+  border-left:1px solid #ffffff3e;
+}
+.home-page .why-item:last-child{border-left:0}
+.home-page .why-item svg{
+  width:2.65rem;
+  height:2.65rem;
+  color:#dca431;
+}
+.home-page .why-item b{
+  color:#e0f1f4;
+  font-size:.72rem;
+  line-height:1.45;
+  font-weight:500;
+}
+.home-page .explore-section{
+  position:relative;
+  height:19.65rem;
+  min-height:0;
+  padding:2.5rem 5.5% 2rem;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  align-items:center;
+  gap:1.3rem;
+  background:linear-gradient(180deg,#d7f2fc,#eafaff 72%,#bce8f4);
+}
+.home-page .explore-section:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1798419919959.jpg&w=1920&q=82&output=webp") center/cover no-repeat;
+  opacity:.38;
+}
+.home-page .explore-section:after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  left:-4%;
+  right:-4%;
+  bottom:-3.2rem;
+  height:6.1rem;
+  border-radius:50% 52% 0 0;
+  background:#00546b;
+  border-top:1rem solid #0b9cba;
+  box-shadow:0 -1rem 0 #d8f4fb;
+  transform:rotate(-2deg);
+}
+.home-page .explore-copy,.home-page .postcard-stack{position:relative;z-index:1}
+.home-page .explore-copy{text-align:right}
+.home-page .explore-copy h2{
+  margin:0 0 .9rem;
+  color:#075a72;
+  font-size:2.55rem;
+  font-weight:800;
+  line-height:1.35;
+}
+.home-page .explore-copy p{
+  margin:0 0 .45rem;
+  color:#285d70;
+  font-size:1.18rem;
+  font-weight:600;
+  line-height:1.6;
+}
+.home-page .button-gold{
+  margin-top:1rem;
+  min-width:9.8rem;
+  background:#d99d2d;
+  color:#fff;
+  box-shadow:0 4px 10px #a96e1738;
+}
+.home-page .postcard-stack{
+  height:15.6rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.home-page .postcard{
+  position:absolute;
+  width:23%;
+  height:12.2rem;
+  padding:.25rem;
+  overflow:hidden;
+  border:2px solid #fff;
+  border-radius:.8rem;
+  background:#fff;
+  box-shadow:0 .55rem 1.2rem #083d542c;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.home-page .postcard:hover{z-index:5;box-shadow:0 .9rem 1.5rem #06394e44}
+.home-page .postcard img{width:100%;height:100%;object-fit:cover;border-radius:.45rem}
+.home-page .postcard-one{left:6%;transform:rotate(-10deg)}
+.home-page .postcard-two{left:29%;transform:rotate(-3deg)}
+.home-page .postcard-three{left:52%;transform:rotate(5deg)}
+.home-page .postcard-four{left:75%;transform:rotate(11deg)}
+.home-page .postcard-one:hover{transform:rotate(-10deg) translateY(-.45rem)}
+.home-page .postcard-two:hover{transform:rotate(-3deg) translateY(-.45rem)}
+.home-page .postcard-three:hover{transform:rotate(5deg) translateY(-.45rem)}
+.home-page .postcard-four:hover{transform:rotate(11deg) translateY(-.45rem)}
+.home-page .footer{
+  position:relative;
+  z-index:3;
+  height:39.25rem;
+  min-height:0;
+  margin:0;
+  padding:4.1rem 5.1% 1.1rem;
+  overflow:hidden;
+  color:#d9edf1;
+  background:#00475b url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317510.png&w=1920&q=82&output=webp") center top/100% 100% no-repeat;
+}
+.home-page .footer:before{content:none}
+.home-page .footer-grid{
+  position:relative;
+  display:grid;
+  grid-template-columns:1.25fr .55fr 1fr;
+  gap:3rem;
+  align-items:start;
+  padding:0 0 2.2rem;
+  margin:0;
+}
+.home-page .footer-contact{text-align:center}
+.home-page .footer h3{
+  margin:0 0 1.1rem;
+  color:#e0a431;
+  font-size:1.15rem;
+  font-weight:800;
+}
+.home-page .footer-branches{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.3rem;
+  text-align:right;
+}
+.home-page .footer-branches>div{
+  display:flex;
+  flex-direction:column;
+  gap:.16rem;
+  font-size:.68rem;
+  line-height:1.7;
+}
+.home-page .footer-branches b{color:#e6b34c;font-size:.82rem}
+.home-page .footer-branches span{color:#d4e8ec}
+.home-page .footer-branches a{
+  color:#e1f0f3;
+  font-size:.72rem;
+  direction:ltr;
+  text-align:right;
+  white-space:nowrap;
+}
+.home-page .footer-email{
+  display:inline-block;
+  margin-top:1rem;
+  color:#dceff2;
+  font-size:.72rem;
+  direction:ltr;
+}
+.home-page .footer-links{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.45rem;
+  text-align:center;
+}
+.home-page .footer-links h3{margin-bottom:.65rem}
+.home-page .footer-links a{
+  color:#dcecf0;
+  font-size:.8rem;
+  transition:color .2s ease,transform .2s ease;
+}
+.home-page .footer-links a:hover{color:#e6b34c;transform:translateX(-3px)}
+.home-page .footer-brand-block{text-align:center}
+.home-page .footer-logo{
+  display:block;
+  width:14rem;
+  height:7.8rem;
+  margin:0 auto .5rem;
+}
+.home-page .footer-logo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.home-page .footer-brand-block p{
+  margin:0;
+  color:#e0f1f4;
+  font-size:1.25rem;
+  line-height:2;
+}
+.home-page .footer-bottom{
+  position:absolute;
+  bottom:1rem;
+  left:5.1%;
+  right:5.1%;
+  border-top:1px solid #ffffff37;
+  padding-top:.8rem;
+  margin:0;
+  text-align:center;
+  color:#c7dfe4;
+  font-size:.62rem;
+}
+.home-page a:focus-visible,.home-page button:focus-visible{
+  outline:2px solid #dda634;
+  outline-offset:3px;
+}
+@media(max-width:760px){
+  html:has(.home-page){font-size:13px}
+  .home-page .hero{height:39rem;min-height:0}
+  .home-page .hero-scene{
+    inset:auto 0 0;
+    height:20rem;
+    background-size:auto 100%;
+    background-position:left bottom;
+  }
+  .home-page .hero:after{
+    background:linear-gradient(180deg,#f7fcff 0%,#f7fcff 43%,rgba(247,252,255,.15) 67%,transparent 100%);
+  }
+  .home-page .site-header{height:5.3rem}
+  .home-page .header-inner{padding:0 1.1rem}
+  .home-page .brand-logo{width:7.6rem;height:4.8rem}
+  .home-page .menu-toggle{
+    display:flex;
+    width:2.8rem;
+    height:2.8rem;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:.32rem;
+    border:1px solid #8ccbd8;
+    border-radius:.65rem;
+    background:#ffffffc9;
+  }
+  .home-page .menu-toggle span{width:1.45rem;height:2px;background:#075c72;border-radius:2px}
+  .home-page .main-nav{
+    display:none;
+    position:absolute;
+    top:4.9rem;
+    right:1rem;
+    left:1rem;
+    z-index:10;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:.4rem .8rem;
+    border:1px solid #c4e2e9;
+    border-radius:.9rem;
+    background:#fff;
+    box-shadow:0 12px 28px #00465b22;
+    font-size:.95rem;
+  }
+  .home-page .main-nav.open{display:flex}
+  .home-page .main-nav a{padding:.7rem .4rem;border-bottom:1px solid #e5f0f2}
+  .home-page .main-nav a:last-child{border:0}
+  .home-page .main-nav a.active{margin:.2rem 0;background:transparent;color:#087e99;box-shadow:none}
+  .home-page .hero-copy{
+    top:6.3rem;
+    left:1rem;
+    right:1rem;
+    width:auto;
+    text-align:center;
+  }
+  .home-page .hero-copy h1{font-size:1.9rem}
+  .home-page .hero-subtitle{font-size:1rem}
+  .home-page .gold-rule{margin:.7rem auto}
+  .home-page .hero-description{width:100%;max-width:29rem;margin:0 auto 1rem;font-size:.95rem}
+  .home-page .hero-actions{justify-content:center;gap:.65rem}
+  .home-page .button{min-width:9rem;min-height:2.75rem;font-size:.86rem}
+  .home-page .about-section{
+    height:auto;
+    display:flex;
+    flex-direction:column;
+  }
+  .home-page .about-art{
+    order:0;
+    width:100%;
+    height:18rem;
+    clip-path:none;
+    background-position:left center;
+  }
+  .home-page .about-copy{
+    order:1;
+    padding:1.5rem 1.2rem 2rem;
+    text-align:center;
+  }
+  .home-page .about-copy p{font-size:.95rem}
+  .home-page .services-section{
+    height:auto;
+    padding:2rem 1.2rem 2.4rem;
+  }
+  .home-page .section-title h2{font-size:1.9rem}
+  .home-page .section-title>span{width:2rem}
+  .home-page .section-intro{font-size:1rem;margin-bottom:1.2rem}
+  .home-page .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  .home-page .service-card{height:9.3rem;border-radius:1.5rem}
+  .home-page .service-icon{width:4.2rem;height:4rem}
+  .home-page .service-card h3{font-size:.82rem}
+  .home-page .services-more{margin-top:1.5rem}
+  .home-page .branches-section{
+    height:auto;
+    padding:2.5rem 1rem 2rem;
+    flex-direction:column-reverse;
+    gap:1.1rem;
+  }
+  .home-page .branches-copy{flex:auto;width:100%}
+  .home-page .branches-copy h2{font-size:2.2rem}
+  .home-page .branches-copy p{font-size:1rem;margin-bottom:.8rem}
+  .home-page .branches-art{width:100%;max-width:39rem;flex:auto;height:auto;aspect-ratio:4/1;margin:0}
+  .home-page .branch-info{font-size:.48rem;gap:0}
+  .home-page .branch-info b{font-size:.58rem}
+  .home-page .branch-info small{font-size:.45rem}
+  .home-page .why-section{height:auto;padding:1rem .6rem 1.2rem}
+  .home-page .why-section h2{font-size:1.25rem}
+  .home-page .why-grid{grid-template-columns:repeat(2,1fr);gap:.4rem 0}
+  .home-page .why-item{min-height:5.3rem}
+  .home-page .why-item:nth-child(2){border-left:0}
+  .home-page .why-item svg{width:2.5rem;height:2.5rem}
+  .home-page .why-item b{font-size:.72rem}
+  .home-page .explore-section{
+    height:auto;
+    min-height:29rem;
+    padding:2rem 1rem 3rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    gap:1.2rem;
+  }
+  .home-page .explore-copy{text-align:center}
+  .home-page .explore-copy h2{font-size:2rem}
+  .home-page .explore-copy p{font-size:.95rem}
+  .home-page .postcard-stack{width:100%;height:15rem}
+  .home-page .postcard{width:22%;height:11.5rem}
+  .home-page .footer{
+    height:auto;
+    min-height:0;
+    padding:3.5rem 1.2rem 4.5rem;
+    background-size:auto 100%;
+    background-position:center top;
+  }
+  .home-page .footer-grid{grid-template-columns:1fr;gap:2rem;padding-bottom:1rem}
+  .home-page .footer-brand-block{order:0}
+  .home-page .footer-links{order:1;display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem .5rem}
+  .home-page .footer-links h3{grid-column:1/-1}
+  .home-page .footer-contact{order:2}
+  .home-page .footer-branches{gap:.8rem}
+  .home-page .footer-branches>div{font-size:.62rem}
+  .home-page .footer-branches b{font-size:.7rem}
+  .home-page .footer-branches a{font-size:.62rem}
+  .home-page .footer-brand-block p{font-size:1rem}
+  .home-page .footer-logo{width:12rem;height:6.5rem}
+  .home-page .footer-bottom{bottom:1rem;left:1.2rem;right:1.2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page html{scroll-behavior:auto}
+  .home-page *, .home-page *:before, .home-page *:after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+
+/* Directional calibration against the reference composition */
+.home-page .branches-section{direction:ltr}
+.home-page .branches-copy{direction:rtl}
+.home-page .why-grid{direction:ltr}
+.home-page .explore-section{direction:ltr}
+.home-page .explore-copy{direction:rtl}
+.home-page .postcard-stack{direction:ltr}
+.home-page .footer-grid{direction:ltr}
+.home-page .footer-contact,
+.home-page .footer-links,
+.home-page .footer-brand-block{direction:rtl}
+@media(max-width:760px){
+  .home-page .branches-section{direction:ltr;flex-direction:column-reverse}
+  .home-page .why-grid{direction:ltr}
+  .home-page .explore-section{direction:ltr}
+  .home-page .footer-grid{direction:rtl}
+}
+
+
+/* Remove obsolete sprite overlays from the previous homepage build */
+.home-page .hero:before{content:none!important;background:none!important}
+.home-page .service-card:before{content:none!important;background:none!important}
+.home-page .service-card>*{opacity:1!important;pointer-events:auto!important}
+.home-page .why-grid{background-image:none!important}
+.home-page .why-icon{display:inline-flex!important}
+
+
+/* Ensure legacy image references are not requested by any pseudo-element */
+.home-page .hero:before,
+.home-page .about-section:before,
+.home-page .service-card:before,
+.home-page .why-item:before{
+  content:none!important;
+  background-image:none!important;
+  background:none!important;
+  display:none!important;
+}
+.home-page .why-grid{background-image:none!important}
+
+
+/* Reuse the original brand icon artwork for services and trust points */
+.home-page .service-icon{
+  background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317877.png&w=1920&q=82&output=webp");
+  background-repeat:no-repeat;
+  background-size:600% 280%;
+  background-position-y:34%;
+}
+.home-page .service-card:nth-child(1) .service-icon{background-position-x:100%}
+.home-page .service-card:nth-child(2) .service-icon{background-position-x:80%}
+.home-page .service-card:nth-child(3) .service-icon{background-position-x:60%}
+.home-page .service-card:nth-child(4) .service-icon{background-position-x:40%}
+.home-page .service-card:nth-child(5) .service-icon{background-position-x:20%}
+.home-page .service-card:nth-child(6) .service-icon{background-position-x:0%}
+.home-page .service-icon svg{display:none}
+.home-page .why-item{position:relative;justify-content:flex-start}
+.home-page .why-item svg{display:none}
+.home-page .why-item:before{
+  content:"";
+  display:block;
+  width:46px;
+  height:45px;
+  position:absolute;
+  top:0;
+  left:calc(50% - 23px);
+  background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317366.png&w=1920&q=82&output=webp");
+  background-repeat:no-repeat;
+  background-size:400% auto;
+  background-position-y:36%;
+}
+.home-page .why-item:nth-child(1):before{background-position-x:0%}
+.home-page .why-item:nth-child(2):before{background-position-x:33.333%}
+.home-page .why-item:nth-child(3):before{background-position-x:66.666%}
+.home-page .why-item:nth-child(4):before{background-position-x:100%}
+.home-page .why-item b{margin-top:3.8rem}
+@media(max-width:760px){
+  .home-page .why-item{min-height:5.3rem}
+  .home-page .why-item:before{top:.05rem}
+  .home-page .why-item b{margin-top:3.8rem}
+}
+
+
+/* Restore the original gold trust icons from the supplied sprite */
+.home-page .why-item:before{
+  content:""!important;
+  display:block!important;
+  width:46px!important;
+  height:45px!important;
+  position:absolute!important;
+  top:0!important;
+  left:calc(50% - 23px)!important;
+  background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317366.png&w=1920&q=82&output=webp")!important;
+  background-repeat:no-repeat!important;
+  background-size:400% auto!important;
+  background-position-y:36%!important;
+}
+.home-page .why-item:nth-child(1):before{background-position:0% 36%!important}
+.home-page .why-item:nth-child(2):before{background-position:33.333% 36%!important}
+.home-page .why-item:nth-child(3):before{background-position:66.666% 36%!important}
+.home-page .why-item:nth-child(4):before{background-position:100% 36%!important}
+
+
+/* Final section-height calibration from the supplied 867 × 2048 homepage reference.
+   Values are proportional to the reference artboard; mobile layout remains content-driven. */
+@media (min-width:761px){
+  .home-page .hero{height:37.58rem}
+  .home-page .about-section{height:22.17rem}
+  .home-page .services-section{height:22.5rem}
+  .home-page .branches-section{height:20.83rem}
+  .home-page .why-section{height:8.75rem}
+  .home-page .explore-section{height:21.5rem}
+  .home-page .footer{height:37.33rem}
+}
+
+
+/* Restore the exact artwork assets referenced by the original Adobe XD artboard. */
+@media (min-width:761px){
+  .home-page .hero-scene{
+    background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665318063.png&w=1920&q=82&output=webp")!important;
+    background-size:100% 100%!important;
+    background-position:center top!important;
+    background-repeat:no-repeat!important;
+  }
+  .home-page .hero:after{content:none!important;background:none!important}
+  .home-page .about-section{
+    background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796686347766.png&w=1920&q=82&output=webp")!important;
+    background-size:100% 100%!important;
+    background-position:center!important;
+    background-repeat:no-repeat!important;
+  }
+  .home-page .about-section:before{content:none!important;display:none!important}
+  .home-page .about-art{background:none!important;background-image:none!important;clip-path:none!important}
+  .home-page .explore-section{
+    background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317582.png&w=1920&q=82&output=webp")!important;
+    background-size:100% 100%!important;
+    background-position:center!important;
+    background-repeat:no-repeat!important;
+  }
+  .home-page .explore-section:before{content:none!important;display:none!important}
+  .home-page .postcard{display:none!important}
+  .home-page .postcard-stack{height:100%;display:flex;align-items:center;justify-content:center}
+  .home-page .postcard-composite{
+    display:block;
+    width:min(100%,31.3rem);
+    height:auto;
+    object-fit:contain;
+    margin-inline:auto;
+  }
+}
+@media (max-width:760px){
+  .home-page .hero-scene{
+    background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665318063.png&w=1920&q=82&output=webp")!important;
+    background-repeat:no-repeat!important;
+  }
+  .home-page .about-art{background-image:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796686347766.png&w=1920&q=82&output=webp")!important}
+}
+
+
+/* Match the left/right composition of the original XD artboards. */
+@media (min-width:761px){
+  .home-page .hero-layout{direction:ltr}
+  .home-page .about-layout{direction:ltr}
+  .home-page .explore-layout{direction:ltr}
+  .home-page .hero-copy,
+  .home-page .about-copy,
+  .home-page .explore-copy{direction:rtl}
+}
+@media (max-width:760px){
+  .home-page .hero-layout,
+  .home-page .about-layout,
+  .home-page .explore-layout{direction:rtl}
+}
+
+
+/* XD artboard geometry: preserve the original 867 × 2048 proportions at desktop widths. */
+@media (min-width: 761px) {
+  .home-page {
+    --xd-board-width: min(100vw, 1920px);
+    overflow-x: hidden;
+  }
+  .home-page .container,
+  .home-page .header-inner,
+  .home-page .hero-layout,
+  .home-page .about-layout,
+  .home-page .branches-layout,
+  .home-page .explore-layout,
+  .home-page .footer-grid,
+  .home-page .footer-bottom {
+    width: 100%;
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .home-page .hero { height: calc(var(--xd-board-width) * .5202); min-height: 0; }
+  .home-page .about-section { height: calc(var(--xd-board-width) * .3079); min-height: 0; }
+  .home-page .services-section { height: calc(var(--xd-board-width) * .3114); min-height: 0; }
+  .home-page .branches-section { height: calc(var(--xd-board-width) * .3022); min-height: 0; }
+  .home-page .why-section { height: calc(var(--xd-board-width) * .1269); min-height: 0; }
+  .home-page .explore-section { height: calc(var(--xd-board-width) * .3114); min-height: 0; }
+  .home-page .footer { height: calc(var(--xd-board-width) * .4821); min-height: 0; }
+  .home-page .hero-layout,
+  .home-page .about-layout,
+  .home-page .branches-layout,
+  .home-page .explore-layout,
+  .home-page .footer-grid {
+    padding-left: 5.2%;
+    padding-right: 5.2%;
+  }
+  .home-page .hero-scene,
+  .home-page .about-section,
+  .home-page .explore-section {
+    background-size: 100% 100% !important;
+  }
+  .home-page .hero-copy h1 { font-size: clamp(2rem, 3.1vw, 3.8rem); }
+  .home-page .hero-copy p { font-size: clamp(1rem, 1.35vw, 1.65rem); }
+  .home-page .about-copy h2,
+  .home-page .branches-copy h2,
+  .home-page .explore-copy h2 { font-size: clamp(1.8rem, 2.8vw, 3.4rem); }
+  .home-page .about-copy p,
+  .home-page .branches-copy p,
+  .home-page .explore-copy p { font-size: clamp(.95rem, 1.25vw, 1.5rem); }
+  .home-page .service-card { min-width: 0; }
+  .home-page .service-card h3 { font-size: clamp(.8rem, 1.05vw, 1.25rem); }
+  .home-page .why-item b { font-size: clamp(.8rem, 1vw, 1.2rem); }
+  .home-page .footer-brand-block p,
+  .home-page .footer-links a,
+  .home-page .footer-branches a { font-size: clamp(.8rem, 1vw, 1.2rem); }
+}
+
+
+/* Pixel-accurate desktop geometry taken from the original Adobe XD home artboard (1920 × 4531). */
+@media (min-width: 761px) {
+  .home-page { --xd-board-width:min(100vw,1920px); }
+  .home-page .hero { height:calc(var(--xd-board-width) * 1035 / 1920); min-height:0; padding:0; background:#eaf7ff; }
+  .home-page .hero:before {
+    inset:0; opacity:1; mix-blend-mode:normal;
+    background:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665318063.png&w=1920&q=82&output=webp") center top / 100% 100% no-repeat;
+  }
+  .home-page .header-inner { height:calc(var(--xd-board-width) * 96 / 1920); position:relative; }
+  .home-page .brand-logo { width:clamp(116px,12.15vw,233px); height:auto; }
+  .home-page .hero-layout { height:calc(var(--xd-board-width) * 939 / 1920); min-height:0; display:block; position:relative; padding:0; }
+  .home-page .hero-scene { display:none; }
+  .home-page .hero-copy { position:absolute; top:15%; right:7.5%; width:39%; padding:0; }
+  .home-page .hero-copy h1 { font-size:clamp(1.8rem,2.5vw,3rem); }
+  .home-page .hero-copy p { font-size:clamp(.9rem,1.1vw,1.3rem); }
+  .home-page .about-section { height:calc(var(--xd-board-width) * 641 / 1920); min-height:0; background:#e9f7fc; }
+  .home-page .about-section:before {
+    inset:0; opacity:1; mix-blend-mode:normal;
+    background:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796686347766.png&w=1920&q=82&output=webp") center / 100% 100% no-repeat;
+  }
+  .home-page .about-layout { height:100%; min-height:0; display:block; position:relative; padding:0; }
+  .home-page .about-art { display:none; }
+  .home-page .about-copy { position:absolute; top:0; right:7%; width:43%; padding:0; }
+  .home-page .services-section { height:calc(var(--xd-board-width) * 587 / 1920); min-height:0; padding:0; background:#f5f8fd; }
+  .home-page .services-section > .container { height:100%; position:relative; padding-top:1.1%; }
+  .home-page .services-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:1.15%; margin-top:2.1%; }
+  .home-page .service-card { min-height:0; height:calc(var(--xd-board-width) * 175 / 1920); padding:1% 2%; }
+  .home-page .service-card .service-icon { width:clamp(30px,3vw,58px); height:clamp(30px,3vw,58px); }
+  .home-page .service-card h3 { font-size:clamp(.65rem,.85vw,1rem); }
+  .home-page .services-more { margin-top:1.4%; }
+  .home-page .branches-section { height:calc(var(--xd-board-width) * 401 / 1920); min-height:0; padding:0; position:relative; overflow:visible; background:transparent; }
+  .home-page .branches-section:before {
+    content:""; position:absolute; z-index:0; pointer-events:none; left:0; top:0;
+    width:100%; height:calc(var(--xd-board-width) * 1101 / 1920);
+    background:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1798420080686.png&w=1920&q=82&output=webp") center top / 100% 100% no-repeat;
+  }
+  .home-page .branches-layout { height:100%; min-height:0; display:block; position:relative; padding:0; }
+  .home-page .branches-copy { position:absolute; right:7.5%; top:71.3%; width:29%; text-align:center; z-index:2; }
+  .home-page .branches-art { position:absolute; left:7.9%; top:61.6%; width:56.4%; height:auto; margin:0; z-index:2; }
+  .home-page .branches-art > img { width:100%; height:auto; object-fit:contain; }
+  .home-page .why-section { height:calc(var(--xd-board-width) * 513 / 1920); min-height:0; padding:0; position:relative; overflow:visible; background:transparent; }
+  .home-page .why-section:before {
+    inset:0; width:100%; height:calc(var(--xd-board-width) * 868 / 1920);
+    opacity:1; background:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317332.png&w=1920&q=82&output=webp") center top / 135.6% 100% no-repeat;
+  }
+  .home-page .why-section .container { height:100%; padding-top:50.9%; }
+  .home-page .why-section h2 { margin:0 0 2%; }
+  .home-page .explore-section { height:calc(var(--xd-board-width) * 409 / 1920); min-height:0; padding:0; position:relative; overflow:visible; background:transparent; }
+  .home-page .explore-section:before {
+    inset:0; height:calc(var(--xd-board-width) * 815 / 1920); opacity:1; background:url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317582.png&w=1920&q=82&output=webp") center top / 100% 100% no-repeat;
+  }
+  .home-page .explore-section:after { display:none; }
+  .home-page .explore-layout { height:100%; min-height:0; display:block; position:relative; padding:0; }
+  .home-page .explore-copy { position:absolute; top:22.7%; left:7.5%; width:37%; text-align:left; }
+  .home-page .postcard-stack { position:absolute; top:-6.4%; left:51.7%; width:43.3%; height:135%; padding:0; }
+  .home-page .postcard-composite { width:100%; height:100%; object-fit:contain; }
+  .home-page .footer { height:calc(var(--xd-board-width) * 945 / 1920); min-height:0; padding:0; position:relative; overflow:hidden; background:#003f56 url("https://wsrv.nl/?url=https%3A%2F%2Falzuwaqari-preview-ameen775ahmed-3378.vercel.app%2F1796665317510.png&w=1920&q=82&output=webp") center top / 100% auto no-repeat; }
+  .home-page .footer-grid { height:100%; position:relative; padding-top:10%; }
+  .home-page .footer-brand-block { position:absolute; right:7.2%; top:19%; width:24%; }
+  .home-page .footer-brand-block img { width:100%; }
+  .home-page .footer-contact { position:absolute; left:7%; top:29%; width:42%; }
+  .home-page .footer-links { position:absolute; left:52%; top:29%; width:17%; }
+  .home-page .footer-bottom { position:absolute; bottom:2.5%; left:0; right:0; }
+}
+
+
+/* Adobe XD interaction states — implemented on real HTML controls */
+.service-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  transform:translateZ(0);
+  transition:transform .3s cubic-bezier(.2,.75,.25,1),background-color .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.service-card::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border-radius:inherit;
+  background:#fff2dd;
+  opacity:0;
+  transition:opacity .25s ease;
+}
+.service-card:hover,.service-card:focus-visible{
+  transform:translateY(-5px) scale(1.045);
+  border-color:#d9a12f;
+  box-shadow:0 15px 28px rgba(3,68,90,.16);
+}
+.service-card:hover::after,.service-card:focus-visible::after{opacity:1}
+.service-card .service-icon{transition:transform .3s cubic-bezier(.2,.75,.25,1)}
+.service-card:hover .service-icon,.service-card:focus-visible .service-icon{transform:translateY(-5px) scale(1.08)}
+.service-card h3{transition:color .25s ease}
+.service-card:hover h3,.service-card:focus-visible h3{color:#03445a}
+.services-more{
+  width:282px;
+  min-width:0;
+  min-height:69px;
+  margin-top:30px;
+  border:0;
+  border-radius:36px;
+  background:#1280a5;
+  color:#f5f8fd;
+  font-size:16px;
+  box-shadow:0 6px 15px rgba(0,92,126,.16);
+  transition:width .3s ease,min-height .3s ease,background-color .3s ease,color .3s ease,box-shadow .3s ease;
+}
+.services-more:hover,.services-more:focus-visible{
+  width:304px;
+  min-height:79px;
+  background:#e6ded2;
+  color:#005c7e;
+  box-shadow:0 12px 24px rgba(0,92,126,.16);
+  transform:none;
+}
+.services-more span{transition:transform .3s ease}
+.services-more:hover span,.services-more:focus-visible span{transform:translateX(-5px)}
+.small-pill:not(.services-more){transition:background-color .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease}
+.small-pill:not(.services-more):hover,.small-pill:not(.services-more):focus-visible{
+  background:#03445a;
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(3,68,90,.2);
+}
+.button,.small-pill,.service-card{touch-action:manipulation}
+@media(max-width:760px){
+ .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .service-card{min-height:132px}
+ .services-more{width:min(282px,100%)}
+ .services-more:hover,.services-more:focus-visible{width:min(304px,100%)}
+}
+@media(hover:none){
+ .service-card:hover{transform:none;box-shadow:0 5px 9px #173a4a13}
+ .service-card:active{transform:scale(.98);background:#fff2dd}
+}
+@media(prefers-reduced-motion:reduce){
+ .service-card,.service-card::after,.service-icon,.services-more,.small-pill{transition:none!important}
+}
+
+
+/* Mobile reflow and image-load budget — 2027-01 */
+@media(max-width:760px){
+ .home-page .hero,.home-page .about-section,.home-page .services-section,.home-page .branches-section,.home-page .why-section,.home-page .explore-section,.home-page .footer{height:auto!important;min-height:0!important;overflow:hidden}
+ .home-page .hero{padding-bottom:28px}
+ .home-page .hero:before,.home-page .about-section:before,.home-page .branches-section:before,.home-page .why-section:before,.home-page .explore-section:before{background-image:none!important}
+ .home-page .header-inner{height:76px;padding:0 16px;gap:12px}
+ .home-page .brand-logo{width:116px;height:60px}
+ .home-page .main-nav{display:none;position:absolute;top:68px;left:12px;right:12px;z-index:30;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px 14px;border:1px solid #c8dfe8;border-radius:16px;background:#fff;box-shadow:0 12px 28px #003e5326}
+ .home-page .main-nav.open{display:flex}
+ .home-page .main-nav a{padding:10px 8px;border-bottom:1px solid #edf3f6}
+ .home-page .main-nav a:last-child{border:0}
+ .home-page .menu-toggle{display:flex;width:42px;height:40px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid #9fc5d2;border-radius:10px;background:#fff;color:#07536a}
+ .home-page .menu-toggle span{display:block;width:19px;height:2px;background:#07536a}
+ .home-page .hero-layout{display:flex;flex-direction:column;gap:16px;min-height:0;padding:0 18px}
+ .home-page .hero-scene{display:block;width:100%;min-height:0;height:210px;margin:0;overflow:hidden;border-radius:0 0 24px 24px}
+ .home-page .hero-scene>img{width:100%;height:210px;object-fit:cover;border-radius:0 0 24px 24px;mask-image:none;mix-blend-mode:normal}
+ .home-page .hero-plane,.home-page .hero-earth,.home-page .hero-cloud,.home-page .hero-wave{display:none}
+ .home-page .hero-copy{position:relative;inset:auto;width:100%;padding:12px 0 0;text-align:center}
+ .home-page .hero-copy h1{font-size:clamp(25px,7vw,34px);line-height:1.45}
+ .home-page .hero-subtitle{font-size:15px}
+ .home-page .gold-rule{margin:14px auto}
+ .home-page .hero-description{font-size:14px;margin:0 auto 18px}
+ .home-page .hero-actions{justify-content:center;flex-wrap:wrap}
+ .home-page .button{min-width:132px;min-height:44px}
+ .home-page .about-layout{display:grid;grid-template-columns:1fr;gap:0;min-height:0;padding:26px 18px}
+ .home-page .about-art{min-height:190px;clip-path:none;border-radius:18px}
+ .home-page .about-copy{position:relative;inset:auto;width:auto;padding:18px 0 0;text-align:center}
+ .home-page .section-title{gap:10px}
+ .home-page .section-title>span{width:25px}
+ .home-page .about-copy p{font-size:14px}
+ .home-page .services-section{padding:28px 0 34px}
+ .home-page .services-section .container{padding:0 18px}
+ .home-page .section-intro{font-size:15px}
+ .home-page .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .home-page .service-card{min-height:138px;height:auto;padding:14px 8px;border-radius:18px}
+ .home-page .service-card h3{font-size:12px}
+ .home-page .service-icon{width:48px;height:48px}
+ .home-page .services-more{width:min(260px,100%);min-height:48px;margin-top:22px}
+ .home-page .branches-section{padding:30px 0}
+ .home-page .branches-layout{display:flex;flex-direction:column;gap:16px;min-height:0;padding:0 18px}
+ .home-page .branches-copy,.home-page .branches-art{position:relative;inset:auto;width:100%;height:auto;margin:0;text-align:center}
+ .home-page .branches-art>img{width:100%;height:auto;object-fit:contain}
+ .home-page .why-section{padding:28px 0;background:#eaf7fb}
+ .home-page .why-section .container{height:auto;padding:0 18px}
+ .home-page .why-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .home-page .why-item{min-height:105px;padding:12px}
+ .home-page .explore-section{padding:28px 0;background:linear-gradient(145deg,#e8f7fc,#d7eff7)}
+ .home-page .explore-layout{display:flex;flex-direction:column;gap:16px;min-height:0;padding:0 18px}
+ .home-page .explore-copy,.home-page .postcard-stack{position:relative;inset:auto;width:100%;height:auto;text-align:center}
+ .home-page .postcard-composite{width:100%;height:auto;object-fit:contain}
+ .home-page .footer{padding:28px 18px 16px;background:#003f56}
+ .home-page .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;height:auto;padding:0}
+ .home-page .footer-brand-block,.home-page .footer-contact,.home-page .footer-links{position:relative;inset:auto;width:auto}
+ .home-page .footer-brand-block{grid-column:1/-1;text-align:center}
+ .home-page .footer-brand-block img{width:145px;margin:0 auto}
+ .home-page .footer-contact{grid-column:1/-1}
+ .home-page .footer-links{justify-self:start}
+ .home-page .footer-bottom{position:relative;inset:auto;margin-top:20px;text-align:center;font-size:11px}
+}
+
+@media(min-width:761px){.home-page .branches-section:before{transform:none!important}}
