@@ -1,4 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".xd-page img:not(.xd-logo img)").forEach(img => {
+    if (!img.hasAttribute("loading") && img.getAttribute("fetchpriority") !== "high") img.loading = "lazy";
+    img.decoding = "async";
+  });
   const button = document.querySelector(".mobile-menu");
   const nav = document.querySelector(".xd-nav, .inner-header nav");
 
