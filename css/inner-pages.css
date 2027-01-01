@@ -777,3 +777,8 @@ button,input,textarea{font:inherit}
   .xd-panel-body{flex:1 1 auto}
   .xd-panel-title{max-width:100%;width:auto}
 }
+
+/* Mobile correction: clear desktop artboard insets on the service directory */
+@media(max-width:760px){
+ .xd-services-board .xd-landing-content{left:auto;right:auto;width:100%;max-width:100%;box-sizing:border-box}
+}
