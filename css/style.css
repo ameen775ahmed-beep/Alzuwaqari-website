@@ -1508,3 +1508,5 @@ html:has(.home-page){font-size:clamp(10.63px,1.384vw,26.57px)}
  .home-page .footer-links{justify-self:start}
  .home-page .footer-bottom{position:relative;inset:auto;margin-top:20px;text-align:center;font-size:11px}
 }
+
+@media(min-width:761px){.home-page .branches-section:before{transform:none!important}}
