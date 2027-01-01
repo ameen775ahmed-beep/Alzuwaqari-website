@@ -140,7 +140,7 @@ button,input,textarea{font:inherit}
 }
 
 /* Artboard-specific sections: editable HTML over the original visual assets */
-.xd-footer{background-image:url("../1796665317510.png");background-size:100% 100%;background-repeat:no-repeat}
+.xd-footer{background-image:url("../1796665317510.webp");background-size:100% 100%;background-repeat:no-repeat}
 .xd-vip-panels{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:43%;top:28.7%;gap:3%}
 .xd-vip-panels .xd-panel{padding:5% 6%}
 .xd-hero-art{position:absolute;z-index:-1;inset:0 0 auto;height:30%;background-image:var(--hero-art);background-position:center top;background-size:100% 100%;background-repeat:no-repeat}
@@ -163,7 +163,7 @@ button,input,textarea{font:inherit}
 .xd-branches-map img{width:100%;max-height:270px;object-fit:contain}
 .xd-branches-map h2{margin:0 0 10px;color:#07536a;font-size:clamp(22px,2vw,38px)}
 .xd-branches-map p{margin:0;color:#456f7d;font-size:clamp(14px,1.2vw,23px)}
-.xd-contact-promo{position:absolute;top:62%;left:0;right:0;height:16%;background:url("../file_00000000e7809211916bf5f2eb74bc37.png") center/100% 100% no-repeat;display:flex;align-items:center;justify-content:flex-end;padding:0 8%;color:white}
+.xd-contact-promo{position:absolute;top:62%;left:0;right:0;height:16%;background:url("../file_00000000e7809211916bf5f2eb74bc37.webp") center/100% 100% no-repeat;display:flex;align-items:center;justify-content:flex-end;padding:0 8%;color:white}
 .xd-contact-promo h2{font-size:clamp(24px,2.4vw,46px);margin:0}
 .xd-contact-promo p{font-size:clamp(15px,1.3vw,25px);margin:6px 0 0}
 .xd-custom-board{background:#f1f9fd}
@@ -217,7 +217,7 @@ button,input,textarea{font:inherit}
 .xd-detail-cta .xd-gold-link{min-width:210px;min-height:68px;font-size:clamp(14px,1.2vw,22px)}
 .xd-transport-board:before,.xd-vip-board:before{inset:0 0 auto;height:24%;background-size:100% 100%}
 .xd-transport-board .xd-panels{top:22%;height:36%}
-.xd-transport-board .xd-footer,.xd-vip-board .xd-footer{background-image:url("../1796665317510.png");background-size:100% 100%}
+.xd-transport-board .xd-footer,.xd-vip-board .xd-footer{background-image:url("../1796665317510.webp");background-size:100% 100%}
 .xd-vip-panels{top:28.7%;height:26%;gap:4.5%}
 .xd-vip-panels .xd-panel{padding:3.2% 5.2%}
 .xd-vip-heading{
@@ -293,7 +293,7 @@ button,input,textarea{font:inherit}
 .xd-contact-promo h2{font-size:clamp(24px,2.3vw,44px)}
 .xd-contact-promo p{font-size:clamp(16px,1.55vw,29px)}
 .xd-contact-board .xd-footer{top:65%;height:35%}
-.xd-contact-board .xd-footer{background-image:url("../1796665317510.png");background-size:100% 100%}
+.xd-contact-board .xd-footer{background-image:url("../1796665317510.webp");background-size:100% 100%}
 .xd-contact-board .xd-contact-layout{grid-template-columns:1fr 1.05fr}
 .xd-about-board .xd-footer{top:78%;height:22%}
 .xd-services-board .xd-footer{top:80%;height:20%}
@@ -311,17 +311,17 @@ button,input,textarea{font:inherit}
 }
 
 /* Original XD layers: full-height pale canvas, separate scene header, separate dark map footer */
-.xd-detail-board{background-image:url("../1798502099517.png");background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.xd-detail-board{background-image:url("../1798502099517.webp");background-size:100% 100%;background-position:center;background-repeat:no-repeat}
 .xd-detail-board:before{height:24%;background-size:cover;background-position:center top}
-.xd-detail-board .xd-footer{top:73%;height:27%;background-image:url("../1796665317510.png");background-size:100% 100%;background-position:center top;background-repeat:no-repeat}
-.xd-transport-board{background-image:url("../1798502099517.png");background-size:100% 100%}
+.xd-detail-board .xd-footer{top:73%;height:27%;background-image:url("../1796665317510.webp");background-size:100% 100%;background-position:center top;background-repeat:no-repeat}
+.xd-transport-board{background-image:url("../1798502099517.webp");background-size:100% 100%}
 .xd-transport-board:before{height:25%;background-size:cover;background-position:center top}
-.xd-vip-board{background-image:url("../1798502099517.png");background-size:100% 100%}
+.xd-vip-board{background-image:url("../1798502099517.webp");background-size:100% 100%}
 .xd-vip-board:before{height:25%;background-size:cover;background-position:center top}
-.xd-flight-board{background-image:url("../1798502099517.png");background-size:100% 100%}
+.xd-flight-board{background-image:url("../1798502099517.webp");background-size:100% 100%}
 .xd-flight-board:before{height:24%;background-size:cover;background-position:center top}
 .xd-vip-board .xd-footer{top:71.7%;height:28.3%}
-.xd-branches-board .xd-footer{background-image:url("../1796665317510.png");background-size:100% 100%}
+.xd-branches-board .xd-footer{background-image:url("../1796665317510.webp");background-size:100% 100%}
 @media(max-width:760px){
  .xd-detail-board{background-size:auto 100%;background-position:center top}
  .xd-detail-board:before{height:245px;background-size:auto 245px}
@@ -367,10 +367,10 @@ button,input,textarea{font:inherit}
  background-size:100% 100%;background-repeat:no-repeat;background-position:center;
  padding:4.8% 7%;
 }
-.xd-vip-panels .xd-panel:nth-child(1){background-image:url("../1798507843047.png")}
-.xd-vip-panels .xd-panel:nth-child(2){background-image:url("../1798584768121.png")}
-.xd-vip-panels .xd-panel:nth-child(3){background-image:url("../1798584837099.png")}
-.xd-vip-panels .xd-panel:nth-child(4){background-image:url("../1798507978749.png")}
+.xd-vip-panels .xd-panel:nth-child(1){background-image:url("../1798507843047.webp")}
+.xd-vip-panels .xd-panel:nth-child(2){background-image:url("../1798584768121.webp")}
+.xd-vip-panels .xd-panel:nth-child(3){background-image:url("../1798584837099.webp")}
+.xd-vip-panels .xd-panel:nth-child(4){background-image:url("../1798507978749.webp")}
 .xd-vip-panels .xd-panel:hover{transform:translateY(-4px);box-shadow:none}
 .xd-vip-panels .xd-panel-title{
  width:auto;display:inline-flex;min-height:0;margin:0 0 12px;padding:0;
@@ -401,20 +401,20 @@ button,input,textarea{font:inherit}
 
 /* Use the same stacked artboard images and transparent shapes exported from XD */
 .xd-detail-board{
- background-image:url("../1798502099517.png"),var(--board-image);
+ background-image:url("../1798502099517.webp"),var(--board-image);
  background-size:100% 100%,100% 100%;
  background-position:center top,center top;
  background-repeat:no-repeat;
 }
 .xd-detail-board:before{display:none}
-.xd-detail-board .xd-footer{top:71.6%;height:28.4%;background-image:url("../1796665317510.png");background-size:100% 100%}
+.xd-detail-board .xd-footer{top:71.6%;height:28.4%;background-image:url("../1796665317510.webp");background-size:100% 100%}
 .xd-transport-board{
- background-image:url("../1798502099517.png");
+ background-image:url("../1798502099517.webp");
  background-size:100% 100%;
 }
 .xd-transport-board:before{display:block;height:25%;background-image:var(--board-image);background-size:100% 100%;background-position:center top}
 .xd-flight-board{
- background-image:url("../1798502099517.png"),url("../1796665318063.png");
+ background-image:url("../1798502099517.webp"),url("../1796665318063.webp");
  background-size:100% 100%,100% 100%;
  background-position:center top,center top;
 }
@@ -422,13 +422,13 @@ button,input,textarea{font:inherit}
 .xd-flight-board .xd-footer{top:71.6%;height:28.4%}
 .xd-flight-plane{
  position:absolute;z-index:2;left:22.5%;top:2.1%;width:58%;height:26%;
- background:url("../1798420015219.png") center/contain no-repeat;
+ background:url("../1798420015219.webp") center/contain no-repeat;
  pointer-events:none;
 }
 .xd-translation-board{background-image:var(--board-image);background-size:100% 100%;background-repeat:no-repeat}
 .xd-translation-board:before{display:none}
 .xd-translation-board .xd-footer{top:71.6%;height:28.4%}
-.xd-vip-board{background-image:url("../1798502099517.png");background-size:100% 100%}
+.xd-vip-board{background-image:url("../1798502099517.webp");background-size:100% 100%}
 .xd-vip-board:before{display:block;background-image:var(--board-image);background-size:100% 100%;height:26%}
 .xd-vip-board .xd-footer{top:70.2%;height:29.8%}
 .xd-contact-layout{top:22.5%;height:32.5%}
@@ -463,10 +463,10 @@ button,input,textarea{font:inherit}
 }
 
 .xd-vip-heading{top:28.4%}
-.xd-vip-panels .xd-panel:nth-child(1){background-image:url("../1798584768121.png")}
-.xd-vip-panels .xd-panel:nth-child(2){background-image:url("../1798507843047.png")}
-.xd-vip-panels .xd-panel:nth-child(3){background-image:url("../1798507978749.png")}
-.xd-vip-panels .xd-panel:nth-child(4){background-image:url("../1798584837099.png")}
+.xd-vip-panels .xd-panel:nth-child(1){background-image:url("../1798584768121.webp")}
+.xd-vip-panels .xd-panel:nth-child(2){background-image:url("../1798507843047.webp")}
+.xd-vip-panels .xd-panel:nth-child(3){background-image:url("../1798507978749.webp")}
+.xd-vip-panels .xd-panel:nth-child(4){background-image:url("../1798584837099.webp")}
 .xd-vip-board .xd-footer{top:71.7%;height:28.3%}
 .xd-detail-board .xd-footer{top:73%;height:27%}
 .xd-contact-board .xd-footer{top:71.2%;height:28.8%}
@@ -493,10 +493,10 @@ button,input,textarea{font:inherit}
 @media(max-width:760px){.xd-about-why-item{min-height:112px}}
 
 /* Flight page hero uses the exact landscape plane/city scene asset already in the repository */
-.xd-flight-board{background-image:url("../1798502099517.png");background-size:100% 100%;background-position:center top;background-repeat:no-repeat}
-.xd-flight-board:before{display:block;inset:0 0 auto;height:25%;background-image:url("../1796665318063.png");background-size:100% 100%;background-position:center top;background-repeat:no-repeat}
+.xd-flight-board{background-image:url("../1798502099517.webp");background-size:100% 100%;background-position:center top;background-repeat:no-repeat}
+.xd-flight-board:before{display:block;inset:0 0 auto;height:25%;background-image:url("../1796665318063.webp");background-size:100% 100%;background-position:center top;background-repeat:no-repeat}
 .xd-flight-plane{display:none}
-.xd-flight-board .xd-footer{top:73%;height:27%;background-image:url("../1796665317510.png");background-size:100% 100%}
+.xd-flight-board .xd-footer{top:73%;height:27%;background-image:url("../1796665317510.webp");background-size:100% 100%}
 
 
 /* Exact artboard anchors: main service directory, VIP strip and travel CTA */
@@ -516,7 +516,7 @@ button,input,textarea{font:inherit}
 .xd-services-action{position:absolute;top:67.6%;left:0;right:0;height:13.7%;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;color:white}
 .xd-services-action h2{margin:0;font-size:clamp(24px,2.5vw,48px);color:white}
 .xd-services-action .xd-gold-link{min-width:200px;min-height:54px}
-.xd-services-board .xd-footer{top:82.5%;height:17.5%;background-image:url("../1796665317510.png");background-size:100% 100%}
+.xd-services-board .xd-footer{top:82.5%;height:17.5%;background-image:url("../1796665317510.webp");background-size:100% 100%}
 .xd-services-board .xd-footer .xd-footer-brand img{width:clamp(110px,12vw,230px);max-height:105px}
 .xd-services-board .xd-footer-column h2{font-size:clamp(14px,1.45vw,28px);margin-bottom:8px}
 .xd-services-board .xd-footer-column b,.xd-services-board .xd-footer-column p,.xd-services-board .xd-footer-column a,.xd-services-board .xd-footer-column span{font-size:clamp(10px,.9vw,17px);line-height:1.65}
@@ -536,7 +536,7 @@ button,input,textarea{font:inherit}
 .xd-branch-features img{width:46px;height:46px;object-fit:contain}
 .xd-branch-features b{color:#07536a;font-size:clamp(11px,.9vw,17px)}
 .xd-branches-board .xd-branch-cta{
- top:66.3%;height:13.5%;background:url("../1798420105343.png") center/100% 100% no-repeat;
+ top:66.3%;height:13.5%;background:url("../1798420105343.webp") center/100% 100% no-repeat;
  border:0;margin:0;padding:1.5% 7%;justify-content:center;gap:35px;
 }
 .xd-branches-board .xd-branch-cta h2{font-size:clamp(22px,2.25vw,43px);color:white}
@@ -561,7 +561,7 @@ button,input,textarea{font:inherit}
 .xd-about-why-item{min-height:140px;padding:14px 8px;border-radius:22px;background:#f4f7fb;border:1px solid #c5d7e1;box-shadow:0 5px 12px #003b5015}
 .xd-about-why-item img{width:47px;height:47px;max-width:47px;max-height:47px}
 .xd-about-why-item b{font-size:clamp(12px,.9vw,17px)}
-.xd-about-board:after{content:"";position:absolute;z-index:-1;top:53.3%;left:0;right:0;height:30%;background:url("../file_000000006c0c92118608338ee84e5cd1.png") center/100% 100% no-repeat;pointer-events:none}
+.xd-about-board:after{content:"";position:absolute;z-index:-1;top:53.3%;left:0;right:0;height:30%;background:url("../file_000000006c0c92118608338ee84e5cd1.webp") center/100% 100% no-repeat;pointer-events:none}
 .xd-about-cta{top:68.3%;left:8%;right:8%;padding:0;text-align:right}
 .xd-about-cta h2{font-size:clamp(24px,2.3vw,44px);max-width:58%;margin-bottom:25px}
 .xd-about-cta img{display:none}
@@ -623,7 +623,7 @@ button,input,textarea{font:inherit}
 
 /* Final image-layer corrections: use the artboard assets by their actual visual role */
 .xd-flight-board{
- background-image:url("../1798502099517.png");
+ background-image:url("../1798502099517.webp");
  background-size:100% 100%;
  background-position:center top;
  background-repeat:no-repeat;
@@ -632,19 +632,19 @@ button,input,textarea{font:inherit}
  display:block;
  inset:0 0 auto;
  height:24.5%;
- background-image:var(--flight-hero, url("../file_0000000068cc9208b7a8829ada9a3e2f@1x_1.png"));
+ background-image:var(--flight-hero, url("../file_0000000068cc9208b7a8829ada9a3e2f@1x_1.webp"));
  background-size:100% 100%;
  background-position:center top;
  background-repeat:no-repeat;
 }
-.xd-flight-board .xd-footer{top:70.5%;height:29.5%;background-image:url("../1796665317510.png");background-size:100% 100%}
+.xd-flight-board .xd-footer{top:70.5%;height:29.5%;background-image:url("../1796665317510.webp");background-size:100% 100%}
 .xd-contact-board .xd-hero-art{
  height:24%;
  background-size:cover;
  background-position:center 18%;
  background-repeat:no-repeat;
 }
-.xd-contact-board .xd-footer{top:71.2%;height:28.8%;background-image:url("../1796665317510.png");background-size:100% 100%}
+.xd-contact-board .xd-footer{top:71.2%;height:28.8%;background-image:url("../1796665317510.webp");background-size:100% 100%}
 
 /* Branches: use the exact paired-Ibb/Aden photo cards, the original Yemen map and CTA artwork */
 .xd-branches-layout{top:20.7%;height:45.6%}
@@ -654,7 +654,7 @@ button,input,textarea{font:inherit}
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:0;
  margin:0 2.2% 1.7%;
- background:url("../file_000000005524920b8efe3d0e869de7a2.png") center/100% 100% no-repeat;
+ background:url("../file_000000005524920b8efe3d0e869de7a2.webp") center/100% 100% no-repeat;
 }
 .xd-branch-card{
  height:100%;
@@ -711,7 +711,7 @@ button,input,textarea{font:inherit}
 .xd-branches-board .xd-branch-cta{
  top:66.3%;
  height:13.6%;
- background:url("../1798420105343.png") center/100% 100% no-repeat;
+ background:url("../1798420105343.webp") center/100% 100% no-repeat;
  border:0;
  padding:1.5% 7%;
  justify-content:center;
