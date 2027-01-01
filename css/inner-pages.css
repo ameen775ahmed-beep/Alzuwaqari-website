@@ -819,3 +819,77 @@ button,input,textarea{font:inherit}
  .xd-image-credit{top:263px;left:8px;font-size:9px}
  .xd-transport-board .xd-footer{background:linear-gradient(145deg,#07546b,#003b50)}
 }
+
+/* Original XD gold contact sprite — source: 1796505225039.png (2172×724). */
+.xd-footer-column span,
+.xd-footer-column a[href^="tel:"],
+.xd-footer-column a[href*="wa.me"],
+.xd-footer-column a[href^="mailto:"],
+.xd-mobile-footer a[href^="tel:"],
+.xd-mobile-footer a[href^="mailto:"]{
+  display:flex;align-items:center;gap:.42em;
+}
+.xd-footer-column span::before,
+.xd-footer-column a[href^="tel:"]::before,
+.xd-footer-column a[href*="wa.me"]::before,
+.xd-footer-column a[href^="mailto:"]::before,
+.xd-mobile-footer a[href^="tel:"]::before,
+.xd-mobile-footer a[href^="mailto:"]::before{
+  content:"";flex:0 0 auto;display:inline-block;
+  background-image:url("../1796505225039.png");background-repeat:no-repeat;
+}
+.xd-footer-column span::before{
+  width:.61em;height:.77em;background-size:835% 220%;background-position:53.8% 41.3%;
+}
+.xd-footer-column a[href^="tel:"]::before,
+.xd-footer-column a[href*="wa.me"]::before,
+.xd-mobile-footer a[href^="tel:"]::before{
+  width:.82em;height:.80em;background-size:622% 212.5%;background-position:2.64% 42.5%;
+}
+.xd-footer-column a[href^="mailto:"]::before,
+.xd-mobile-footer a[href^="mailto:"]::before{
+  width:.85em;height:.64em;background-size:598% 266%;background-position:28.25% 45.2%;
+}
+
+/* Flight artboard layers aligned to the XD source: base canvas, masked portrait,
+   and separate transparent aircraft image. */
+.xd-flight-board{
+  background-image:url("../1798502099517.webp");
+  background-size:100% 100%;background-position:center top;background-repeat:no-repeat;
+}
+.xd-flight-board:before{
+  content:"";display:block!important;position:absolute;z-index:-1;
+  top:-1.4%;right:auto;bottom:auto;left:.47%;
+  width:102.7%;height:61.6%;
+  background-image:var(--board-image);background-repeat:no-repeat;
+  background-position:center top;background-size:100% auto;
+}
+.xd-flight-board .xd-flight-plane{
+  display:block!important;position:absolute;z-index:2;
+  top:2.53%;left:24.01%;width:30.83%;height:10%;
+  background:url("../1798420015219.webp") center/contain no-repeat;
+  pointer-events:none;
+}
+
+/* Exact XD measurements are proportional to the 1920px artboard width.
+   This keeps the portrait mask and plane geometry correct on narrow screens. */
+.xd-flight-board{
+  background-image:url("../1798502099517.webp")!important;
+  background-size:100% 100%!important;
+}
+.xd-flight-board:before{
+  display:block!important;
+  background-image:var(--board-image)!important;
+  top:clamp(-46px,-2.3958vw,0px);
+  left:.47%;
+  width:102.7%;
+  height:min(106.77vw,2050px);
+  background-size:100% auto;
+}
+.xd-flight-board .xd-flight-plane{
+  top:min(4.375vw,84px);
+  left:24.01%;
+  width:30.83%;
+  height:auto;
+  aspect-ratio:592 / 333;
+}

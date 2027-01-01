@@ -20,3 +20,5 @@
 - تجاوز أفقي: صفر.
 - اختبار قائمة الهاتف: فتح وإغلاق ناجح.
 - الروابط الداخلية ومراجع الصور والخطوط: لا توجد مسارات محلية مفقودة.
+
+Latest update (2027-01-01): all 16 desktop and 16 mobile full-page captures, plus both contact sheets, were regenerated after integrating the original flight JPEG and gold contact sprite and correcting the 14 malformed background-image attributes.

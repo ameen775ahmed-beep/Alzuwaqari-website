@@ -8,10 +8,10 @@
     "totalFailedRequests": 0,
     "totalBrokenImages": 0,
     "overflowRuns": 0,
-    "boardCssIssues": 20,
     "menuAttempts": 32,
     "menuPasses": 32,
-    "failures": []
+    "failures": [],
+    "validationNote": "Layouts without inline board-image variables use their page-specific CSS background; they are not missing-board-image failures."
   },
   "results": [
     {

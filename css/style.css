@@ -1510,3 +1510,28 @@ html:has(.home-page){font-size:clamp(10.63px,1.384vw,26.57px)}
 }
 
 @media(min-width:761px){.home-page .branches-section:before{transform:none!important}}
+
+/* Original XD gold contact sprite — source: 1796505225039.png. */
+.footer-branches span,
+.footer-branches a[href^="tel:"],
+.footer-branches a[href*="wa.me"],
+.footer-email{
+  display:flex;align-items:center;gap:.42em;
+}
+.footer-branches span::after,
+.footer-branches a[href^="tel:"]::after,
+.footer-branches a[href*="wa.me"]::after,
+.footer-email::after{
+  content:"";flex:0 0 auto;display:inline-block;
+  background-image:url("../1796505225039.png");background-repeat:no-repeat;
+}
+.footer-branches span::after{
+  width:.61em;height:.77em;background-size:835% 220%;background-position:53.8% 41.3%;
+}
+.footer-branches a[href^="tel:"]::after,
+.footer-branches a[href*="wa.me"]::after{
+  width:.82em;height:.80em;background-size:622% 212.5%;background-position:2.64% 42.5%;
+}
+.footer-email::after{
+  width:.85em;height:.64em;background-size:598% 266%;background-position:28.25% 45.2%;
+}
