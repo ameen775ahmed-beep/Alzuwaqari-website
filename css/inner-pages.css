@@ -800,7 +800,7 @@ button,input,textarea{font:inherit}
  .xd-board{background-image:none!important;background-color:#f2f9fc!important}
  .xd-board:before{display:none!important;background-image:none!important}
  .xd-detail-board{background-image:none!important;background-size:auto!important}
- .xd-hero-art{display:none!important;background-image:none!important}
+ .xd-hero-art{display:block!important;background-image:var(--hero-art)!important;height:245px!important;background-size:auto 245px!important;background-position:center top!important;background-repeat:no-repeat!important}
  .xd-footer{background-image:none!important}
  .xd-transport-board{background:#f2f9fc!important}
  .xd-transport-photo{height:270px;object-position:center 52%}
@@ -1035,4 +1035,11 @@ html.has-motion .motion-reveal.is-visible{
   background-position:center!important;
   background-repeat:no-repeat!important;
   background-color:transparent!important;
+}
+
+
+/* Restore original XD hero artwork on mobile instead of hiding the image layers. */
+@media(max-width:760px){
+ .xd-board:not(.xd-transport-board):before{display:block!important;background-image:var(--board-image)!important;height:310px!important;bottom:auto!important;background-size:100% auto!important;background-position:center top!important;background-repeat:no-repeat!important}
+ .xd-hero-art{display:block!important;background-image:var(--hero-art)!important;height:245px!important;background-size:auto 245px!important;background-position:center top!important;background-repeat:no-repeat!important}
 }
