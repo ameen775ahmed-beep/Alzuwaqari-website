@@ -1030,3 +1030,13 @@ html.has-motion .motion-reveal.is-visible{
     text-align:center;
   }
 }
+
+
+/* Restore the original XD footer artwork on the land-transport page at all breakpoints. */
+.xd-transport-board .xd-footer{
+  background-image:url("../1796665317510.webp")!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  background-color:transparent!important;
+}

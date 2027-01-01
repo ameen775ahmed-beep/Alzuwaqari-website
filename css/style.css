@@ -1638,3 +1638,20 @@ html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
     transform:translateY(0);
   }
 }
+
+
+/* Restore the original XD homepage hero artwork on desktop; keep the mobile inline image. */
+@media (min-width:761px){
+  .home-page .hero:before{
+    content:""!important;
+    display:block!important;
+    inset:0!important;
+    opacity:1!important;
+    mix-blend-mode:normal!important;
+    background-image:url("../1796665318063.webp")!important;
+    background-position:center top!important;
+    background-size:100% 100%!important;
+    background-repeat:no-repeat!important;
+  }
+  .home-page .hero-scene{display:none!important}
+}
