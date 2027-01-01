@@ -60,12 +60,26 @@ for file in HTML_FILES:
     if not parser.title_seen: errors.append(f"{rel}: missing title")
     if not parser.viewport_seen: errors.append(f"{rel}: missing viewport meta")
     errors.extend(f"{rel}: {e}" for e in parser.errors)
+    if rel.parts and rel.parts[0] == "pages":
+        expected = {
+            "الرئيسية": "/index.html",
+            "نبذة عنا": "/pages/about.html",
+            "خدماتنا": "/pages/services.html",
+            "فروعنا": "/pages/branches.html",
+            "تواصل معنا": "/pages/contact.html",
+        }
+        source = file.read_text(encoding="utf-8")
+        for nav in re.findall(r'<nav class="xd-nav"[^>]*>(.*?)</nav>', source, flags=re.S):
+            for href, label_html in re.findall(r'<a\\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', nav, flags=re.S | re.I):
+                label = re.sub(r"<[^>]+>", "", label_html).strip()
+                if label in expected and href != expected[label]:
+                    errors.append(f"{rel}: navigation {label!r} must target {expected[label]}, got {href}")
     for ref in parser.refs:
         parsed = urlsplit(ref)
         if parsed.scheme or ref.startswith(("#","//")): continue
         path = unquote(parsed.path)
         if not path: continue
-        target = (file.parent / path).resolve()
+        target = ((ROOT / path.lstrip("/")) if path.startswith("/") else (file.parent / path)).resolve()
         try: target.relative_to(ROOT.resolve())
         except ValueError:
             errors.append(f"{rel}: reference escapes project: {ref}")

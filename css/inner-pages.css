@@ -752,3 +752,28 @@ button,input,textarea{font:inherit}
  .xd-branch-features img{width:34px;height:34px}
  .xd-branches-board .xd-branch-cta{position:relative;top:auto;left:auto;right:auto;height:auto;min-height:175px;background-size:auto 100%;margin-top:14px}
 }
+
+
+/* Final navigation and Arabic text-flow stability pass */
+.xd-header{z-index:50;isolation:isolate}
+.xd-logo,.xd-nav,.xd-header-cta,.mobile-menu{position:relative;z-index:51;pointer-events:auto}
+.xd-nav a,.xd-footer a,.xd-mobile-footer a{cursor:pointer}
+.xd-nav a:focus-visible,.xd-footer a:focus-visible,.xd-mobile-footer a:focus-visible{
+  outline:3px solid #e4a02b;outline-offset:3px;border-radius:8px;
+}
+.xd-nav a[aria-current="page"]{background:#087c99;color:#fff}
+.xd-panel-body,.xd-footer-column,.xd-footer-brand,.xd-contact-info,.xd-contact-form{min-width:0}
+.xd-panel-title,.xd-panel-list li,.xd-hero-copy h1,.xd-hero-copy p,
+.xd-footer-column a,.xd-footer-column span,.xd-mobile-footer a{
+  overflow-wrap:anywhere;word-break:normal;
+}
+.xd-panel-list,.xd-footer-column{text-align:right}
+.xd-mobile-footer{direction:rtl}
+@media(max-width:760px){
+  .xd-header{isolation:isolate}
+  .xd-nav{z-index:60;pointer-events:auto}
+  .xd-nav a{min-height:42px;display:flex;align-items:center}
+  .xd-footer a,.xd-mobile-footer a{min-height:28px}
+  .xd-panel-body{flex:1 1 auto}
+  .xd-panel-title{max-width:100%;width:auto}
+}
