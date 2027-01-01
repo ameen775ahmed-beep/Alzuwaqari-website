@@ -784,3 +784,38 @@ button,input,textarea{font:inherit}
  .xd-services-board .xd-landing-content{left:auto;right:auto;width:100%;max-width:100%;box-sizing:border-box}
  .xd-about-board .xd-values{left:auto;right:auto;width:100%;max-width:100%;box-sizing:border-box}
 }
+
+
+/* Performance and responsive correction — 2027-01 */
+.xd-transport-board{background:#eef7fb!important;background-image:none!important}
+.xd-transport-board:before{display:none!important;background-image:none!important}
+.xd-transport-photo{position:absolute;z-index:0;top:0;left:0;width:100%;height:25%;object-fit:cover;object-position:center 54%;pointer-events:none}
+.xd-transport-board:after{content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:25%;background:linear-gradient(90deg,rgba(0,42,58,.58),rgba(0,57,76,.25) 55%,rgba(0,42,58,.48));pointer-events:none}
+.xd-transport-board .xd-header{z-index:50}
+.xd-transport-board .xd-nav{color:#fff;text-shadow:0 1px 4px #00384b80}
+.xd-transport-board .xd-nav a{color:#fff}
+.xd-transport-board .xd-hero-copy{z-index:3;top:7.5%;right:9%;width:48%;color:#fff;text-shadow:0 2px 12px rgba(0,35,49,.65)}
+.xd-transport-board .xd-hero-copy h1,.xd-transport-board .xd-hero-copy p{color:#fff}
+.xd-transport-board .xd-hero-copy:after{background:#efb33d}
+.xd-image-credit{position:absolute;z-index:4;top:24.1%;left:1.5%;padding:2px 7px;border-radius:5px;background:#ffffffd9;color:#456775;font:10px/1.5 Arial,sans-serif;direction:ltr}
+.xd-transport-board .xd-panels{z-index:2}
+.xd-transport-board .xd-footer{background-image:none!important;background:linear-gradient(145deg,#07546b,#003b50)}
+@media(max-width:760px){
+ .xd-board{background-image:none!important;background-color:#f2f9fc!important}
+ .xd-board:before{display:none!important;background-image:none!important}
+ .xd-detail-board{background-image:none!important;background-size:auto!important}
+ .xd-hero-art{display:none!important;background-image:none!important}
+ .xd-footer{background-image:none!important}
+ .xd-transport-board{background:#f2f9fc!important}
+ .xd-transport-photo{height:270px;object-position:center 52%}
+ .xd-transport-board:after{height:270px;background:linear-gradient(180deg,rgba(0,42,58,.38),rgba(0,42,58,.67))}
+ .xd-transport-board .xd-header{background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
+ .xd-transport-board .xd-nav{color:#07556a;text-shadow:none}
+ .xd-transport-board .xd-nav a{color:#07556a}
+ .xd-transport-board .xd-hero-copy{top:auto;right:auto;width:auto;position:relative;min-height:210px;padding:42px 20px 35px;color:#fff;text-align:center}
+ .xd-transport-board .xd-hero-copy h1,.xd-transport-board .xd-hero-copy p{color:#fff}
+ .xd-transport-board .xd-hero-copy:after{margin:16px auto 0}
+ .xd-transport-board .xd-panels{padding-top:22px}
+ .xd-image-credit{top:263px;left:8px;font-size:9px}
+ .xd-transport-board .xd-footer{background:linear-gradient(145deg,#07546b,#003b50)}
+}
