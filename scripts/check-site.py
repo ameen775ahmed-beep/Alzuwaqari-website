@@ -71,7 +71,7 @@ for file in HTML_FILES:
         source = file.read_text(encoding="utf-8")
         for nav_class in ("main-nav", "footer-links"):
             for nav in re.findall(r'<nav class="' + nav_class + r'"[^>]*>(.*?)</nav>', source, flags=re.S):
-                for href, label_html in re.findall(r'<a\\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', nav, flags=re.S | re.I):
+                for href, label_html in re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', nav, flags=re.S | re.I):
                     label = re.sub(r"<[^>]+>", "", label_html).strip()
                     if label in expected_home and href != expected_home[label]:
                         errors.append(f"{rel}: {nav_class} link {label!r} must target {expected_home[label]}, got {href}")
