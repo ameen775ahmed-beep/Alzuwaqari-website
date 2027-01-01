@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const phone = form.elements.namedItem("phone");
   if (phone) {
     phone.setAttribute("inputmode", "tel");
-    phone.setAttribute("pattern", "[0-9+()\\s-]{7,20}");
+    phone.setAttribute("pattern", "[0-9+\\s\\-]{7,20}");
     phone.setAttribute("title", "أدخل رقم هاتف صحيحًا");
   }
 
