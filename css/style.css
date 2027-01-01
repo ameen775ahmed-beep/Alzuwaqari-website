@@ -1535,3 +1535,106 @@ html:has(.home-page){font-size:clamp(10.63px,1.384vw,26.57px)}
 .footer-email::after{
   width:.85em;height:.64em;background-size:598% 266%;background-position:28.25% 45.2%;
 }
+
+/* Homepage interaction and keyboard focus states. */
+.home-page a:focus-visible,
+.home-page button:focus-visible,
+.home-page input:focus-visible,
+.home-page textarea:focus-visible,
+.home-page select:focus-visible{
+  outline:3px solid #d69a25;
+  outline-offset:3px;
+  box-shadow:0 0 0 5px rgba(214,154,37,.16);
+}
+.home-page a,
+.home-page button{
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .24s ease,box-shadow .24s ease,background-color .24s ease,color .24s ease;
+}
+.home-page a:active,
+.home-page button:active{transform:translateY(1px) scale(.985)}
+.home-page .home-card,
+.home-page .service-card,
+.home-page .service-tile,
+.home-page .branches-card{
+  transition:transform .26s ease,box-shadow .26s ease;
+}
+html.has-motion .home-page main > section.motion-reveal,
+html.has-motion .home-page .service-card.motion-reveal,
+html.has-motion .home-page .services-grid > .motion-reveal,
+html.has-motion .home-page .services-cards > .motion-reveal{
+  opacity:0;
+  transform:translate3d(0,18px,0);
+  transition:opacity .55s ease var(--reveal-delay,0ms),transform .55s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms);
+}
+html.has-motion .home-page main > section.motion-reveal.is-visible,
+html.has-motion .home-page .service-card.motion-reveal.is-visible,
+html.has-motion .home-page .services-grid > .motion-reveal.is-visible,
+html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
+  opacity:1;
+  transform:none;
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page *,
+  .home-page *::before,
+  .home-page *::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+  html.has-motion .home-page main > section.motion-reveal,
+  html.has-motion .home-page main > section.motion-reveal.is-visible{
+    opacity:1;
+    transform:none;
+  }
+}
+
+/* Cards and actions use the same gentle hover/focus response as the inner pages. */
+.home-page .service-card,
+.home-page .why-item{
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+.home-page .service-card:hover,
+.home-page .service-card:focus-within,
+.home-page .why-item:hover,
+.home-page .why-item:focus-within{
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(3,70,91,.13);
+}
+.home-page .button-primary,
+.home-page .button-outline,
+.home-page .button-gold,
+.home-page .services-more{
+  transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,color .22s ease;
+}
+.home-page .button-primary:hover,
+.home-page .button-outline:hover,
+.home-page .button-gold:hover,
+.home-page .services-more:hover,
+.home-page .button-primary:focus-visible,
+.home-page .button-outline:focus-visible,
+.home-page .button-gold:focus-visible,
+.home-page .services-more:focus-visible{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(2,66,84,.16);
+}
+
+/* Homepage mobile flyout: keep it absolutely positioned and animate visibility. */
+@media(max-width:760px){
+  .home-page .site-header .main-nav{
+    position:absolute!important;
+    display:flex!important;
+    visibility:hidden;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(-8px);
+    transition:opacity .22s ease,transform .22s ease,visibility .22s ease;
+  }
+  .home-page .site-header .main-nav.open{
+    visibility:visible;
+    opacity:1;
+    pointer-events:auto;
+    transform:translateY(0);
+  }
+}

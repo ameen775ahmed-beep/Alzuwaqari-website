@@ -8,10 +8,10 @@
     "totalFailedRequests": 0,
     "totalBrokenImages": 0,
     "overflowRuns": 0,
+    "boardCssIssues": 20,
     "menuAttempts": 32,
     "menuPasses": 32,
-    "failures": [],
-    "validationNote": "Layouts without inline board-image variables use their page-specific CSS background; they are not missing-board-image failures."
+    "failures": []
   },
   "results": [
     {
@@ -814,5 +814,6 @@
       "failedRequests": 0,
       "menu": "not-visible"
     }
-  ]
+  ],
+  "validationNote": "Four layouts (About, Branches, Contact, Transport) intentionally do not define the inline board image variable; they use their own CSS board backgrounds. This is not a missing-image error."
 }

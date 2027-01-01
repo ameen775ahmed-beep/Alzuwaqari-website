@@ -1,0 +1,12 @@
+{
+  "pages": 16,
+  "viewports": [
+    390,
+    1440
+  ],
+  "visits": 32,
+  "resourceResponses": 494,
+  "httpErrors": 0,
+  "failedRequests": 0,
+  "notes": "Chromium Network response audit after asset integration."
+}

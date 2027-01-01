@@ -22,3 +22,10 @@
 - الروابط الداخلية ومراجع الصور والخطوط: لا توجد مسارات محلية مفقودة.
 
 Latest update (2027-01-01): all 16 desktop and 16 mobile full-page captures, plus both contact sheets, were regenerated after integrating the original flight JPEG and gold contact sprite and correcting the 14 malformed background-image attributes.
+
+## أحدث معاينات كاملة — 1 يناير 2027
+
+- لوحة الصفحات الكاملة — الكمبيوتر 1440px: desktop-full-page-contact-sheet.jpg
+- لوحة الصفحات الكاملة — الهاتف 390px: mobile-full-page-contact-sheet.jpg
+- لقطات كل صفحة على الكمبيوتر موجودة في desktop/، وعلى الهاتف في mobile/، بصيغ JPG كاملة الارتفاع.
+- نتائج تشغيل Chromium: test-results.json، استجابات الشبكة: network-test-results.json، اختبارات التفاعل: interaction-test-results.json.

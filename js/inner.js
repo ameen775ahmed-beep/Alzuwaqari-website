@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (event.target.closest("a")) closeMenu();
     });
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape") { closeMenu(); button.focus(); }
     });
     document.addEventListener("click", event => {
       if (!nav.contains(event.target) && !button.contains(event.target)) closeMenu();

@@ -1,0 +1,26 @@
+{
+  "innerMobileMenu": {
+    "open": true,
+    "escapeCloses": true,
+    "focusRestored": true
+  },
+  "homepageMobileMenu": {
+    "open": true,
+    "escapeCloses": true,
+    "outsideClickCloses": true,
+    "rtl": true
+  },
+  "contactForm": {
+    "validates": true,
+    "buildsWhatsappURL": true,
+    "payloadIncludesMessage": true,
+    "statusAnnounced": true
+  },
+  "keyboardFocus": {
+    "visibleFocusRing": true
+  },
+  "reducedMotion": {
+    "honorsPrefersReducedMotion": true
+  },
+  "note": "Form test intercepted window.open; no real WhatsApp message was sent."
+}
