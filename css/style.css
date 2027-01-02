@@ -2338,3 +2338,21 @@ html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
     width:140%!important;
   }
 }
+
+
+/* In the RTL document, anchor the enlarged hero artwork to the left edge.
+   The crop is then limited to the desktop copy-safe space on the right. */
+@media (max-width:900px) {
+  .home-page .mobile-approved-hero-art {
+    direction:ltr!important;
+    text-align:left!important;
+  }
+  .home-page .mobile-approved-hero-art img {
+    display:block!important;
+    direction:ltr!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    float:none!important;
+    transform:none!important;
+  }
+}
