@@ -158,13 +158,27 @@ jobs:
                   const explore = box('.explore-section');
                   const exploreLayout = box('.explore-layout');
                   const postcardStack = box('.postcard-stack');
-                  const headerControls = [...document.querySelectorAll('.site-header .brand, .site-header .main-nav, .site-header .menu-toggle')];
+                  const nav = document.querySelector('.site-header .main-nav');
+                  const navVisible = !!(nav && getComputedStyle(nav).display !== 'none' &&
+                    getComputedStyle(nav).visibility !== 'hidden' && nav.getBoundingClientRect().width > 0);
+                  const headerControls = [
+                    document.querySelector('.site-header .brand-logo'),
+                    document.querySelector('.site-header .menu-toggle'),
+                    ...(navVisible ? [...nav.querySelectorAll('a')] : [])
+                  ].filter(Boolean);
                   const title = document.querySelector('.hero-copy h1')?.getBoundingClientRect();
+                  const isActuallyVisible = el => {
+                    for (let node = el; node && node !== document.documentElement; node = node.parentElement) {
+                      const style = getComputedStyle(node);
+                      if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return false;
+                    }
+                    return true;
+                  };
                   const headerTitleOverlap = !!(title && headerControls.some(el => {
                     const r = el.getBoundingClientRect();
-                    return title.left < r.right - 2 && title.right > r.left + 2 &&
-                      title.top < r.bottom - 2 && title.bottom > r.top + 2 &&
-                      getComputedStyle(el).display !== 'none';
+                    return isActuallyVisible(el) &&
+                      title.left < r.right - 2 && title.right > r.left + 2 &&
+                      title.top < r.bottom - 2 && title.bottom > r.top + 2;
                   }));
                   const logo = document.querySelector('.brand-logo');
                   const serviceCards = [...document.querySelectorAll('.service-card')].map(el => el.getBoundingClientRect().height);
