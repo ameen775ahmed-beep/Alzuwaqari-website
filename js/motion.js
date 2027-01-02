@@ -10,7 +10,7 @@
 
   for (const [weight, file] of cairoFaces) {
     try {
-      const face = new FontFace("Cairo", `url("/${file}")`, {
+      const face = new FontFace("Cairo", `url("./${file}")`, {
         weight,
         style: "normal",
         display: "swap"
