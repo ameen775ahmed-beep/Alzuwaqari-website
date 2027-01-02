@@ -2001,8 +2001,11 @@ html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
     content: "";
     position: absolute;
     z-index: 3;
+    inset: auto !important;
     left: 25%;
     top: 51%;
+    right: auto !important;
+    bottom: auto !important;
     width: 22%;
     height: 28%;
     pointer-events: none;
