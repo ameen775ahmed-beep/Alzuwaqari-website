@@ -231,6 +231,7 @@ jobs:
                     heroImageBoxRatio: heroImage ? heroImage.getBoundingClientRect().width / Math.max(1, heroImage.getBoundingClientRect().height) : null,
                     mobileHeroArtVisible: window.innerWidth > 900 || !!(mobileHeroRect && mobileHeroRect.width > 0 && mobileHeroRect.height > 0 && getComputedStyle(mobileHeroArt).display !== 'none'),
                     mobileHeroImageVisible: window.innerWidth > 900 || !!(mobileHeroImageRect && mobileHeroImageRect.width > 0 && mobileHeroImageRect.height > 0 && getComputedStyle(heroImage).display !== 'none'),
+                    mobileHeroOverlayDisabled: window.innerWidth > 900 || getComputedStyle(document.querySelector('.hero'), '::after').content === 'none',
                     mobileHeroNaturalAspectRatio: window.innerWidth > 900 || (heroImage?.naturalWidth || 0) / Math.max(1, heroImage?.naturalHeight || 1),
                     mobileHeroBoxAspectRatio: window.innerWidth > 900 || (mobileHeroImageRect ? mobileHeroImageRect.width / Math.max(1,mobileHeroImageRect.height) : 0),
                     branchesBackgroundUsesOriginalArtwork: branchBg.includes('1798420080686.webp'),
@@ -331,6 +332,7 @@ jobs:
                 mobileHeroDisplayedAtNativeRatio: results.viewports.filter(v => v.width <= 430).every(v =>
                   v.metrics.mobileHeroArtVisible && v.metrics.mobileHeroImageVisible &&
                   Math.abs(v.metrics.mobileHeroNaturalAspectRatio - v.metrics.mobileHeroBoxAspectRatio) < 0.03),
+                mobileHeroOverlayDisabled: results.viewports.filter(v => v.width <= 430).every(v => v.metrics.mobileHeroOverlayDisabled),
                 originalBranchArtworkLoadedEveryViewport: results.viewports.every(v => v.metrics.branchesBackgroundUsesOriginalArtwork && v.metrics.branchesCompositeLoaded),
                 branchCardsBalancedEveryViewport: results.viewports.every(v => v.metrics.branchInfoCount === 2 && v.metrics.branchCardHeightsEqual && !v.metrics.branchCardsOverlap && !v.metrics.branchCopyImageOverlap),
                 mobileBranchCardGeometry: mobile.map(v => ({
@@ -347,7 +349,7 @@ jobs:
                 mobileMenuWorks: mobile.every(v => v.mobileMenu?.open && v.mobileMenu?.expanded === 'true')
               };
               fs.writeFileSync('qa-output/browser-results.json', JSON.stringify(results, null, 2));
-              if (!allNavOk || overflow.length || results.summary.headerTitleOverlapAt.length || results.summary.whyTitleOutsideSectionAt.length || !desktopReferenceCompositionOk || !results.summary.brandLogoLoadedEveryViewport || !results.summary.approvedHeroAssetEveryViewport || !results.summary.mobileHeroDisplayedAtNativeRatio || !results.summary.originalBranchArtworkLoadedEveryViewport || !results.summary.branchCardsBalancedEveryViewport || !results.summary.mobileTouchTargetsOk || brokenImages.length || results.pageErrors.length || results.httpErrors.length || !results.summary.mobileMenuWorks) process.exitCode = 1;
+              if (!allNavOk || overflow.length || results.summary.headerTitleOverlapAt.length || results.summary.whyTitleOutsideSectionAt.length || !desktopReferenceCompositionOk || !results.summary.brandLogoLoadedEveryViewport || !results.summary.approvedHeroAssetEveryViewport || !results.summary.mobileHeroDisplayedAtNativeRatio || !results.summary.mobileHeroOverlayDisabled || !results.summary.originalBranchArtworkLoadedEveryViewport || !results.summary.branchCardsBalancedEveryViewport || !results.summary.mobileTouchTargetsOk || brokenImages.length || results.pageErrors.length || results.httpErrors.length || !results.summary.mobileMenuWorks) process.exitCode = 1;
             } catch (error) {
               results.fatalError = String(error?.stack || error);
               fs.writeFileSync('qa-output/browser-results.json', JSON.stringify(results, null, 2));

@@ -2296,3 +2296,21 @@ html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
 @media (min-width:901px) {
   .home-page .branches-copy { width:27.8%!important; }
 }
+
+
+/* The old vertical fade overlay covered the upper half of the approved mobile hero.
+   Remove it on phones so all approved landmarks remain visible. */
+@media (max-width:900px) {
+  .home-page .hero::after {
+    content:none!important;
+    display:none!important;
+    background:none!important;
+  }
+  .home-page .mobile-approved-hero-art {
+    position:relative!important;
+    z-index:1!important;
+  }
+  .home-page .branches-section {
+    padding-top:90px!important;
+  }
+}
