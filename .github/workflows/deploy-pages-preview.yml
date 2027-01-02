@@ -156,6 +156,11 @@ jobs:
                     const title = document.querySelector('.hero-copy h1')?.getBoundingClientRect();
                     return !!(header && title && title.top < header.bottom - 2 && title.bottom > header.top + 2);
                   })(),
+                  whyTitleWithinSection: (() => {
+                    const section = document.querySelector('.why-section')?.getBoundingClientRect();
+                    const title = document.querySelector('.why-section h2')?.getBoundingClientRect();
+                    return !!(section && title && title.top >= section.top - 2 && title.bottom <= section.bottom + 2);
+                  })(),
                   fontCairoReady: document.fonts.check('16px Cairo'),
                   stylesheetLoaded: !!document.querySelector('link[rel="stylesheet"]')?.sheet,
                   scriptTags: [...document.scripts].map(s => s.getAttribute('src')).filter(Boolean),
@@ -208,13 +213,14 @@ jobs:
                 viewportWidthsTested: results.viewports.map(v => v.width),
                 horizontalOverflowAt: overflow,
                 headerTitleOverlapAt: results.viewports.filter(v => v.width <= 900 && v.metrics.headerTitleOverlap).map(v => v.width),
+                whyTitleOutsideSectionAt: results.viewports.filter(v => !v.metrics.whyTitleWithinSection).map(v => v.width),
                 brokenImages,
                 pageErrors: results.pageErrors.length,
                 httpErrors: results.httpErrors.length,
                 mobileMenuWorks: results.viewports.filter(v => v.width <= 430).every(v => v.mobileMenu?.open && v.mobileMenu?.expanded === 'true')
               };
               fs.writeFileSync('qa-output/browser-results.json', JSON.stringify(results, null, 2));
-              if (!allNavOk || overflow.length || results.summary.headerTitleOverlapAt.length || brokenImages.length || results.pageErrors.length || results.httpErrors.length || !results.summary.mobileMenuWorks) process.exitCode = 1;
+              if (!allNavOk || overflow.length || results.summary.headerTitleOverlapAt.length || results.summary.whyTitleOutsideSectionAt.length || brokenImages.length || results.pageErrors.length || results.httpErrors.length || !results.summary.mobileMenuWorks) process.exitCode = 1;
             } catch (error) {
               results.fatalError = String(error?.stack || error);
               fs.writeFileSync('qa-output/browser-results.json', JSON.stringify(results, null, 2));

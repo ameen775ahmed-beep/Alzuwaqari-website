@@ -1883,3 +1883,24 @@ html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
     inset: auto !important;
   }
 }
+
+
+/* Desktop XD strip: keep the heading and four benefit icons inside the section.
+   The previous percentage top-padding pushed all content below the section box. */
+@media (min-width: 901px) {
+  .home-page .why-section .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding-top: 0 !important;
+    box-sizing: border-box;
+  }
+  .home-page .why-section h2 {
+    margin: 0 0 .4rem !important;
+  }
+  .home-page .why-grid {
+    flex: 1;
+    align-items: center;
+  }
+}
