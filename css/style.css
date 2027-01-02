@@ -1925,11 +1925,11 @@ html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
 }
 
 
-/* Align the desktop trust-strip heading inside the dark band, above its icon row. */
+/* Final desktop alignment against the approved 867 × 2048 homepage reference. */
 @media (min-width: 901px) {
   .home-page .why-section .container {
     justify-content: flex-start !important;
-    padding-top: clamp(148px, calc(var(--xd-board-width) * 235 / 1920), 220px) !important;
+    padding-top: calc(var(--xd-board-width) * 265 / 1920) !important;
   }
   .home-page .why-section .container > #why-title {
     margin-bottom: 8px !important;
@@ -1938,4 +1938,76 @@ html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
     flex: 0 0 112px !important;
     min-height: 0 !important;
   }
+
+  /* The explore composition is positioned against the full artboard,
+     not a single implicit grid track. */
+  .home-page .explore-section {
+    display: block !important;
+  }
+  .home-page .explore-layout {
+    width: 100% !important;
+    max-width: 1920px !important;
+  }
+
+  /* Place the hero copy at the reference's vertical center and restore its
+     three-line description rhythm without altering the copy. */
+  .home-page .hero-copy {
+    top: 32% !important;
+  }
+  .home-page .hero-copy h1 {
+    font-size: clamp(2rem, 2.9vw, 3.4rem) !important;
+  }
+  .home-page .hero-copy .hero-subtitle {
+    font-size: clamp(1rem, 1.4vw, 1.5rem) !important;
+  }
+  .home-page .hero-copy .hero-description {
+    max-width: 440px !important;
+    font-size: clamp(.95rem, 1.25vw, 1.3rem) !important;
+    line-height: 2.05 !important;
+    margin-bottom: 34px !important;
+  }
+  .home-page .hero-copy .gold-rule {
+    width: 110px !important;
+    margin: 20px 0 18px auto !important;
+  }
+  .home-page .desktop-copy-break {
+    display: block !important;
+  }
+
+  /* Brand mark on the suitcase, matching the approved reference. */
+  .home-page .about-section::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 15.5%;
+    top: 57%;
+    width: 13%;
+    height: 25%;
+    pointer-events: none;
+    background: url("../3.png") center / contain no-repeat;
+    filter: drop-shadow(0 2px 2px #00384a35);
+  }
+}
+
+/* Keep manual hero line breaks desktop-only. */
+.desktop-copy-break { display: none; }
+
+@media (max-width: 900px) {
+  .home-page .menu-toggle {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .home-page .about-art::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    left: 25%;
+    top: 51%;
+    width: 22%;
+    height: 28%;
+    pointer-events: none;
+    background: url("../3.png") center / contain no-repeat;
+    filter: drop-shadow(0 1px 2px #00384a40);
+  }
+  .home-page .desktop-copy-break { display: none !important; }
 }
