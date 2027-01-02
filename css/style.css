@@ -2314,3 +2314,27 @@ html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
     padding-top:90px!important;
   }
 }
+
+
+/* Scale the same approved artwork for the narrow screen:
+   the right side is the original desktop copy-safe area; keep every landmark
+   and the globe visible while using that space to enlarge the scene on phones. */
+@media (max-width:900px) {
+  .home-page .mobile-approved-hero-art {
+    overflow:hidden!important;
+    width:100%!important;
+  }
+  .home-page .mobile-approved-hero-art img {
+    width:145%!important;
+    max-width:none!important;
+    height:auto!important;
+    object-fit:contain!important;
+    object-position:left top!important;
+    margin:0!important;
+  }
+}
+@media (min-width:400px) and (max-width:900px) {
+  .home-page .mobile-approved-hero-art img {
+    width:140%!important;
+  }
+}
