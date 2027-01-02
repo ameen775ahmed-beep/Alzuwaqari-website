@@ -144,32 +144,56 @@ jobs:
                 }
                 await page.evaluate(() => window.scrollTo(0, 0));
                 await page.waitForTimeout(700);
-                const metrics = await page.evaluate(() => ({
-                  viewportWidth: window.innerWidth,
-                  documentWidth: document.documentElement.scrollWidth,
-                  documentHeight: document.documentElement.scrollHeight,
-                  horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1,
-                  headerBottom: document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? null,
-                  heroTitleTop: document.querySelector('.hero-copy h1')?.getBoundingClientRect().top ?? null,
-                  headerTitleOverlap: (() => {
-                    const header = document.querySelector('.site-header')?.getBoundingClientRect();
-                    const title = document.querySelector('.hero-copy h1')?.getBoundingClientRect();
-                    return !!(header && title && title.top < header.bottom - 2 && title.bottom > header.top + 2);
-                  })(),
-                  whyTitleWithinSection: (() => {
-                    const section = document.querySelector('.why-section')?.getBoundingClientRect();
-                    const titleEl = document.querySelector('.why-section h2');
-                    const title = titleEl?.getBoundingClientRect();
-                    const style = titleEl ? getComputedStyle(titleEl) : null;
-                    return !!(section && title && style && style.display !== 'none' && style.visibility !== 'hidden' &&
-                      Number(style.opacity) > 0 && title.width > 0 && title.height > 0 &&
-                      title.top >= section.top - 2 && title.bottom <= section.bottom + 2);
-                  })(),
-                  fontCairoReady: document.fonts.check('16px Cairo'),
-                  stylesheetLoaded: !!document.querySelector('link[rel="stylesheet"]')?.sheet,
-                  scriptTags: [...document.scripts].map(s => s.getAttribute('src')).filter(Boolean),
-                  links: [...document.querySelectorAll('a[href]')].map(a => ({ text: a.innerText.trim(), href: a.getAttribute('href') }))
-                }));
+                const metrics = await page.evaluate(() => {
+                  const box = selector => {
+                    const el = document.querySelector(selector);
+                    if (!el) return null;
+                    const r = el.getBoundingClientRect();
+                    return { left:r.left, top:r.top, width:r.width, height:r.height, right:r.right, bottom:r.bottom };
+                  };
+                  const hero = box('.hero-layout');
+                  const heroCopy = box('.hero-copy');
+                  const why = box('.why-section');
+                  const whyTitle = box('.why-section h2');
+                  const explore = box('.explore-section');
+                  const exploreLayout = box('.explore-layout');
+                  const postcardStack = box('.postcard-stack');
+                  const headerControls = [...document.querySelectorAll('.site-header .brand, .site-header .main-nav, .site-header .menu-toggle')];
+                  const title = document.querySelector('.hero-copy h1')?.getBoundingClientRect();
+                  const headerTitleOverlap = !!(title && headerControls.some(el => {
+                    const r = el.getBoundingClientRect();
+                    return title.left < r.right - 2 && title.right > r.left + 2 &&
+                      title.top < r.bottom - 2 && title.bottom > r.top + 2 &&
+                      getComputedStyle(el).display !== 'none';
+                  }));
+                  const logo = document.querySelector('.brand-logo');
+                  const serviceCards = [...document.querySelectorAll('.service-card')].map(el => el.getBoundingClientRect().height);
+                  const heroButtons = [...document.querySelectorAll('.hero-actions .button')].map(el => el.getBoundingClientRect().height);
+                  const menu = document.querySelector('.menu-toggle')?.getBoundingClientRect();
+                  return {
+                    viewportWidth: window.innerWidth,
+                    documentWidth: document.documentElement.scrollWidth,
+                    documentHeight: document.documentElement.scrollHeight,
+                    horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+                    headerBottom: document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? null,
+                    heroTitleTop: title?.top ?? null,
+                    headerTitleOverlap,
+                    heroCopyTopRatio: hero && heroCopy ? (heroCopy.top - hero.top) / hero.height : null,
+                    whyTitleWithinSection: !!(why && whyTitle && whyTitle.top >= why.top - 2 && whyTitle.bottom <= why.bottom + 2 && whyTitle.width > 0 && whyTitle.height > 0),
+                    whyTitleTopRatio: why && whyTitle ? (whyTitle.top - why.top) / why.height : null,
+                    exploreLayoutWidthRatio: explore && exploreLayout ? exploreLayout.width / explore.width : null,
+                    postcardStackLeftRatio: explore && postcardStack ? (postcardStack.left - explore.left) / explore.width : null,
+                    postcardStackWidthRatio: explore && postcardStack ? postcardStack.width / explore.width : null,
+                    brandLogoLoaded: !!(logo && logo.complete && logo.naturalWidth > 0),
+                    menuToggleHeight: menu?.height ?? null,
+                    minServiceCardHeight: serviceCards.length ? Math.min(...serviceCards) : null,
+                    minHeroButtonHeight: heroButtons.length ? Math.min(...heroButtons) : null,
+                    fontCairoReady: document.fonts.check('16px Cairo'),
+                    stylesheetLoaded: !!document.querySelector('link[rel="stylesheet"]')?.sheet,
+                    scriptTags: [...document.scripts].map(s => s.getAttribute('src')).filter(Boolean),
+                    links: [...document.querySelectorAll('a[href]')].map(a => ({ text: a.innerText.trim(), href: a.getAttribute('href') }))
+                  };
+                });
                 const prefix = `viewport-${width}`;
                 await page.screenshot({ path: `qa-output/screenshots/${prefix}.png`, fullPage: false });
                 await page.screenshot({ path: `qa-output/screenshots/fullpage-${width}.png`, fullPage: true });
@@ -212,19 +236,40 @@ jobs:
               const allNavOk = results.navigations.length === 4 && results.navigations.every(x => x.status >= 200 && x.status < 400);
               const overflow = results.viewports.filter(v => v.metrics.horizontalOverflow).map(v => v.width);
               const brokenImages = results.viewports.flatMap(v => v.images.filter(i => i.naturalWidth === 0).map(i => ({ viewport: v.width, src: i.currentSrc || i.src })));
+              const desktop = results.viewports.find(v => v.width === 1280);
+              const mobile = results.viewports.filter(v => v.width <= 430);
+              const desktopReferenceCompositionOk = !!(desktop &&
+                desktop.metrics.heroCopyTopRatio >= 0.27 && desktop.metrics.heroCopyTopRatio <= 0.39 &&
+                desktop.metrics.whyTitleWithinSection &&
+                desktop.metrics.exploreLayoutWidthRatio >= 0.9 &&
+                desktop.metrics.postcardStackLeftRatio >= 0.45 &&
+                desktop.metrics.postcardStackWidthRatio >= 0.3);
               results.summary = {
                 allNavigationsOk: allNavOk,
                 viewportWidthsTested: results.viewports.map(v => v.width),
                 horizontalOverflowAt: overflow,
-                headerTitleOverlapAt: results.viewports.filter(v => v.width <= 900 && v.metrics.headerTitleOverlap).map(v => v.width),
+                headerTitleOverlapAt: results.viewports.filter(v => v.metrics.headerTitleOverlap).map(v => v.width),
                 whyTitleOutsideSectionAt: results.viewports.filter(v => !v.metrics.whyTitleWithinSection).map(v => v.width),
+                desktopReferenceCompositionOk,
+                desktopGeometry: desktop ? {
+                  heroCopyTopRatio: desktop.metrics.heroCopyTopRatio,
+                  whyTitleTopRatio: desktop.metrics.whyTitleTopRatio,
+                  exploreLayoutWidthRatio: desktop.metrics.exploreLayoutWidthRatio,
+                  postcardStackLeftRatio: desktop.metrics.postcardStackLeftRatio,
+                  postcardStackWidthRatio: desktop.metrics.postcardStackWidthRatio
+                } : null,
+                brandLogoLoadedEveryViewport: results.viewports.every(v => v.metrics.brandLogoLoaded),
+                mobileTouchTargetsOk: mobile.length === 2 && mobile.every(v =>
+                  v.metrics.menuToggleHeight >= 44 &&
+                  v.metrics.minHeroButtonHeight >= 44 &&
+                  v.metrics.minServiceCardHeight >= 120),
                 brokenImages,
                 pageErrors: results.pageErrors.length,
                 httpErrors: results.httpErrors.length,
-                mobileMenuWorks: results.viewports.filter(v => v.width <= 430).every(v => v.mobileMenu?.open && v.mobileMenu?.expanded === 'true')
+                mobileMenuWorks: mobile.every(v => v.mobileMenu?.open && v.mobileMenu?.expanded === 'true')
               };
               fs.writeFileSync('qa-output/browser-results.json', JSON.stringify(results, null, 2));
-              if (!allNavOk || overflow.length || results.summary.headerTitleOverlapAt.length || results.summary.whyTitleOutsideSectionAt.length || brokenImages.length || results.pageErrors.length || results.httpErrors.length || !results.summary.mobileMenuWorks) process.exitCode = 1;
+              if (!allNavOk || overflow.length || results.summary.headerTitleOverlapAt.length || results.summary.whyTitleOutsideSectionAt.length || !desktopReferenceCompositionOk || !results.summary.brandLogoLoadedEveryViewport || !results.summary.mobileTouchTargetsOk || brokenImages.length || results.pageErrors.length || results.httpErrors.length || !results.summary.mobileMenuWorks) process.exitCode = 1;
             } catch (error) {
               results.fatalError = String(error?.stack || error);
               fs.writeFileSync('qa-output/browser-results.json', JSON.stringify(results, null, 2));
