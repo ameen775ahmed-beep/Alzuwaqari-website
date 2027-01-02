@@ -1043,3 +1043,189 @@ html.has-motion .motion-reveal.is-visible{
  .xd-board:not(.xd-transport-board):before{display:block!important;background-image:var(--board-image)!important;height:310px!important;bottom:auto!important;background-size:100% auto!important;background-position:center top!important;background-repeat:no-repeat!important}
  .xd-hero-art{display:block!important;background-image:var(--hero-art)!important;height:245px!important;background-size:auto 245px!important;background-position:center top!important;background-repeat:no-repeat!important}
 }
+
+
+/* Responsive reflow pass — 2027-01-02
+   Keep every source image and content block; replace desktop artboard positioning
+   with a readable document flow on handset and tablet widths. */
+@media (max-width: 900px) {
+  .xd-page { overflow-x:hidden; }
+  .xd-board {
+    width:100%; height:auto; min-height:0; max-width:100%;
+    overflow:visible; margin:0 auto; padding:0 0 0;
+    background-color:#f2f9fc;
+  }
+  .xd-board:before {
+    display:block!important; position:absolute; z-index:-1;
+    top:0; right:0; left:0; bottom:auto;
+    width:100%; height:clamp(220px,68vw,330px);
+    background-image:var(--board-image)!important;
+    background-size:100% auto!important;
+    background-position:center top!important;
+    background-repeat:no-repeat!important;
+  }
+  .xd-hero-art {
+    display:block!important; position:absolute; z-index:-1;
+    top:0; right:0; left:0; bottom:auto;
+    width:100%; height:clamp(220px,68vw,330px);
+    background-image:var(--hero-art)!important;
+    background-size:auto 100%!important;
+    background-position:center top!important;
+    background-repeat:no-repeat!important;
+  }
+  .xd-header {
+    position:relative!important; inset:auto!important;
+    width:100%; height:68px; padding:8px 16px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; background:rgba(255,255,255,.90);
+    backdrop-filter:blur(12px); z-index:50;
+  }
+  .xd-logo { flex:0 0 112px; width:112px; height:52px; order:1; }
+  .mobile-menu { display:inline-flex!important; align-items:center; order:3; }
+  .xd-header-cta { order:2; padding:8px 13px; font-size:11px; }
+  .xd-header .xd-nav {
+    position:absolute!important; top:64px!important; right:12px!important; left:12px!important;
+    width:auto!important; max-width:calc(100% - 24px); z-index:60;
+    display:flex!important; flex-direction:column; align-items:stretch;
+    padding:9px 16px; margin:0; border:1px solid #c6dfe7;
+    border-radius:16px; background:#fff; box-shadow:0 14px 30px #00475d20;
+  }
+  .xd-hero-copy {
+    position:relative!important; inset:auto!important;
+    width:auto!important; max-width:760px; min-height:0;
+    margin:0 auto; padding:48px 22px 30px;
+    text-align:center;
+  }
+  .xd-hero-copy h1 { font-size:clamp(25px,5.2vw,40px); line-height:1.4; }
+  .xd-hero-copy p { font-size:clamp(14px,2.2vw,17px); line-height:1.9; }
+  .xd-hero-copy:after { margin:16px auto 0; }
+  .xd-panels,.xd-vip-panels {
+    position:relative!important; inset:auto!important;
+    width:100%; height:auto!important; min-height:0;
+    display:grid; grid-template-columns:1fr; grid-template-rows:none;
+    gap:16px; padding:22px 16px 30px;
+  }
+  .xd-panel {
+    position:relative; width:100%; min-height:0; height:auto;
+    display:flex; align-items:center; gap:14px;
+    padding:20px 16px; border-radius:20px;
+  }
+  .xd-panel-icon { flex:0 0 64px; width:64px; height:64px; max-width:64px; max-height:64px; object-fit:contain; }
+  .xd-panel-body { flex:1 1 auto; min-width:0; }
+  .xd-panel-title { display:inline-flex; width:auto; max-width:100%; min-height:0; margin:0 0 10px; padding:6px 14px; font-size:17px; }
+  .xd-panel-list { margin:0; padding:0; }
+  .xd-panel-list li { font-size:14px; line-height:1.8; padding-right:19px; }
+  .xd-panel-list li:before { width:7px; height:7px; right:2px; }
+  .xd-panel-actions { margin-top:10px; gap:8px; }
+  .xd-gold-link { min-height:42px; padding:8px 17px; font-size:12px; }
+  .xd-detail-cta,.xd-vip-cta,.xd-services-cta {
+    position:relative!important; inset:auto!important; transform:none!important;
+    display:flex; align-items:center; justify-content:center;
+    width:100%; height:auto!important; min-height:0; margin:0 auto;
+    padding:8px 16px 28px; text-align:center;
+  }
+  .xd-vip-heading {
+    position:relative!important; inset:auto!important;
+    width:calc(100% - 32px); min-height:0; margin:18px 16px 0;
+    padding:9px 16px; font-size:clamp(18px,4vw,25px);
+  }
+  .xd-landing-content,.xd-custom-content,.xd-contact-layout,
+  .xd-about-layout,.xd-branches-layout {
+    position:relative!important; inset:auto!important;
+    width:100%; max-width:100%; height:auto!important; min-height:0;
+    margin:0 auto; padding:18px 16px 28px;
+    display:block;
+  }
+  .xd-service-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .xd-service-tile { min-height:150px; height:auto; padding:14px 10px; border-radius:18px; }
+  .xd-service-tile img { display:block!important; width:58px; height:58px; object-fit:contain; }
+  .xd-service-tile h2 { font-size:14px; line-height:1.7; }
+  .xd-service-tile p { font-size:11px; }
+  .xd-promo {
+    position:relative!important; inset:auto!important;
+    width:calc(100% - 32px); height:auto!important; min-height:130px;
+    margin:10px 16px 22px; padding:18px; gap:12px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .xd-promo img,.xd-services-board .xd-promo img {
+    display:block!important; flex:0 0 28%; width:28%; height:110px;
+    max-width:130px; object-fit:contain;
+  }
+  .xd-custom-card,.xd-contact-info,.xd-contact-form,.xd-about-intro {
+    position:relative; width:100%; height:auto; margin:0 0 16px;
+    padding:20px; border-radius:20px;
+  }
+  .xd-custom-content { display:block; }
+  .xd-custom-card h2,.xd-contact-info h2,.xd-contact-form h2,.xd-about-intro h2 { font-size:20px; }
+  .xd-custom-card p,.xd-custom-card li,.xd-about-intro p { font-size:14px; line-height:1.9; }
+  .xd-about-photo-wrap { width:100%; margin:18px 0 0; }
+  .xd-about-photo { display:block!important; width:100%; height:auto; max-height:360px; aspect-ratio:4/3; object-fit:cover; }
+  .xd-values { position:relative!important; inset:auto!important; width:100%; height:auto; padding:0 16px 18px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .xd-value { min-height:0; padding:16px 12px; }
+  .xd-about-why { position:relative!important; inset:auto!important; width:100%; height:auto; padding:16px; }
+  .xd-about-why-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .xd-about-why-item { min-height:105px; padding:14px 8px; }
+  .xd-about-why-item img { display:block!important; width:42px; height:42px; object-fit:contain; }
+  .xd-about-cta {
+    position:relative!important; inset:auto!important; width:100%; height:auto;
+    margin:0; padding:24px 18px; text-align:center;
+    background:linear-gradient(135deg,#087d99,#004257); color:#fff;
+  }
+  .xd-about-cta h2 { max-width:none; margin:0 0 14px; font-size:20px; }
+  .xd-about-cta img { display:block!important; position:relative!important; inset:auto!important; width:min(100%,280px); height:auto; max-height:180px; object-fit:contain; margin:12px auto; }
+  .xd-branch-grid { height:auto; min-height:0; display:grid; grid-template-columns:1fr; gap:10px; margin:0; padding:0; background:none; }
+  .xd-branch-card { min-height:0; height:auto; padding:18px; border:1px solid #c6dfe7; border-radius:16px; background:rgba(255,255,255,.94); box-shadow:0 5px 14px #034b6314; }
+  .xd-branch-card h2 { font-size:17px; }
+  .xd-branch-card p,.xd-branch-card a { font-size:13px; }
+  .xd-branches-map { position:relative; width:100%; height:auto; display:flex; flex-direction:column; gap:12px; margin:14px 0; padding:18px; border-radius:18px; background:#eff8fc; }
+  .xd-branches-map>img { display:block!important; width:100%; max-height:220px; object-fit:contain; }
+  .xd-branches-map>div { width:100%; padding:0; }
+  .xd-branch-features { justify-content:space-around; flex-wrap:wrap; gap:10px; }
+  .xd-branch-cta,.xd-branches-board .xd-branch-cta {
+    position:relative!important; inset:auto!important; width:100%; height:auto!important;
+    min-height:150px; margin:14px 0 20px; padding:22px 18px;
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+    background-size:cover!important; background-position:center!important;
+  }
+  .xd-contact-headphones { position:relative!important; inset:auto!important; display:block!important; width:min(68%,260px); max-height:190px; margin:0 auto 16px; object-fit:contain; }
+  .xd-contact-promo {
+    position:relative!important; inset:auto!important; width:100%; height:auto!important;
+    min-height:150px; margin:14px 0 0; padding:22px;
+    background-size:cover!important; background-position:center!important;
+  }
+  .xd-contact-form { display:grid; gap:10px; }
+  .xd-contact-form input,.xd-contact-form textarea,.xd-contact-form select { width:100%; font-size:14px; }
+  .xd-services-action {
+    position:relative!important; inset:auto!important; width:100%; height:auto!important;
+    min-height:145px; margin:10px 0 0; padding:22px 16px;
+  }
+  .xd-transport-photo { position:absolute; top:0; left:0; width:100%; height:270px; object-fit:cover; }
+  .xd-transport-board:after { top:0; height:270px; }
+  .xd-transport-board .xd-hero-copy { position:relative!important; inset:auto!important; min-height:210px; padding:42px 20px 35px; }
+  .xd-transport-board .xd-panels { position:relative!important; z-index:2; padding-top:22px; }
+  .xd-image-credit { position:relative!important; inset:auto!important; display:inline-block; margin:8px; }
+  .xd-flight-board .xd-flight-plane { display:block!important; position:absolute!important; }
+  .xd-about-board:after { top:auto; bottom:0; height:240px; background-size:auto 240px; background-position:center bottom; }
+  .xd-footer { display:none!important; }
+  .xd-mobile-footer { display:grid!important; position:relative; width:100%; }
+  .xd-copyright { display:none!important; }
+  .xd-page img { max-width:100%; height:auto; }
+  .xd-page .xd-about-photo,.xd-page .xd-branches-map img,.xd-page .xd-contact-headphones { object-fit:contain; }
+}
+@media (max-width:430px) {
+  .xd-header { padding-inline:12px; }
+  .xd-logo { flex-basis:100px; width:100px; }
+  .xd-header-cta { padding:7px 10px; font-size:10px; }
+  .xd-panels,.xd-vip-panels { padding-inline:12px; gap:13px; }
+  .xd-panel { align-items:flex-start; gap:10px; padding:17px 12px; }
+  .xd-panel-icon { flex-basis:54px; width:54px; height:54px; max-width:54px; max-height:54px; }
+  .xd-panel-title { font-size:15px; }
+  .xd-panel-list li { font-size:13px; }
+  .xd-landing-content,.xd-custom-content,.xd-contact-layout,.xd-about-layout,.xd-branches-layout { padding-inline:12px; }
+  .xd-service-tile { min-height:140px; }
+  .xd-mobile-footer { padding-inline:14px; gap:14px; }
+}
+@media (min-width:761px) and (max-width:900px) {
+  .xd-header { height:76px; }
+  .xd-hero-copy { padding-top:38px; }
+}
