@@ -1904,3 +1904,22 @@ html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
     align-items: center;
   }
 }
+
+
+/* Keep the XD trust-strip heading visible above the four benefit items. */
+@media (min-width: 901px) {
+  .home-page .why-section .container > #why-title {
+    display: block !important;
+    position: relative !important;
+    z-index: 3 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    color: #ffffff !important;
+    font-size: clamp(16px, 1.35vw, 24px) !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    height: auto !important;
+    margin: 0 0 8px !important;
+  }
+}

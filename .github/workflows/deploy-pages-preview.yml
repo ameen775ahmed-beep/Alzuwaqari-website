@@ -158,8 +158,12 @@ jobs:
                   })(),
                   whyTitleWithinSection: (() => {
                     const section = document.querySelector('.why-section')?.getBoundingClientRect();
-                    const title = document.querySelector('.why-section h2')?.getBoundingClientRect();
-                    return !!(section && title && title.top >= section.top - 2 && title.bottom <= section.bottom + 2);
+                    const titleEl = document.querySelector('.why-section h2');
+                    const title = titleEl?.getBoundingClientRect();
+                    const style = titleEl ? getComputedStyle(titleEl) : null;
+                    return !!(section && title && style && style.display !== 'none' && style.visibility !== 'hidden' &&
+                      Number(style.opacity) > 0 && title.width > 0 && title.height > 0 &&
+                      title.top >= section.top - 2 && title.bottom <= section.bottom + 2);
                   })(),
                   fontCairoReady: document.fonts.check('16px Cairo'),
                   stylesheetLoaded: !!document.querySelector('link[rel="stylesheet"]')?.sheet,
