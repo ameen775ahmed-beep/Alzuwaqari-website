@@ -1923,3 +1923,19 @@ html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
     margin: 0 0 8px !important;
   }
 }
+
+
+/* Align the desktop trust-strip heading inside the dark band, above its icon row. */
+@media (min-width: 901px) {
+  .home-page .why-section .container {
+    justify-content: flex-start !important;
+    padding-top: clamp(148px, calc(var(--xd-board-width) * 235 / 1920), 220px) !important;
+  }
+  .home-page .why-section .container > #why-title {
+    margin-bottom: 8px !important;
+  }
+  .home-page .why-section .why-grid {
+    flex: 0 0 112px !important;
+    min-height: 0 !important;
+  }
+}
