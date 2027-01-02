@@ -2014,3 +2014,223 @@ html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
   }
   .home-page .desktop-copy-break { display: none !important; }
 }
+
+
+/* Approved-homepage correction: reuse the exact original XD hero artwork on phones,
+   preserve all landmark elements, and keep the original branch wave/cards intact. */
+@media (max-width: 900px) {
+  .home-page .hero-layout {
+    display:flex!important;
+    flex-direction:column!important;
+    gap:0!important;
+    padding:0 14px!important;
+  }
+  .home-page .hero-scene {
+    order:0!important;
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:1.55 / 1!important;
+    min-height:0!important;
+    margin:0!important;
+    overflow:hidden!important;
+    border-radius:0 0 26px 26px!important;
+    background:none!important;
+  }
+  .home-page .hero-scene > img {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:left center!important;
+    border-radius:0!important;
+    mask-image:none!important;
+    mix-blend-mode:normal!important;
+  }
+  .home-page .hero-copy {
+    order:1!important;
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    padding:17px 5px 0!important;
+    text-align:center!important;
+  }
+  .home-page .hero-copy h1 {
+    font-size:clamp(23px,6.1vw,30px)!important;
+    line-height:1.45!important;
+    margin-bottom:5px!important;
+  }
+  .home-page .hero-subtitle {
+    font-size:clamp(13px,3.7vw,16px)!important;
+    line-height:1.7!important;
+  }
+  .home-page .hero-description {
+    max-width:470px!important;
+    margin:0 auto 15px!important;
+    font-size:13px!important;
+    line-height:1.85!important;
+  }
+  .home-page .hero-actions {
+    justify-content:center!important;
+    gap:10px!important;
+    flex-wrap:wrap!important;
+  }
+  .home-page .hero-actions .button {
+    min-width:136px!important;
+    min-height:46px!important;
+  }
+
+  /* Original branches wave artwork, not a replacement gradient or shape. */
+  .home-page .branches-section {
+    position:relative!important;
+    isolation:isolate;
+    padding:30px 12px 36px!important;
+    background:#eaf8fd!important;
+    overflow:hidden!important;
+  }
+  .home-page .branches-section::before {
+    content:""!important;
+    display:block!important;
+    position:absolute!important;
+    z-index:0!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    opacity:.9!important;
+    background-image:url("../1798420080686.webp")!important;
+    background-repeat:no-repeat!important;
+    background-position:center top!important;
+    background-size:auto 100%!important;
+    border:0!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  .home-page .branches-layout {
+    width:100%!important;
+    max-width:620px!important;
+    margin:0 auto!important;
+    padding:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    gap:15px!important;
+    position:relative!important;
+    z-index:1!important;
+  }
+  .home-page .branches-copy {
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    text-align:center!important;
+    padding:0 6px!important;
+  }
+  .home-page .branches-copy h2 {
+    font-size:clamp(27px,7vw,34px)!important;
+    line-height:1.35!important;
+    margin:0 0 4px!important;
+  }
+  .home-page .branches-copy p {
+    font-size:14px!important;
+    line-height:1.7!important;
+    margin:0 0 10px!important;
+  }
+  .home-page .branches-copy .small-pill {
+    min-height:42px!important;
+    padding:7px 18px!important;
+  }
+  .home-page .branches-art {
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    max-width:none!important;
+    height:auto!important;
+    aspect-ratio:auto!important;
+    margin:0!important;
+    overflow:visible!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:10px!important;
+  }
+  .home-page .branches-art > img {
+    grid-column:1 / -1!important;
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:3 / 1!important;
+    object-fit:contain!important;
+    margin:0!important;
+  }
+  .home-page .branches-art > .branch-info {
+    position:relative!important;
+    inset:auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    height:138px!important;
+    min-height:138px!important;
+    margin:0!important;
+    padding:10px 8px!important;
+    border:1px solid #9dd7e5!important;
+    border-radius:14px!important;
+    background:#ffffffed!important;
+    box-shadow:0 4px 12px #07516a16!important;
+    color:#2a6273!important;
+    font-size:11px!important;
+    line-height:1.55!important;
+    text-align:center!important;
+    white-space:normal!important;
+    overflow:hidden!important;
+    overflow-wrap:anywhere!important;
+  }
+  .home-page .branches-art > .branch-info b {
+    display:block!important;
+    color:#07566e!important;
+    font-size:12px!important;
+    line-height:1.5!important;
+    margin:0 0 3px!important;
+  }
+  .home-page .branches-art > .branch-info small {
+    display:block!important;
+    color:#527986!important;
+    font-size:10px!important;
+    line-height:1.55!important;
+    white-space:normal!important;
+  }
+  .home-page .branches-art > .branch-info small:nth-of-type(n+2) {
+    direction:ltr!important;
+    unicode-bidi:plaintext!important;
+    white-space:nowrap!important;
+  }
+  .home-page .branch-aden {
+    grid-column:1!important;
+    order:1!important;
+  }
+  .home-page .branch-ibb {
+    grid-column:2!important;
+    order:2!important;
+  }
+  .home-page .branches-art > .branch-info {
+    transform:none!important;
+  }
+}
+@media (min-width:601px) and (max-width:900px) {
+  .home-page .hero-scene { aspect-ratio:16 / 9!important; }
+  .home-page .hero-scene > img {
+    object-fit:contain!important;
+    object-position:center center!important;
+  }
+  .home-page .branches-art > .branch-info {
+    height:148px!important;
+    min-height:148px!important;
+    padding:12px 14px!important;
+  }
+  .home-page .branches-art > .branch-info b { font-size:14px!important; }
+  .home-page .branches-art > .branch-info small { font-size:12px!important; }
+}
+
+/* Equal desktop information zones aligned to the two original card panels. */
+@media (min-width:901px) {
+  .home-page .branch-info { width:21.5%!important; }
+}

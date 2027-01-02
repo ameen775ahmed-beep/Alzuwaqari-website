@@ -181,6 +181,28 @@ jobs:
                       title.top < r.bottom - 2 && title.bottom > r.top + 2;
                   }));
                   const logo = document.querySelector('.brand-logo');
+                  const heroImage = document.querySelector('.hero-scene > img');
+                  const heroImageUrl = heroImage ? new URL(heroImage.currentSrc || heroImage.src).pathname : '';
+                  const branchInfo = [...document.querySelectorAll('.branches-art > .branch-info')];
+                  const branchRects = branchInfo.map(el => el.getBoundingClientRect());
+                  const branchComposite = document.querySelector('.branches-art > img');
+                  const branchSection = document.querySelector('.branches-section');
+                  const branchTitle = document.querySelector('.branches-copy h2');
+                  const branchCopyRect = branchTitle?.parentElement?.getBoundingClientRect();
+                  const branchImageRect = branchComposite?.getBoundingClientRect();
+                  const branchCopyImageOverlap = !!(branchCopyRect && branchImageRect &&
+                    branchCopyRect.left < branchImageRect.right - 2 &&
+                    branchCopyRect.right > branchImageRect.left + 2 &&
+                    branchCopyRect.top < branchImageRect.bottom - 2 &&
+                    branchCopyRect.bottom > branchImageRect.top + 2);
+                  const branchCardHeightsEqual = branchRects.length === 2 &&
+                    Math.abs(branchRects[0].height - branchRects[1].height) <= 1;
+                  const branchCardsOverlap = branchRects.length === 2 &&
+                    branchRects[0].left < branchRects[1].right - 2 &&
+                    branchRects[0].right > branchRects[1].left + 2 &&
+                    branchRects[0].top < branchRects[1].bottom - 2 &&
+                    branchRects[0].bottom > branchRects[1].top + 2;
+                  const branchBg = getComputedStyle(branchSection, '::before').backgroundImage;
                   const serviceCards = [...document.querySelectorAll('.service-card')].map(el => el.getBoundingClientRect().height);
                   const heroButtons = [...document.querySelectorAll('.hero-actions .button')].map(el => el.getBoundingClientRect().height);
                   const menu = document.querySelector('.menu-toggle')?.getBoundingClientRect();
@@ -199,6 +221,18 @@ jobs:
                     postcardStackLeftRatio: explore && postcardStack ? (postcardStack.left - explore.left) / explore.width : null,
                     postcardStackWidthRatio: explore && postcardStack ? postcardStack.width / explore.width : null,
                     brandLogoLoaded: !!(logo && logo.complete && logo.naturalWidth > 0),
+                    approvedHeroAsset: heroImageUrl.endsWith('/1796665318063.webp'),
+                    heroImageLoaded: !!(heroImage && heroImage.complete && heroImage.naturalWidth === 1672 && heroImage.naturalHeight === 941),
+                    heroImageBoxRatio: heroImage ? heroImage.getBoundingClientRect().width / Math.max(1, heroImage.getBoundingClientRect().height) : null,
+                    branchesBackgroundUsesOriginalArtwork: branchBg.includes('1798420080686.webp'),
+                    branchesTitleVisible: !!(branchTitle && branchTitle.getBoundingClientRect().width > 0 && branchTitle.getBoundingClientRect().height > 0),
+                    branchesCompositeLoaded: !!(branchComposite && branchComposite.complete && branchComposite.naturalWidth > 0),
+                    branchInfoCount: branchInfo.length,
+                    branchCardHeightsEqual,
+                    branchCardsOverlap,
+                    branchCopyImageOverlap,
+                    branchCardWidths: branchRects.map(r => r.width),
+                    branchCardHeights: branchRects.map(r => r.height),
                     menuToggleHeight: menu?.height ?? null,
                     minServiceCardHeight: serviceCards.length ? Math.min(...serviceCards) : null,
                     minHeroButtonHeight: heroButtons.length ? Math.min(...heroButtons) : null,
@@ -211,6 +245,17 @@ jobs:
                 const prefix = `viewport-${width}`;
                 await page.screenshot({ path: `qa-output/screenshots/${prefix}.png`, fullPage: false });
                 await page.screenshot({ path: `qa-output/screenshots/fullpage-${width}.png`, fullPage: true });
+                if (width <= 430) {
+                  await page.locator('.hero').screenshot({ path: `qa-output/screenshots/hero-${width}.png` });
+                  await page.locator('.branches-section').screenshot({ path: `qa-output/screenshots/branches-${width}.png` });
+                }
+                if (width === 1280) {
+                  await page.locator('.hero').screenshot({ path: 'qa-output/screenshots/hero-desktop-1280.png' });
+                  await page.locator('.branches-section').scrollIntoViewIfNeeded();
+                  await page.waitForTimeout(450);
+                  await page.screenshot({ path: 'qa-output/screenshots/branches-desktop-1280.png' });
+                  await page.evaluate(() => window.scrollTo(0, 0));
+                }
                 let mobileMenu = null;
                 if (width <= 430) {
                   const toggle = page.locator('.menu-toggle');
@@ -273,6 +318,13 @@ jobs:
                   postcardStackWidthRatio: desktop.metrics.postcardStackWidthRatio
                 } : null,
                 brandLogoLoadedEveryViewport: results.viewports.every(v => v.metrics.brandLogoLoaded),
+                approvedHeroAssetEveryViewport: results.viewports.every(v => v.metrics.approvedHeroAsset && v.metrics.heroImageLoaded),
+                originalBranchArtworkLoadedEveryViewport: results.viewports.every(v => v.metrics.branchesBackgroundUsesOriginalArtwork && v.metrics.branchesCompositeLoaded),
+                branchCardsBalancedEveryViewport: results.viewports.every(v => v.metrics.branchInfoCount === 2 && v.metrics.branchCardHeightsEqual && !v.metrics.branchCardsOverlap && !v.metrics.branchCopyImageOverlap),
+                mobileBranchCardGeometry: mobile.map(v => ({
+                  width:v.width, heights:v.metrics.branchCardHeights, widths:v.metrics.branchCardWidths,
+                  backgroundOriginal:v.metrics.branchesBackgroundUsesOriginalArtwork
+                })),
                 mobileTouchTargetsOk: mobile.length === 2 && mobile.every(v =>
                   v.metrics.menuToggleHeight >= 44 &&
                   v.metrics.minHeroButtonHeight >= 44 &&
@@ -283,7 +335,7 @@ jobs:
                 mobileMenuWorks: mobile.every(v => v.mobileMenu?.open && v.mobileMenu?.expanded === 'true')
               };
               fs.writeFileSync('qa-output/browser-results.json', JSON.stringify(results, null, 2));
-              if (!allNavOk || overflow.length || results.summary.headerTitleOverlapAt.length || results.summary.whyTitleOutsideSectionAt.length || !desktopReferenceCompositionOk || !results.summary.brandLogoLoadedEveryViewport || !results.summary.mobileTouchTargetsOk || brokenImages.length || results.pageErrors.length || results.httpErrors.length || !results.summary.mobileMenuWorks) process.exitCode = 1;
+              if (!allNavOk || overflow.length || results.summary.headerTitleOverlapAt.length || results.summary.whyTitleOutsideSectionAt.length || !desktopReferenceCompositionOk || !results.summary.brandLogoLoadedEveryViewport || !results.summary.approvedHeroAssetEveryViewport || !results.summary.originalBranchArtworkLoadedEveryViewport || !results.summary.branchCardsBalancedEveryViewport || !results.summary.mobileTouchTargetsOk || brokenImages.length || results.pageErrors.length || results.httpErrors.length || !results.summary.mobileMenuWorks) process.exitCode = 1;
             } catch (error) {
               results.fatalError = String(error?.stack || error);
               fs.writeFileSync('qa-output/browser-results.json', JSON.stringify(results, null, 2));
