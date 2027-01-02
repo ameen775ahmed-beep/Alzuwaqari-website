@@ -1873,3 +1873,13 @@ html.has-motion .home-page .services-cards > .motion-reveal.is-visible{
   .home-page .footer-grid { grid-template-columns:1.1fr .9fr!important; }
   .home-page .footer-brand-block,.home-page .footer-links { grid-column:1/-1; }
 }
+
+
+/* Mobile homepage header: reserve its height in document flow to prevent
+   the brand/menu from overlapping the hero heading on narrow screens. */
+@media (max-width: 900px) {
+  .home-page .site-header {
+    position: relative !important;
+    inset: auto !important;
+  }
+}

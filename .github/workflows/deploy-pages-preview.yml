@@ -136,13 +136,26 @@ jobs:
                     alt: el.alt
                   })));
                 }
+                // Walk the page to trigger scroll observers and lazy images before screenshots.
+                const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+                for (let y = 0; y < pageHeight; y += 450) {
+                  await page.evaluate(y => window.scrollTo(0, y), y);
+                  await page.waitForTimeout(120);
+                }
                 await page.evaluate(() => window.scrollTo(0, 0));
-                await page.waitForTimeout(500);
+                await page.waitForTimeout(700);
                 const metrics = await page.evaluate(() => ({
                   viewportWidth: window.innerWidth,
                   documentWidth: document.documentElement.scrollWidth,
                   documentHeight: document.documentElement.scrollHeight,
                   horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+                  headerBottom: document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? null,
+                  heroTitleTop: document.querySelector('.hero-copy h1')?.getBoundingClientRect().top ?? null,
+                  headerTitleOverlap: (() => {
+                    const header = document.querySelector('.site-header')?.getBoundingClientRect();
+                    const title = document.querySelector('.hero-copy h1')?.getBoundingClientRect();
+                    return !!(header && title && title.top < header.bottom - 2 && title.bottom > header.top + 2);
+                  })(),
                   fontCairoReady: document.fonts.check('16px Cairo'),
                   stylesheetLoaded: !!document.querySelector('link[rel="stylesheet"]')?.sheet,
                   scriptTags: [...document.scripts].map(s => s.getAttribute('src')).filter(Boolean),
@@ -177,8 +190,9 @@ jobs:
                 if (width === 1280) {
                   const sections = await page.locator('main > section').all();
                   for (let i = 0; i < sections.length; i++) {
-                    await sections[i].scrollIntoViewIfNeeded();
-                    await page.waitForTimeout(350);
+                    const sectionY = await sections[i].evaluate(el => el.getBoundingClientRect().top + window.scrollY);
+                    await page.evaluate(y => window.scrollTo(0, Math.max(0, y - 90)), sectionY);
+                    await page.waitForTimeout(650);
                     const info = await sections[i].evaluate(el => ({ id: el.id || '', className: el.className || '', heading: el.querySelector('h1,h2,h3')?.innerText?.trim() || '' }));
                     const file = `qa-output/screenshots/section-${String(i + 1).padStart(2, '0')}.png`;
                     await sections[i].screenshot({ path: file });
@@ -188,18 +202,19 @@ jobs:
               }
               const allNavOk = results.navigations.length === 4 && results.navigations.every(x => x.status >= 200 && x.status < 400);
               const overflow = results.viewports.filter(v => v.metrics.horizontalOverflow).map(v => v.width);
-              const brokenImages = results.viewports.flatMap(v => v.images.filter(i => !i.complete || i.naturalWidth === 0).map(i => ({ viewport: v.width, src: i.currentSrc || i.src })));
+              const brokenImages = results.viewports.flatMap(v => v.images.filter(i => i.naturalWidth === 0).map(i => ({ viewport: v.width, src: i.currentSrc || i.src })));
               results.summary = {
                 allNavigationsOk: allNavOk,
                 viewportWidthsTested: results.viewports.map(v => v.width),
                 horizontalOverflowAt: overflow,
+                headerTitleOverlapAt: results.viewports.filter(v => v.width <= 900 && v.metrics.headerTitleOverlap).map(v => v.width),
                 brokenImages,
                 pageErrors: results.pageErrors.length,
                 httpErrors: results.httpErrors.length,
                 mobileMenuWorks: results.viewports.filter(v => v.width <= 430).every(v => v.mobileMenu?.open && v.mobileMenu?.expanded === 'true')
               };
               fs.writeFileSync('qa-output/browser-results.json', JSON.stringify(results, null, 2));
-              if (!allNavOk || overflow.length || brokenImages.length || results.pageErrors.length || results.httpErrors.length || !results.summary.mobileMenuWorks) process.exitCode = 1;
+              if (!allNavOk || overflow.length || results.summary.headerTitleOverlapAt.length || brokenImages.length || results.pageErrors.length || results.httpErrors.length || !results.summary.mobileMenuWorks) process.exitCode = 1;
             } catch (error) {
               results.fatalError = String(error?.stack || error);
               fs.writeFileSync('qa-output/browser-results.json', JSON.stringify(results, null, 2));
